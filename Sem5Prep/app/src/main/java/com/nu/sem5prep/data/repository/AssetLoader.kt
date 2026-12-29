@@ -5,7 +5,6 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.nu.sem5prep.data.model.Course
 import com.nu.sem5prep.data.model.CourseOutline
-import com.nu.sem5prep.data.model.ExamQuestion
 import com.nu.sem5prep.data.model.FlashcardItem
 import com.nu.sem5prep.data.model.KbEntry
 import com.nu.sem5prep.data.model.QuizQuestion
@@ -34,11 +33,6 @@ object AssetLoader {
     fun loadFlashcards(ctx: Context): List<FlashcardItem> {
         val type = object : TypeToken<List<FlashcardItem>>() {}.type
         return gson.fromJson(readAsset(ctx, "flashcards.json"), type) ?: emptyList()
-    }
-
-    fun loadExamQuestions(ctx: Context): List<ExamQuestion> {
-        val type = object : TypeToken<List<ExamQuestion>>() {}.type
-        return gson.fromJson(readAsset(ctx, "questions.json"), type) ?: emptyList()
     }
 
     fun loadKnowledgeBase(ctx: Context): List<KbEntry> {

@@ -1,5 +1,6 @@
 package com.nu.sem5prep.ui.navigation
 
+import androidx.compose.material.icons.filled.School
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -26,7 +27,7 @@ import com.nu.sem5prep.ui.dashboard.DashboardScreen
 import com.nu.sem5prep.ui.flashcards.FlashcardScreen
 import com.nu.sem5prep.ui.outlines.OutlinesPdfScreen
 import com.nu.sem5prep.ui.outlines.outlinePdfPageForCourse
-import com.nu.sem5prep.ui.questionbank.QuestionBankScreen
+import com.nu.sem5prep.ui.prepare.PrepareScreen
 import com.nu.sem5prep.ui.quiz.QuizScreen
 import com.nu.sem5prep.ui.subject.SubjectDetailScreen
 
@@ -39,8 +40,9 @@ private data class BottomTab(
 
 private val BottomTabs = listOf(
     BottomTab("Home", "dashboard", "dashboard", Icons.Filled.Home),
+    BottomTab("Prepare", "prepare", "prepare?subject=", Icons.Filled.School),
     BottomTab("Quiz", "quiz", "quiz?subject=&range=all&week=0", Icons.Filled.Quiz),
-    BottomTab("Flashcards", "flashcards", "flashcards?subject=", Icons.Filled.Style),
+    BottomTab("Cards", "flashcards", "flashcards?subject=", Icons.Filled.Style),
     BottomTab("Outlines", "outlines", "outlines?page=0", Icons.Filled.PictureAsPdf)
 )
 
@@ -98,7 +100,7 @@ fun NavGraph(nav: NavHostController) {
                         nav.navigate("quiz?subject=$code&range=$range&week=$week")
                     },
                     onOpenFlashcards = { nav.navigate("flashcards?subject=$code") },
-                    onOpenQuestions = { nav.navigate("questions?subject=$code") },
+                    onOpenPrepare = { nav.navigate("prepare?subject=$code") },
                     onOpenPdfOutline = {
                         val page = outlinePdfPageForCourse(code)
                         nav.navigate("outlines?page=$page")
@@ -151,13 +153,12 @@ fun NavGraph(nav: NavHostController) {
                 OutlinesPdfScreen(initialPage = page)
             }
             composable(
-                route = "questions?subject={subject}",
+                route = "prepare?subject={subject}",
                 arguments = listOf(navArgument("subject") { defaultValue = "" })
             ) { back ->
-                QuestionBankScreen(
-                    subjectCode = back.arguments?.getString("subject") ?: "",
-                    onBack = { nav.popBackStack() }
-                )
+                PrepareScreen(back.arguments?.getString("subject") ?: "") { code, week ->
+                    nav.navigate("quiz?subject=$code&range=${if (week <= 8) "mid" else "final"}&week=$week")
+                }
             }
         }
     }

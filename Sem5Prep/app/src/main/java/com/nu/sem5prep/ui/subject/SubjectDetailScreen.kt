@@ -1,5 +1,7 @@
 package com.nu.sem5prep.ui.subject
 
+import com.nu.sem5prep.data.Datesheet
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -58,7 +60,7 @@ fun SubjectDetailScreen(
     onBack: () -> Unit,
     onStartQuiz: (range: String, week: Int) -> Unit,
     onOpenFlashcards: () -> Unit,
-    onOpenQuestions: () -> Unit,
+    onOpenPrepare: () -> Unit,
     onOpenPdfOutline: () -> Unit
 ) {
     val context = LocalContext.current
@@ -74,7 +76,7 @@ fun SubjectDetailScreen(
     val tabs = remember(hasLab) {
         if (hasLab) listOf("Theory", "Lab", "CLOs & Info") else listOf("Theory", "CLOs & Info")
     }
-    var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedTab by rememberSaveable { mutableIntStateOf(0) }
 
     Scaffold(
         topBar = {
@@ -133,6 +135,14 @@ fun SubjectDetailScreen(
                     }
                 }
 
+                Datesheet.theory(normalizedCode)?.let {
+                    Text("Final: ${it.whenText()} (${it.awayText()})",
+                        style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                }
+                Datesheet.lab(normalizedCode)?.let {
+                    Text("Lab: ${it.whenText()}", style = MaterialTheme.typography.bodySmall)
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -156,13 +166,13 @@ fun SubjectDetailScreen(
                         Text("Cards")
                     }
                     OutlinedButton(
-                        onClick = onOpenQuestions,
+                        onClick = onOpenPrepare,
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp)
                     ) {
                         Icon(Icons.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Past Qs")
+                        Text("Prepare")
                     }
                 }
 

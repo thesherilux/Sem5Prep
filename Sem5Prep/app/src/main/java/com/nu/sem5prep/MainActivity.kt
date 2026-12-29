@@ -1,5 +1,9 @@
 package com.nu.sem5prep
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import com.nu.sem5prep.reminders.Reminders
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,6 +18,10 @@ import com.nu.sem5prep.ui.theme.Sem5PrepTheme
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Reminders.schedule(this)
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         setContent {
             Sem5PrepTheme {
                 Surface(

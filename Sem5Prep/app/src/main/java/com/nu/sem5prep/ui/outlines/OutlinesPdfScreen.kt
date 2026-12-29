@@ -1,5 +1,21 @@
 package com.nu.sem5prep.ui.outlines
 
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.input.pointer.PointerEventPass
+import kotlinx.coroutines.launch
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.pdf.PdfRenderer
@@ -93,310 +109,136 @@ fun outlinePdfPageForCourse(code: String): Int = when (code.trim().uppercase()) 
 }
 
 private fun ensurePdfCached(context: Context, assetName: String): File {
-    val outFile = File(context.cacheDir, assetName)
-    if (!outFile.exists() || outFile.length() == 0L) {
-        context.assets.open(assetName).use { input ->
-            FileOutputStream(outFile).use { output ->
-                input.copyTo(output)
-            }
-        }
+    // Keyed by install time so an app update never shows the old PDF.
+    val stamp = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+    val outFile = File(context.cacheDir, "${stamp}_$assetName")
+    if (!outFile.exists()) {
+        val tmp = File(context.cacheDir, "$assetName.tmp")
+        context.assets.open(assetName).use { input -> FileOutputStream(tmp).use { input.copyTo(it) } }
+        tmp.renameTo(outFile)
     }
     return outFile
 }
 
+private class PdfDoc(file: File) {
+    private val pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+    private val renderer = PdfRenderer(pfd)
+    private var closed = false
+    val pageCount = renderer.pageCount
+
+    @Synchronized
+    fun render(index: Int, width: Int): Bitmap? {
+        if (closed) return null
+        return renderer.openPage(index).use { page ->
+            val bmp = Bitmap.createBitmap(width, width * page.height / page.width, Bitmap.Config.ARGB_8888)
+            bmp.eraseColor(android.graphics.Color.WHITE)
+            page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+            bmp
+        }
+    }
+
+    @Synchronized
+    fun close() {
+        if (closed) return
+        closed = true
+        renderer.close()
+        pfd.close()
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OutlinesPdfScreen(
-    initialPage: Int = 0
-) {
+fun OutlinesPdfScreen(initialPage: Int = 0) {
     val context = LocalContext.current
-    var renderer by remember { mutableStateOf<PdfRenderer?>(null) }
-    var descriptor by remember { mutableStateOf<ParcelFileDescriptor?>(null) }
-    var pageCount by remember { mutableIntStateOf(0) }
-    var currentPage by remember(initialPage) { mutableIntStateOf(initialPage.coerceAtLeast(0)) }
-    var pageBitmap by remember { mutableStateOf<Bitmap?>(null) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
-    var isLoading by remember { mutableStateOf(true) }
-
-    var scale by remember { mutableFloatStateOf(1f) }
-    var offset by remember { mutableStateOf(Offset.Zero) }
-    var showJumpDialog by remember { mutableStateOf(false) }
-
-    DisposableEffect(Unit) {
-        try {
-            val file = ensurePdfCached(context, "outlines.pdf")
-            val pfd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-            val pdfRenderer = PdfRenderer(pfd)
-            descriptor = pfd
-            renderer = pdfRenderer
-            pageCount = pdfRenderer.pageCount
-            currentPage = currentPage.coerceIn(0, (pdfRenderer.pageCount - 1).coerceAtLeast(0))
-        } catch (e: Exception) {
-            errorMessage = "Could not load outlines PDF: ${e.message ?: "Unknown error"}"
-            isLoading = false
-        }
-
-        onDispose {
-            try {
-                renderer?.close()
-            } catch (_: Exception) {
-            }
-            try {
-                descriptor?.close()
-            } catch (_: Exception) {
-            }
+    val scope = rememberCoroutineScope()
+    val doc = remember { runCatching { PdfDoc(ensurePdfCached(context, "outlines.pdf")) }.getOrNull() }
+    DisposableEffect(doc) { onDispose { doc?.close() } }
+    val list = rememberLazyListState(initialFirstVisibleItemIndex = initialPage)
+    var zoom by rememberSaveable { mutableFloatStateOf(1f) }
+    var menu by remember { mutableStateOf(false) }
+    val current by remember {
+        derivedStateOf {
+            val info = list.layoutInfo
+            info.visibleItemsInfo.lastOrNull { it.offset <= info.viewportEndOffset / 2 }?.index
+                ?: list.firstVisibleItemIndex
         }
     }
-
-    LaunchedEffect(renderer, currentPage) {
-        val activeRenderer = renderer ?: return@LaunchedEffect
-        if (pageCount <= 0) return@LaunchedEffect
-        scale = 1f
-        offset = Offset.Zero
-        isLoading = true
-        val safePage = currentPage.coerceIn(0, pageCount - 1)
-        val rendered = withContext(Dispatchers.IO) {
-            synchronized(activeRenderer) {
-                activeRenderer.openPage(safePage).use { page ->
-                    val renderScale = 2
-                    val width = (page.width * renderScale).coerceAtMost(1800)
-                    val height = ((page.height.toFloat() / page.width.toFloat()) * width).toInt()
-                    val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-                    bmp.eraseColor(android.graphics.Color.WHITE)
-                    page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                    bmp
-                }
-            }
-        }
-        pageBitmap = rendered
-        isLoading = false
-    }
+    val renderWidth = (context.resources.displayMetrics.widthPixels * 2).coerceAtMost(1440)
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Column {
-                        Text("Official Outlines (PDF)", fontWeight = FontWeight.Bold)
-                        if (pageCount > 0) {
-                            Text(
-                                text = "Page ${currentPage + 1} of $pageCount • Pinch to zoom",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                        Text("Course outlines", fontWeight = FontWeight.Bold)
+                        if (doc != null) Text("Page ${current + 1} of ${doc.pageCount}", style = MaterialTheme.typography.labelSmall)
                     }
                 },
                 actions = {
-                    if (scale > 1.05f) {
-                        IconButton(
-                            onClick = {
-                                scale = 1f
-                                offset = Offset.Zero
+                    if (zoom > 1f) TextButton(onClick = { zoom = 1f }) { Text("Fit width") }
+                    Box {
+                        TextButton(onClick = { menu = true }) { Text("Courses") }
+                        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                            OutlinesBookmarks.forEach { bm ->
+                                DropdownMenuItem(
+                                    text = { Text(bm.label) },
+                                    onClick = {
+                                        menu = false
+                                        scope.launch { list.scrollToItem(bm.pageIndex) }
+                                    }
+                                )
                             }
-                        ) {
-                            Icon(Icons.Filled.ZoomOutMap, contentDescription = "Reset zoom")
                         }
                     }
                 }
             )
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
+        if (doc == null) {
+            Text("Couldn’t open the outlines PDF. Reinstall the app to restore it.", Modifier.padding(padding).padding(24.dp))
+            return@Scaffold
+        }
+        BoxWithConstraints(
+            Modifier
                 .fillMaxSize()
                 .padding(padding)
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OutlinesBookmarks.forEach { bm ->
-                    val active = currentPage == bm.pageIndex
-                    FilterChip(
-                        selected = active,
-                        onClick = { currentPage = bm.pageIndex },
-                        label = { Text(bm.label) }
-                    )
-                }
-            }
-
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth()
-                    .background(Color(0xFFECEFF1))
-                    .pointerInput(currentPage) {
-                        detectTransformGestures { _, pan, zoom, _ ->
-                            val newScale = (scale * zoom).coerceIn(1f, 4f)
-                            scale = newScale
-                            offset = if (newScale > 1.02f) {
-                                Offset(
-                                    x = (offset.x + pan.x).coerceIn(-1200f, 1200f),
-                                    y = (offset.y + pan.y).coerceIn(-1600f, 1600f)
-                                )
-                            } else {
-                                Offset.Zero
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+                // Takes over only for two fingers, so one-finger scrolling stays native.
+                .pointerInput(Unit) {
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                        do {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            if (event.changes.count { it.pressed } >= 2) {
+                                zoom = (zoom * event.calculateZoom()).coerceIn(1f, 3f)
+                                event.changes.forEach { it.consume() }
                             }
-                        }
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                when {
-                    errorMessage != null -> {
-                        Text(
-                            text = errorMessage ?: "",
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.padding(24.dp)
-                        )
-                    }
-
-                    pageBitmap != null -> {
-                        Surface(
-                            shadowElevation = 4.dp,
-                            shape = RoundedCornerShape(8.dp),
-                            color = Color.White,
-                            modifier = Modifier
-                                .padding(10.dp)
-                                .graphicsLayer(
-                                    scaleX = scale,
-                                    scaleY = scale,
-                                    translationX = offset.x,
-                                    translationY = offset.y
-                                )
-                        ) {
-                            Image(
-                                bitmap = pageBitmap!!.asImageBitmap(),
-                                contentDescription = "Outline page ${currentPage + 1}",
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                        }
-                    }
-
-                    else -> {
-                        CircularProgressIndicator()
+                        } while (event.changes.any { it.pressed })
                     }
                 }
-
-                if (isLoading && pageBitmap != null) {
-                    CircularProgressIndicator(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(20.dp)
-                            .size(28.dp),
-                        strokeWidth = 3.dp
-                    )
-                }
-            }
-
-            if (pageCount > 0) {
-                Surface(
-                    tonalElevation = 2.dp,
-                    modifier = Modifier.fillMaxWidth()
+        ) {
+            val pageWidth = maxWidth * zoom
+            Box(Modifier.horizontalScroll(rememberScrollState())) {
+                LazyColumn(
+                    state = list,
+                    modifier = Modifier.width(pageWidth).fillMaxHeight(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        OutlinedButton(
-                            onClick = { if (currentPage > 0) currentPage-- },
-                            enabled = currentPage > 0,
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(10.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.NavigateBefore,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Prev")
+                    items(doc.pageCount) { i ->
+                        val bitmap by produceState<Bitmap?>(null, i) {
+                            value = withContext(Dispatchers.IO) { runCatching { doc.render(i, renderWidth) }.getOrNull() }
                         }
-
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            modifier = Modifier.clickable { showJumpDialog = true }
+                        Box(
+                            Modifier.fillMaxWidth().aspectRatio(595f / 842f).background(Color.White),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "${currentPage + 1} / $pageCount",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                            )
-                        }
-
-                        Button(
-                            onClick = { if (currentPage < pageCount - 1) currentPage++ },
-                            enabled = currentPage < pageCount - 1,
-                            modifier = Modifier.weight(1f),
-                            shape = RoundedCornerShape(10.dp)
-                        ) {
-                            Text("Next")
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Filled.NavigateNext,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
+                            val b = bitmap
+                            if (b == null) CircularProgressIndicator()
+                            else Image(b.asImageBitmap(), "Outline page ${i + 1}", Modifier.fillMaxSize())
                         }
                     }
                 }
             }
         }
-    }
-
-    if (showJumpDialog) {
-        var pageInput by remember { mutableStateOf((currentPage + 1).toString()) }
-        var pageError by remember { mutableStateOf<String?>(null) }
-
-        AlertDialog(
-            onDismissRequest = { showJumpDialog = false },
-            title = { Text("Go to Page") },
-            text = {
-                OutlinedTextField(
-                    value = pageInput,
-                    onValueChange = {
-                        pageInput = it
-                        pageError = null
-                    },
-                    label = { Text("Page (1 - $pageCount)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    isError = pageError != null,
-                    supportingText = pageError?.let { err -> { Text(err) } },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        val num = pageInput.trim().toIntOrNull()
-                        if (num != null && num in 1..pageCount) {
-                            currentPage = num - 1
-                            showJumpDialog = false
-                        } else {
-                            pageError = "Enter a number from 1 to $pageCount"
-                        }
-                    }
-                ) {
-                    Text("Jump")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showJumpDialog = false }) {
-                    Text("Cancel")
-                }
-            }
-        )
     }
 }

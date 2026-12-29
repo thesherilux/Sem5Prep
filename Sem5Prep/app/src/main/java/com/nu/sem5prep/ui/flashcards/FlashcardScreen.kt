@@ -1,5 +1,6 @@
 package com.nu.sem5prep.ui.flashcards
 
+import com.nu.sem5prep.data.Study
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -99,6 +100,7 @@ fun FlashcardScreen(
 
     val baseDeck = remember(activeFilter, shuffleSeed, bookmarkedIds.size) {
         val filtered = when {
+            activeFilter == "__DUE__" -> allCards.filter { Study.isDue(context, it.id) }
             activeFilter == "__SAVED__" -> allCards.filter { bookmarkedIds.contains(it.id) }
             activeFilter.isBlank() -> allCards
             else -> allCards.filter { it.subjectCode.trim().equals(activeFilter, ignoreCase = true) }
@@ -119,6 +121,7 @@ fun FlashcardScreen(
             TopAppBar(
                 title = {
                     val label = when {
+                        activeFilter == "__DUE__" -> "Due today"
                         activeFilter == "__SAVED__" -> "Saved Cards"
                         activeFilter.isBlank() -> "Flashcards"
                         else -> "$activeFilter Flashcards"
@@ -163,6 +166,14 @@ fun FlashcardScreen(
                     label = { Text("All") }
                 )
                 FilterChip(
+                    selected = activeFilter == "__DUE__",
+                    onClick = {
+                        activeFilter = "__DUE__"
+                        shuffleSeed = System.nanoTime()
+                    },
+                    label = { Text("Due today") }
+                )
+                FilterChip(
                     selected = activeFilter == "__SAVED__",
                     onClick = {
                         activeFilter = "__SAVED__"
@@ -197,7 +208,7 @@ fun FlashcardScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = if (activeFilter == "__SAVED__") "No bookmarked flashcards yet." else "No flashcards available.",
+                            text = if (activeFilter == "__SAVED__") "No bookmarked flashcards yet." else if (activeFilter == "__DUE__") "No cards due today." else "No flashcards available.",
                             style = MaterialTheme.typography.titleMedium
                         )
                         if (activeFilter == "__SAVED__") {
@@ -403,9 +414,9 @@ fun FlashcardScreen(
                 ) {
                     OutlinedButton(
                         onClick = {
-                            val insertAt = (safeIndex + 3).coerceAtMost(queue.size)
-                            queue.add(insertAt, card)
-                            index = (safeIndex + 1).coerceAtMost(queue.lastIndex)
+                            Study.grade(context, card.id, card.subjectCode, false)
+                            queue.removeAt(safeIndex)
+                            queue.add((safeIndex + 3).coerceAtMost(queue.size), card)
                             flipped = false
                         },
                         modifier = Modifier
@@ -420,6 +431,7 @@ fun FlashcardScreen(
 
                     Button(
                         onClick = {
+                            Study.grade(context, card.id, card.subjectCode, true)
                             if (!masteredIds.contains(card.id)) masteredIds.add(card.id)
                             index = (safeIndex + 1) % queue.size
                             flipped = false

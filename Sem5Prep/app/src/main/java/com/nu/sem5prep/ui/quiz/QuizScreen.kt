@@ -1,5 +1,6 @@
 package com.nu.sem5prep.ui.quiz
 
+import com.nu.sem5prep.data.Study
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -135,6 +136,7 @@ fun QuizScreen(
         }
 
         val (rawList, notice) = when {
+            activeRange == "missed" -> Pair(bySubject.filter { it.id in Study.missed(context) }, null)
             byExactWeek.isNotEmpty() -> Pair(
                 byExactWeek,
                 "Showing Week $activeWeek question(s) for $activeSubject."
@@ -178,6 +180,10 @@ fun QuizScreen(
         finished = false
         savedThisRun = false
         wrongIds.clear()
+    }
+
+    LaunchedEffect(history) {
+        Study.seedMissed(context, history.flatMap { it.wrongQuestionIds.split(",") })
     }
 
     LaunchedEffect(finished) {
@@ -273,7 +279,7 @@ fun QuizScreen(
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                listOf("all" to "All Terms", "mid" to "Midterm", "final" to "Final").forEach { (key, label) ->
+                listOf("all" to "All Terms", "mid" to "Midterm", "final" to "Final", "missed" to "Missed").forEach { (key, label) ->
                     FilterChip(
                         selected = activeRange == key && activeWeek == 0,
                         onClick = {
@@ -293,7 +299,7 @@ fun QuizScreen(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Text("No quiz questions available.", style = MaterialTheme.typography.titleMedium)
+                        Text(if (activeRange == "missed") "No missed questions here." else "No quiz questions available.", style = MaterialTheme.typography.titleMedium)
                         if (showBack) {
                             Button(onClick = onBack) { Text("Back") }
                         }
@@ -515,6 +521,7 @@ fun QuizScreen(
                     onClick = {
                         if (selectedOption == null) {
                             selectedOption = idx
+                            Study.answered(context, q.id, idx == q.correctIndex)
                             if (idx == q.correctIndex) {
                                 score++
                             } else if (!wrongIds.contains(q.id)) {

@@ -370,7 +370,7 @@
   {
     "id": "q_ccc352_4",
     "subjectCode": "CCC-352",
-    "weekRange": "mid",
+    "weekRange": "final",
     "difficulty": "medium",
     "question": "Which POSIX function is used in C to create a new child process in Linux?",
     "options": [
