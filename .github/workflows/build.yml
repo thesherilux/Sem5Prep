@@ -1,0 +1,35 @@
+name: Build Sem5Prep APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Unpack project zip if present
+        run: |
+          if [ -f Sem5Prep_Complete.zip ]; then unzip -oq Sem5Prep_Complete.zip; fi
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        run: |
+          gradle -p Sem5Prep assembleDebug --no-daemon
+          cp Sem5Prep/app/build/outputs/apk/debug/app-debug.apk Sem5Prep.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: Sem5Prep.apk
+          archive: false
+          
