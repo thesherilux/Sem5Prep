@@ -31,11 +31,12 @@ jobs:
 
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
+        working-directory: Sem5Prep
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
         with:
           name: Sem5Prep-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: Sem5Prep/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           
