@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "q_gen121_1",
+    "subjectCode": "GEN-121",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which four functions make up the POLC framework of management?",
+    "options": [
+      "Planning, Organizing, Leading, Controlling",
+      "Planning, Operating, Logistics, Coordinating",
+      "Pricing, Organizing, Launching, Checking",
+      "Predicting, Observing, Leading, Calculating"
+    ],
+    "correctIndex": 0,
+    "explanation": "POLC stands for Planning, Organizing, Leading, and Controlling—the four core functions of management."
+  },
+  {
+    "id": "q_gen121_2",
+    "subjectCode": "GEN-121",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "In management, what is the primary difference between efficiency and effectiveness?",
+    "options": [
+      "Efficiency is doing the right things; effectiveness is doing things right",
+      "Efficiency is minimizing wasted resources; effectiveness is achieving stated goals",
+      "Efficiency only applies to startups; effectiveness only applies to MNCs",
+      "Efficiency measures revenue; effectiveness measures employee count"
+    ],
+    "correctIndex": 1,
+    "explanation": "Efficiency focuses on resource usage (doing things right), while effectiveness focuses on goal attainment (doing the right things)."
+  },
+  {
+    "id": "q_gen121_3",
+    "subjectCode": "GEN-121",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which tool assesses Political, Economic, Social, Technological, Environmental, and Legal macro-environmental forces?",
+    "options": [
+      "SWOT Analysis",
+      "PESTEL Framework",
+      "OKR Matrix",
+      "Thomas-Kilmann Grid"
+    ],
+    "correctIndex": 1,
+    "explanation": "PESTEL analyzes external macro-environmental factors affecting organizations, including those operating in Pakistan."
+  },
+  {
+    "id": "q_gen121_4",
+    "subjectCode": "GEN-121",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "What does the term 'bounded rationality' refer to in managerial decision-making?",
+    "options": [
+      "Managers always find the mathematically optimal solution",
+      "Decisions are limited by available information, cognitive capacity, and time",
+      "Only top executives are allowed to make strategic choices",
+      "Group consensus always prevents cognitive bias"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bounded rationality means managers satisfice (choose a good-enough option) because of incomplete information, time, and mental limits."
+  },
+  {
+    "id": "q_gen121_5",
+    "subjectCode": "GEN-121",
+    "weekRange": "mid",
+    "difficulty": "hard",
+    "question": "Which organizational structure assigns employees to both a functional manager and a project/product manager simultaneously?",
+    "options": [
+      "Simple structure",
+      "Functional structure",
+      "Divisional structure",
+      "Matrix structure"
+    ],
+    "correctIndex": 3,
+    "explanation": "A cross-functional matrix structure creates dual reporting lines combining functional expertise with product or project focus."
+  },
+  {
+    "id": "q_gen121_6",
+    "subjectCode": "GEN-121",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "What are the five stages of Tuckman's model of group development in order?",
+    "options": [
+      "Forming, Storming, Norming, Performing, Adjourning",
+      "Planning, Storming, Leading, Performing, Closing",
+      "Forming, Norming, Storming, Controlling, Adjourning",
+      "Initiating, Planning, Executing, Monitoring, Closing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tuckman's model progresses through Forming, Storming, Norming, Performing, and Adjourning."
+  },
+  {
+    "id": "q_gen121_7",
+    "subjectCode": "GEN-121",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "In Herzberg's Two-Factor Theory, which of the following is classified as a motivator rather than a hygiene factor?",
+    "options": [
+      "Salary and base pay",
+      "Working conditions",
+      "Company policy",
+      "Achievement and recognition"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hygiene factors prevent dissatisfaction (pay, policy, conditions), while motivators like achievement and recognition drive job satisfaction."
+  },
+  {
+    "id": "q_gen121_8",
+    "subjectCode": "GEN-121",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which conflict-resolution style in the Thomas-Kilmann Grid is both high in assertiveness and high in cooperativeness?",
+    "options": [
+      "Avoiding",
+      "Accommodating",
+      "Competing",
+      "Collaborating"
+    ],
+    "correctIndex": 3,
+    "explanation": "Collaborating seeks a win-win outcome by combining high assertiveness with high cooperativeness."
+  },
+  {
+    "id": "q_gen121_9",
+    "subjectCode": "GEN-121",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "What are the three stages of Kurt Lewin's change management model?",
+    "options": [
+      "Plan, Do, Check",
+      "Unfreeze, Change, Refreeze",
+      "Form, Storm, Norm",
+      "Analyze, Design, Deploy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kurt Lewin's model describes organizational change as Unfreeze, Change (Transition), and Refreeze."
+  },
+  {
+    "id": "q_gen121_10",
+    "subjectCode": "GEN-121",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "In CSR, what are the three pillars of the 'Triple Bottom Line'?",
+    "options": [
+      "Price, Product, Promotion",
+      "People, Planet, Profit",
+      "Planning, Process, Performance",
+      "Power, Politics, Policy"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Triple Bottom Line evaluates organizational success across social (People), environmental (Planet), and economic (Profit) dimensions."
+  },
+  {
+    "id": "q_gen128_1",
+    "subjectCode": "GEN-128",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which two Surahs are studied in Teaching of Quran-II (GEN-128)?",
+    "options": [
+      "Surah Al-Baqarah and Surah Al-Maidah",
+      "Surah Aal-e-Imran and Surah An-Nisa",
+      "Surah Al-Anfal and Surah At-Tawbah",
+      "Surah Al-Kahf and Surah Maryam"
+    ],
+    "correctIndex": 1,
+    "explanation": "GEN-128 focuses on selected portions and themes from Surah Aal-e-Imran and Surah An-Nisa."
+  },
+  {
+    "id": "q_gen128_2",
+    "subjectCode": "GEN-128",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which major historical event's background and lessons are covered in Surah Aal-e-Imran (Ayat 92-150)?",
+    "options": [
+      "Battle of Badr",
+      "Battle of Uhud",
+      "Battle of Khandaq",
+      "Treaty of Hudaybiyyah"
+    ],
+    "correctIndex": 1,
+    "explanation": "Surah Aal-e-Imran discusses the background, causes, events, and lessons of patience from the Battle of Uhud."
+  },
+  {
+    "id": "q_gen128_3",
+    "subjectCode": "GEN-128",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "In Surah Aal-e-Imran (Ayat 29-60), which prophets/figures are prominently mentioned in the dialogue with the People of the Book?",
+    "options": [
+      "Hazrat Musa (AS) and Hazrat Haroon (AS)",
+      "Hazrat Isa (AS) and Hazrat Maryam (AS)",
+      "Hazrat Yusuf (AS) and Hazrat Yaqoob (AS)",
+      "Hazrat Dawood (AS) and Hazrat Sulaiman (AS)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ayat 29-60 of Surah Aal-e-Imran highlight interfaith dialogue, the mention of Hazrat Isa (AS) and Hazrat Maryam (AS), and the call to Mubahila."
+  },
+  {
+    "id": "q_gen128_4",
+    "subjectCode": "GEN-128",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which Arabic grammar term refers to attached pronouns such as '-hu', '-ka', and '-na'?",
+    "options": [
+      "Wahid Jama",
+      "Tazkeer-o-Tanees",
+      "Zamaer Muttasila",
+      "Fail Amr"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zamaer Muttasila refers to attached pronouns in Arabic grammar covered in Week 8."
+  },
+  {
+    "id": "q_gen128_5",
+    "subjectCode": "GEN-128",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which key social obligation is introduced at the beginning of Surah An-Nisa (Ayat 1-10)?",
+    "options": [
+      "Rights of orphans and fairness in marriage/inheritance",
+      "Commercial banking laws",
+      "Rules of sea travel",
+      "Zakat calculation on livestock only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Surah An-Nisa (Ayat 1-10) emphasizes protecting the rights of orphans, foundational rules of marriage and inheritance, and women's rights."
+  },
+  {
+    "id": "q_gen128_6",
+    "subjectCode": "GEN-128",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "What does 'Riyakari', condemned in Surah An-Nisa (Ayat 38-65), mean?",
+    "options": [
+      "Spending generously in secret",
+      "Showing off or insincerity in deeds",
+      "Seeking forgiveness",
+      "Practicing patience"
+    ],
+    "correctIndex": 1,
+    "explanation": "Riyakari means showing off to impress people rather than acting sincerely for Allah."
+  },
+  {
+    "id": "q_gen128_7",
+    "subjectCode": "GEN-128",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "In Surah An-Nisa (Ayat 11-37), what is the Arabic term for the mandatory bridal dower?",
+    "options": [
+      "Infaq",
+      "Haq Mehr",
+      "Hijrah",
+      "Mubahila"
+    ],
+    "correctIndex": 1,
+    "explanation": "Haq Mehr is the obligatory gift/dower given to the bride in Islamic marriage rulings."
+  },
+  {
+    "id": "q_gen128_8",
+    "subjectCode": "GEN-128",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "What does the Arabic verb form 'Fail Amr' represent?",
+    "options": [
+      "Past tense verb",
+      "Present tense verb",
+      "Future tense verb",
+      "Imperative (command) verb"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fail Maazi is past tense, Fail Muzare is present/future tense, and Fail Amr is the imperative/command verb."
+  },
+  {
+    "id": "q_gen128_9",
+    "subjectCode": "GEN-128",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which theme is emphasized in Surah An-Nisa (Ayat 66-94)?",
+    "options": [
+      "Migration (Hijrah), Jihad, and rulings of prayer",
+      "Stories of Ashab-e-Kahf",
+      "Creation of the Prophet Adam (AS)",
+      "Construction of the Kaaba"
+    ],
+    "correctIndex": 0,
+    "explanation": "Surah An-Nisa Ayat 66-94 address Hijrah, Jihad, prayer rulings, and distinguishing oppressor from oppressed."
+  },
+  {
+    "id": "q_gen128_10",
+    "subjectCode": "GEN-128",
+    "weekRange": "final",
+    "difficulty": "hard",
+    "question": "In Surah An-Nisa (Ayat 148-176), what misconception regarding Prophet Isa (AS) is refuted?",
+    "options": [
+      "That he was a prophet",
+      "That he taught monotheism",
+      "The concept of Trinity (divinity of Isa AS)",
+      "That he was born miraculously"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ayat 148-176 affirm the truth of Hazrat Isa (AS) as a messenger of Allah and refute the doctrine of Trinity."
+  },
+  {
+    "id": "q_ccc352_1",
+    "subjectCode": "CCC-352",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which interface allows user-level programs to request services directly from the OS kernel?",
+    "options": [
+      "Device driver",
+      "System call",
+      "Compiler flag",
+      "Shell alias"
+    ],
+    "correctIndex": 1,
+    "explanation": "System calls provide the controlled programming interface between user mode applications and kernel mode OS services."
+  },
+  {
+    "id": "q_ccc352_2",
+    "subjectCode": "CCC-352",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which CPU scheduling algorithm can suffer from the 'convoy effect' when a long job arrives before short jobs?",
+    "options": [
+      "Shortest Job First (SJF)",
+      "Round Robin",
+      "First-Come, First-Served (FCFS)",
+      "Multilevel Feedback Queue"
+    ],
+    "correctIndex": 2,
+    "explanation": "In non-preemptive FCFS, short processes wait behind a long CPU-bound process, increasing average waiting time (convoy effect)."
+  },
+  {
+    "id": "q_ccc352_3",
+    "subjectCode": "CCC-352",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT one of the four Coffman conditions necessary for a deadlock?",
+    "options": [
+      "Mutual exclusion",
+      "Hold and wait",
+      "Preemption",
+      "Circular wait"
+    ],
+    "correctIndex": 2,
+    "explanation": "Deadlock requires NO preemption (resources cannot be forcibly taken away), along with mutual exclusion, hold and wait, and circular wait."
+  },
+  {
+    "id": "q_ccc352_4",
+    "subjectCode": "CCC-352",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which POSIX function is used in C to create a new child process in Linux?",
+    "options": [
+      "exec()",
+      "spawn()",
+      "fork()",
+      "pthread_create()"
+    ],
+    "correctIndex": 2,
+    "explanation": "fork() duplicates the calling process to create a new child process with its own PID."
+  },
+  {
+    "id": "q_ccc352_5",
+    "subjectCode": "CCC-352",
+    "weekRange": "mid",
+    "difficulty": "hard",
+    "question": "In Linux file permissions, what is the purpose of the Sticky Bit on a shared directory like /tmp?",
+    "options": [
+      "Makes all files inside executable by root only",
+      "Allows only a file's owner (or root) to delete or rename it",
+      "Prevents new files from being created in the directory",
+      "Automatically compresses files older than 24 hours"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Sticky Bit restricts file deletion/renaming inside a world-writable directory to the file owner, directory owner, or root."
+  },
+  {
+    "id": "q_ccc352_6",
+    "subjectCode": "CCC-352",
+    "weekRange": "final",
+    "difficulty": "hard",
+    "question": "What phenomenon occurs when a system spends more time swapping pages in and out than executing processes?",
+    "options": [
+      "Paging",
+      "Thrashing",
+      "Fragmentation",
+      "Deadlock"
+    ],
+    "correctIndex": 1,
+    "explanation": "Thrashing happens when excessive page faults keep the disk busy and severely degrade CPU utilization."
+  },
+  {
+    "id": "q_ccc352_7",
+    "subjectCode": "CCC-352",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "Which memory management technique divides physical memory into fixed-size frames and logical memory into same-sized pages?",
+    "options": [
+      "Swapping",
+      "Contiguous allocation",
+      "Paging",
+      "Segmentation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Paging eliminates external fragmentation by mapping fixed-size logical pages to physical frames."
+  },
+  {
+    "id": "q_ccc352_8",
+    "subjectCode": "CCC-352",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "In Linux, which command is used to start, stop, enable, and check the status of systemd services?",
+    "options": [
+      "fsck",
+      "systemctl",
+      "umount",
+      "objdump"
+    ],
+    "correctIndex": 1,
+    "explanation": "systemctl is the primary utility for managing systemd services and units."
+  },
+  {
+    "id": "q_ccc352_9",
+    "subjectCode": "CCC-352",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which Linux command inspects the sections and headers of an ELF executable file?",
+    "options": [
+      "chmod",
+      "lsblk",
+      "readelf",
+      "stty"
+    ],
+    "correctIndex": 2,
+    "explanation": "readelf (and objdump) are used in OS Lab Week 12 to inspect compiled ELF executables."
+  },
+  {
+    "id": "q_ccc352_10",
+    "subjectCode": "CCC-352",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which disk scheduling algorithm services requests in one direction like an elevator, reversing only at the end of the disk?",
+    "options": [
+      "FCFS",
+      "SSTF",
+      "SCAN",
+      "Round Robin"
+    ],
+    "correctIndex": 2,
+    "explanation": "The SCAN (elevator) algorithm moves the disk arm back and forth across cylinders to prevent starvation."
+  },
+  {
+    "id": "q_cdc353_1",
+    "subjectCode": "CDC-353",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "What does UCD stand for in Human-Computer Interaction?",
+    "options": [
+      "Universal Code Design",
+      "User-Centered Design",
+      "Unified Control Device",
+      "Utility Cost Development"
+    ],
+    "correctIndex": 1,
+    "explanation": "User-Centered Design (UCD) puts user needs, testing, and iterative feedback at the heart of interface design."
+  },
+  {
+    "id": "q_cdc353_2",
+    "subjectCode": "CDC-353",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which usability evaluation method involves experts reviewing a UI against established principles without end-users present?",
+    "options": [
+      "Heuristic evaluation",
+      "A/B live deployment",
+      "Stress testing",
+      "Unit testing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Heuristic evaluation is an inspection method where evaluators judge a UI against usability heuristics (e.g., Nielsen's 10 heuristics)."
+  },
+  {
+    "id": "q_cdc353_3",
+    "subjectCode": "CDC-353",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "In HCI prototyping, what is the main advantage of low-fidelity wireframes over high-fidelity screens?",
+    "options": [
+      "They include final shader lighting",
+      "They are fast and cheap to create and iterate on early",
+      "They compile directly to Android APKs",
+      "They eliminate the need for user flows"
+    ],
+    "correctIndex": 1,
+    "explanation": "Low-fidelity wireframes focus on layout and flow, enabling rapid, low-cost iteration before visual polish."
+  },
+  {
+    "id": "q_cdc353_4",
+    "subjectCode": "CDC-353",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which rendering approach projects 3D geometric primitives forward onto a 2D image plane?",
+    "options": [
+      "Ray-casting",
+      "Backward rendering",
+      "Rasterization (Forward rendering)",
+      "Monte Carlo integration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rasterization projects 3D triangles onto screen pixels, whereas ray-casting traces rays backward from the eye."
+  },
+  {
+    "id": "q_cdc353_5",
+    "subjectCode": "CDC-353",
+    "weekRange": "mid",
+    "difficulty": "hard",
+    "question": "Which of the following best describes accessibility in HCI?",
+    "options": [
+      "Optimizing GPU clock speed for gaming",
+      "Designing products usable by people with diverse ages and disabilities",
+      "Translating menus into English only",
+      "Using smaller fonts to fit more data"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accessibility ensures inclusive interaction design for users regardless of age, sensory, motor, or cognitive impairments."
+  },
+  {
+    "id": "q_cdc353_6",
+    "subjectCode": "CDC-353",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which hidden-surface removal technique uses a per-pixel buffer to store depth values?",
+    "options": [
+      "Painter's algorithm",
+      "Z-buffer (Depth buffering)",
+      "MIP-mapping",
+      "Anti-aliasing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Depth buffering (Z-buffering) tracks the closest surface depth per pixel to resolve visibility and occlusion."
+  },
+  {
+    "id": "q_cdc353_7",
+    "subjectCode": "CDC-353",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "What problem does trilinear MIP-mapping primarily solve in texture mapping?",
+    "options": [
+      "Audio distortion",
+      "Aliasing and shimmering during texture minification",
+      "Deadlocks in shaders",
+      "Keyboard event latency"
+    ],
+    "correctIndex": 1,
+    "explanation": "MIP-mapping stores pre-filtered downscaled texture levels to reduce aliasing when distant surfaces appear small on screen."
+  },
+  {
+    "id": "q_cdc353_8",
+    "subjectCode": "CDC-353",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "Which transformation moves every vertex of a 2D or 3D object by a constant offset?",
+    "options": [
+      "Scaling",
+      "Rotation",
+      "Translation",
+      "Shearing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Translation shifts an object's position by adding fixed offsets along the X, Y, (and Z) axes."
+  },
+  {
+    "id": "q_cdc353_9",
+    "subjectCode": "CDC-353",
+    "weekRange": "final",
+    "difficulty": "hard",
+    "question": "Which limitation affects the classic Painter's algorithm for visibility?",
+    "options": [
+      "It cannot draw triangles",
+      "It fails on cyclically overlapping or intersecting polygons without splitting",
+      "It requires dedicated ray-tracing cores",
+      "It only works in 1D"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sorting polygons back-to-front fails when polygons intersect or overlap in a cycle unless they are split."
+  },
+  {
+    "id": "q_cdc353_10",
+    "subjectCode": "CDC-353",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which smooth parametric curve is defined by control points and widely used in computer graphics modeling?",
+    "options": [
+      "Bezier curve",
+      "Bubble curve",
+      "Manhattan curve",
+      "Huffman curve"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bezier and spline curves approximate smooth paths and surfaces using control points."
+  },
+  {
+    "id": "q_cdc333_1",
+    "subjectCode": "CDC-333",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which memory component is smallest, fastest, and sits closest to the CPU cores?",
+    "options": [
+      "Hard Disk Drive (HDD)",
+      "Main Memory (RAM)",
+      "Cache Memory",
+      "Optical Disc"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cache memory (L1/L2/L3) uses fast SRAM close to the CPU to exploit temporal and spatial locality."
+  },
+  {
+    "id": "q_cdc333_2",
+    "subjectCode": "CDC-333",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "In which addressing mode is the operand value embedded directly inside the instruction itself?",
+    "options": [
+      "Direct addressing",
+      "Indirect addressing",
+      "Immediate addressing",
+      "Indexed addressing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Immediate addressing stores the constant operand directly in the instruction word, avoiding a memory fetch."
+  },
+  {
+    "id": "q_cdc333_3",
+    "subjectCode": "CDC-333",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "What characterizes a superscalar processor?",
+    "options": [
+      "It executes only one instruction every ten cycles",
+      "It can issue and execute multiple instructions simultaneously in parallel pipelines",
+      "It has no ALU",
+      "It replaces RAM with magnetic tape"
+    ],
+    "correctIndex": 1,
+    "explanation": "Superscalar processors exploit Instruction-Level Parallelism (ILP) by dispatching multiple instructions per clock cycle."
+  },
+  {
+    "id": "q_cdc333_4",
+    "subjectCode": "CDC-333",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which set of lines connects the CPU, memory, and I/O modules for data, addresses, and control signals?",
+    "options": [
+      "System bus / interconnection structure",
+      "Ethernet cable",
+      "USB hub",
+      "GPU shader"
+    ],
+    "correctIndex": 0,
+    "explanation": "The system interconnection structure carries data, address, and control signals between major computer components."
+  },
+  {
+    "id": "q_cdc333_5",
+    "subjectCode": "CDC-333",
+    "weekRange": "mid",
+    "difficulty": "hard",
+    "question": "Which principle allows cache memory to achieve high hit rates?",
+    "options": [
+      "Principle of locality (temporal and spatial)",
+      "Round-robin scheduling",
+      "Two-factor authentication",
+      "Depth buffering"
+    ],
+    "correctIndex": 0,
+    "explanation": "Programs tend to reuse recently accessed data (temporal locality) and nearby memory addresses (spatial locality)."
+  },
+  {
+    "id": "q_cdc333_6",
+    "subjectCode": "CDC-333",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which architecture typically uses a smaller, simpler set of fixed-length instructions optimized for pipelining?",
+    "options": [
+      "CISC",
+      "RISC",
+      "Microprogrammed",
+      "Cluster"
+    ],
+    "correctIndex": 1,
+    "explanation": "RISC (Reduced Instruction Set Computer) emphasizes simple, uniform instructions ideal for deep pipelining."
+  },
+  {
+    "id": "q_cdc333_7",
+    "subjectCode": "CDC-333",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "What is the key benefit of instruction pipelining?",
+    "options": [
+      "It reduces the latency of a single isolated instruction",
+      "It increases instruction throughput by overlapping execution stages",
+      "It removes the need for registers",
+      "It lowers RAM capacity requirements"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pipelining overlaps fetch, decode, execute, memory, and write-back stages across multiple instructions to boost throughput."
+  },
+  {
+    "id": "q_cdc333_8",
+    "subjectCode": "CDC-333",
+    "weekRange": "final",
+    "difficulty": "hard",
+    "question": "How does a hardwired control unit differ from a microprogrammed control unit?",
+    "options": [
+      "Hardwired uses combinational logic gates; microprogrammed uses control memory storing microinstructions",
+      "Hardwired is slower but easier to modify",
+      "Microprogrammed has no clock signal",
+      "They are identical in hardware"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hardwired control is faster and built directly with logic circuits, whereas microprogrammed control stores control signals in ROM/control memory for flexibility."
+  },
+  {
+    "id": "q_cdc333_9",
+    "subjectCode": "CDC-333",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "What distinguishes an SMP (Symmetric Multiprocessor) system from a Cluster?",
+    "options": [
+      "SMP shares a single main memory and OS; clusters link independent nodes over a network",
+      "SMP cannot run multiple threads",
+      "Clusters share one physical CPU register file",
+      "Clusters cannot scale horizontally"
+    ],
+    "correctIndex": 0,
+    "explanation": "SMP uses tightly coupled CPUs sharing main memory under one OS; clusters connect standalone computers via a network."
+  },
+  {
+    "id": "q_cdc333_10",
+    "subjectCode": "CDC-333",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "Which formula correctly calculates CPU execution time?",
+    "options": [
+      "Instruction Count × CPI ÷ Clock Rate",
+      "Clock Rate × Cache Size",
+      "CPI ÷ Instruction Count",
+      "Memory Size × Bus Width"
+    ],
+    "correctIndex": 0,
+    "explanation": "CPU Time = (Instruction Count × CPI) / Clock Rate (or Instruction Count × CPI × Clock Cycle Time)."
+  },
+  {
+    "id": "q_cde371_1",
+    "subjectCode": "CDE-371",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which command-line tool queries DNS to display the IP address of a domain name?",
+    "options": [
+      "chmod",
+      "nslookup",
+      "mkdir",
+      "git"
+    ],
+    "correctIndex": 1,
+    "explanation": "nslookup queries Domain Name System (DNS) servers to resolve domain names to IP addresses."
+  },
+  {
+    "id": "q_cde371_2",
+    "subjectCode": "CDE-371",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "What is virtual hosting on a web server?",
+    "options": [
+      "Running a website without an IP address",
+      "Hosting multiple distinct domain names on a single physical server",
+      "Replacing HTML with binary code",
+      "Disabling HTTP responses"
+    ],
+    "correctIndex": 1,
+    "explanation": "Virtual hosting lets one web server serve multiple domains/websites by inspecting the HTTP Host header or IP."
+  },
+  {
+    "id": "q_cde371_3",
+    "subjectCode": "CDE-371",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which CSS layout module is best suited for two-dimensional layouts with both rows and columns?",
+    "options": [
+      "CSS Float",
+      "CSS Grid",
+      "Text-align",
+      "Inline display"
+    ],
+    "correctIndex": 1,
+    "explanation": "CSS Grid handles two-dimensional (row + column) layouts, while Flexbox is designed primarily for one-dimensional layouts."
+  },
+  {
+    "id": "q_cde371_4",
+    "subjectCode": "CDE-371",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which HTML5 semantic tag is specifically meant for primary site navigation links?",
+    "options": [
+      "<div>",
+      "<nav>",
+      "<span>",
+      "<br>"
+    ],
+    "correctIndex": 1,
+    "explanation": "Semantic HTML5 tags like <header>, <nav>, <section>, <article>, and <footer> give meaning to document structure."
+  },
+  {
+    "id": "q_cde371_5",
+    "subjectCode": "CDE-371",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "In JavaScript, which keyword declares a block-scoped variable that cannot be reassigned?",
+    "options": [
+      "var",
+      "let",
+      "const",
+      "static"
+    ],
+    "correctIndex": 2,
+    "explanation": "const is block-scoped and prevents reassignment of the variable binding, unlike let (mutable) and var (function-scoped)."
+  },
+  {
+    "id": "q_cde371_6",
+    "subjectCode": "CDE-371",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "Which React hook is used to perform side effects such as fetching data from an API?",
+    "options": [
+      "useState",
+      "useEffect",
+      "useRef",
+      "useContext"
+    ],
+    "correctIndex": 1,
+    "explanation": "useEffect handles side effects like API calls, subscriptions, timers, and manual DOM updates."
+  },
+  {
+    "id": "q_cde371_7",
+    "subjectCode": "CDE-371",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "How does REST typically differ from SOAP web services?",
+    "options": [
+      "REST is a strict XML-only protocol; SOAP uses JSON",
+      "REST is a lightweight architectural style using HTTP methods and commonly JSON",
+      "SOAP cannot run over HTTP",
+      "REST does not support GET or POST requests"
+    ],
+    "correctIndex": 1,
+    "explanation": "REST leverages standard HTTP verbs (GET, POST, PUT, DELETE) and usually JSON, whereas SOAP enforces strict XML envelopes."
+  },
+  {
+    "id": "q_cde371_8",
+    "subjectCode": "CDE-371",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which JavaScript method calls a callback when an event travels from the target element up through its ancestors?",
+    "options": [
+      "Event bubbling",
+      "CSS specificity",
+      "Chunked transfer",
+      "Tree shaking"
+    ],
+    "correctIndex": 0,
+    "explanation": "Event bubbling propagates events upward from the innermost target element to parent elements unless stopPropagation() is called."
+  },
+  {
+    "id": "q_cde371_9",
+    "subjectCode": "CDE-371",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "What does SEO stand for in Web Technologies?",
+    "options": [
+      "Secure Endpoint Operation",
+      "Search Engine Optimization",
+      "Server Event Output",
+      "Semantic Element Object"
+    ],
+    "correctIndex": 1,
+    "explanation": "SEO improves a website's visibility and ranking in organic search engine results."
+  },
+  {
+    "id": "q_cde371_10",
+    "subjectCode": "CDE-371",
+    "weekRange": "final",
+    "difficulty": "hard",
+    "question": "Which testing tools are introduced in Week 17 of the Web Technologies lab?",
+    "options": [
+      "Jest and React Testing Library",
+      "VirtualBox and fsck",
+      "OpenGL and GLUT",
+      "Android Studio and Logcat"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lab Week 17 covers React Router, browser debugging, and writing unit/component tests with Jest and React Testing Library."
+  },
+  {
+    "id": "q_cde315_1",
+    "subjectCode": "CDE-315",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Which Android Intent type declares a general action (like opening a browser or dialer) for the OS to resolve?",
+    "options": [
+      "Explicit Intent",
+      "Implicit Intent",
+      "Static Intent",
+      "Compiled Intent"
+    ],
+    "correctIndex": 1,
+    "explanation": "Implicit Intents specify an action and optional data URI rather than a concrete target Activity class."
+  },
+  {
+    "id": "q_cde315_2",
+    "subjectCode": "CDE-315",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "What sits at the very bottom layer of the classic Android OS software stack?",
+    "options": [
+      "Application Framework",
+      "Linux Kernel",
+      "Runtime Libraries",
+      "User Applications"
+    ],
+    "correctIndex": 1,
+    "explanation": "The Linux Kernel provides core hardware abstraction, drivers, memory management, and process security for Android."
+  },
+  {
+    "id": "q_cde315_3",
+    "subjectCode": "CDE-315",
+    "weekRange": "mid",
+    "difficulty": "easy",
+    "question": "Why should UI strings in Android apps be stored in res/values/strings.xml rather than hardcoded?",
+    "options": [
+      "It makes APKs impossible to install",
+      "It simplifies localization, reuse, and maintenance",
+      "Android forbids hardcoded text at compile time",
+      "It increases GPS accuracy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Externalizing strings into resources enables easy translation (localization) and centralized text management."
+  },
+  {
+    "id": "q_cde315_4",
+    "subjectCode": "CDE-315",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "Which Android component represents a modular, reusable portion of UI hosted inside an Activity?",
+    "options": [
+      "Fragment",
+      "Manifest",
+      "Gradle",
+      "ContentResolver"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fragments support flexible multi-pane layouts and navigation patterns (such as bottom navigation) inside a host Activity."
+  },
+  {
+    "id": "q_cde315_5",
+    "subjectCode": "CDE-315",
+    "weekRange": "mid",
+    "difficulty": "medium",
+    "question": "What typically happens to a traditional Android Activity when the user rotates the device screen?",
+    "options": [
+      "The app is permanently uninstalled",
+      "The Activity is destroyed and recreated for the new configuration",
+      "All SharedPreferences are erased",
+      "The Linux kernel restarts"
+    ],
+    "correctIndex": 1,
+    "explanation": "An orientation change is a configuration change that destroys and recreates the Activity unless state is preserved."
+  },
+  {
+    "id": "q_cde315_6",
+    "subjectCode": "CDE-315",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "Which Android API is best suited for persisting simple key-value pairs like a username?",
+    "options": [
+      "Room",
+      "SharedPreferences / DataStore",
+      "ContentProvider",
+      "Intent"
+    ],
+    "correctIndex": 1,
+    "explanation": "SharedPreferences (or Jetpack DataStore) efficiently stores small key-value pairs such as user settings and usernames."
+  },
+  {
+    "id": "q_cde315_7",
+    "subjectCode": "CDE-315",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Why must network calls (HTTP/REST API requests) NOT run directly on the Android main (UI) thread?",
+    "options": [
+      "The main thread lacks internet access",
+      "Blocking the main thread freezes the UI and triggers ANR errors",
+      "HTTP only works inside XML files",
+      "JSON cannot be parsed on the main thread"
+    ],
+    "correctIndex": 1,
+    "explanation": "Long-running I/O on the UI thread causes frame drops and Application Not Responding (ANR) dialogs; Android throws NetworkOnMainThreadException."
+  },
+  {
+    "id": "q_cde315_8",
+    "subjectCode": "CDE-315",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "What is the standard packaged installer file format generated for installing an Android app directly on a device?",
+    "options": [
+      ".exe",
+      ".apk",
+      ".dmg",
+      ".iso"
+    ],
+    "correctIndex": 1,
+    "explanation": "An APK (Android Package Kit) bundles the app's compiled code, resources, assets, and manifest for installation."
+  },
+  {
+    "id": "q_cde315_9",
+    "subjectCode": "CDE-315",
+    "weekRange": "final",
+    "difficulty": "medium",
+    "question": "Which major tradeoff must developers carefully manage in location-aware mobile applications?",
+    "options": [
+      "GPS accuracy versus battery/power consumption",
+      "Font size versus screen brightness only",
+      "CSS specificity versus HTML tags",
+      "BIOS settings versus RAM speed"
+    ],
+    "correctIndex": 0,
+    "explanation": "High-accuracy continuous GPS polling drains battery rapidly, so mobile apps balance location precision against power efficiency."
+  },
+  {
+    "id": "q_cde315_10",
+    "subjectCode": "CDE-315",
+    "weekRange": "final",
+    "difficulty": "easy",
+    "question": "Which feature of an Android Intent lets a Campus Feedback app open an email client with prefilled text?",
+    "options": [
+      "Extras (e.g., EXTRA_SUBJECT, EXTRA_TEXT)",
+      "SharedPreferences",
+      "Gradle plugins",
+      "Room DAO"
+    ],
+    "correctIndex": 0,
+    "explanation": "Intent extras carry key-value payloads like email recipients, subject lines, and body text to external apps."
+  }
+]

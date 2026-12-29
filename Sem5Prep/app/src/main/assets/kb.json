@@ -1,0 +1,95 @@
+[
+  {
+    "id": "kb_1",
+    "subjectCode": "GEN-121",
+    "title": "POLC Framework",
+    "content": "Planning (goals & strategies), Organizing (structure & resources), Leading (motivating & directing), Controlling (monitoring & KPIs).",
+    "tags": [
+      "polc",
+      "management",
+      "planning"
+    ],
+    "followUps": [
+      "Explain SWOT analysis",
+      "What is Kurt Lewin's model?"
+    ]
+  },
+  {
+    "id": "kb_2",
+    "subjectCode": "CCC-352",
+    "title": "Deadlock Conditions",
+    "content": "A deadlock requires Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait simultaneously.",
+    "tags": [
+      "deadlock",
+      "os",
+      "synchronization"
+    ],
+    "followUps": [
+      "What is thrashing?",
+      "Explain fork()"
+    ]
+  },
+  {
+    "id": "kb_3",
+    "subjectCode": "CDC-353",
+    "title": "Ray Tracing vs Rasterization",
+    "content": "Rasterization projects 3D triangles onto a 2D pixel grid (fast, real-time). Ray tracing simulates light rays bouncing through the scene (accurate reflections/shadows).",
+    "tags": [
+      "graphics",
+      "rendering",
+      "ray tracing"
+    ],
+    "followUps": [
+      "Explain Z-buffering",
+      "What is MIP-mapping?"
+    ]
+  },
+  {
+    "id": "kb_4",
+    "subjectCode": "CDC-333",
+    "title": "RISC vs CISC",
+    "content": "RISC uses simple fixed-length instructions and load/store architecture to enable efficient pipelining. CISC uses complex variable-length instructions to do more per instruction.",
+    "tags": [
+      "risc",
+      "cisc",
+      "architecture",
+      "pipelining"
+    ],
+    "followUps": [
+      "SMP vs Clusters",
+      "Hardwired vs Microprogrammed"
+    ]
+  },
+  {
+    "id": "kb_5",
+    "subjectCode": "CDE-371",
+    "title": "REST API & AJAX",
+    "content": "REST uses HTTP verbs (GET, POST, PUT, DELETE) and JSON payloads. AJAX / Fetch API updates web pages asynchronously without full reloads.",
+    "tags": [
+      "rest",
+      "ajax",
+      "json",
+      "http"
+    ],
+    "followUps": [
+      "React useState vs useEffect",
+      "Event bubbling"
+    ]
+  },
+  {
+    "id": "kb_6",
+    "subjectCode": "CDE-315",
+    "title": "Android Intents & Fragments",
+    "content": "Intents pass messages between components or launch external apps (Browser, Dialer, Email, SMS). Fragments represent modular UI portions inside an Activity.",
+    "tags": [
+      "android",
+      "intent",
+      "fragment",
+      "mobile"
+    ],
+    "followUps": [
+      "SharedPreferences",
+      "Orientation changes"
+    ]
+  }
+]

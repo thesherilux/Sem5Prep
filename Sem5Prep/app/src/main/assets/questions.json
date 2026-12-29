@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ex_gen121_1",
+    "subjectCode": "GEN-121",
+    "type": "mid",
+    "weeks": "1-8",
+    "question": "Differentiate between efficiency and effectiveness with workplace examples.",
+    "modelAnswer": "Efficiency is doing things right (minimizing resource waste). Effectiveness is doing the right things (achieving organizational goals).",
+    "markingScheme": [
+      "Definition of efficiency (2)",
+      "Definition of effectiveness (2)",
+      "Relevant example (2)"
+    ]
+  },
+  {
+    "id": "ex_ccc352_1",
+    "subjectCode": "CCC-352",
+    "type": "mid",
+    "weeks": "1-8",
+    "question": "Explain the four necessary conditions for a deadlock to occur.",
+    "modelAnswer": "Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.",
+    "markingScheme": [
+      "Each condition listed and explained (1.25 x 4 = 5)"
+    ]
+  },
+  {
+    "id": "ex_cdc353_1",
+    "subjectCode": "CDC-353",
+    "type": "final",
+    "weeks": "10-17",
+    "question": "Compare the Painter's algorithm and Z-buffering for visibility determination.",
+    "modelAnswer": "Painter's algorithm sorts polygons back-to-front by depth and draws them in order (fails on cyclic overlaps). Z-buffering stores a depth value per pixel and only overwrites if the new fragment is closer.",
+    "markingScheme": [
+      "Painter's algorithm (2.5)",
+      "Z-buffer (2.5)"
+    ]
+  },
+  {
+    "id": "ex_cdc333_1",
+    "subjectCode": "CDC-333",
+    "type": "final",
+    "weeks": "10-17",
+    "question": "Contrast Hardwired and Microprogrammed Control Units.",
+    "modelAnswer": "Hardwired uses combinational logic circuits (faster, harder to modify). Microprogrammed stores control signals in control memory as microinstructions (flexible, slightly slower).",
+    "markingScheme": [
+      "Speed & implementation (2.5)",
+      "Flexibility & use case (2.5)"
+    ]
+  },
+  {
+    "id": "ex_cde371_1",
+    "subjectCode": "CDE-371",
+    "type": "final",
+    "weeks": "10-17",
+    "question": "Explain the difference between Event Bubbling and Event Capturing in JavaScript.",
+    "modelAnswer": "In capturing, the event travels from window down to the target element. In bubbling, it travels from the target element up to the window.",
+    "markingScheme": [
+      "Direction of propagation (3)",
+      "stopPropagation usage (2)"
+    ]
+  },
+  {
+    "id": "ex_cde315_1",
+    "subjectCode": "CDE-315",
+    "type": "mid",
+    "weeks": "1-8",
+    "question": "How does Android handle screen orientation changes and state preservation?",
+    "modelAnswer": "Android destroys and recreates the Activity on configuration change; state can be preserved using onSaveInstanceState or ViewModel.",
+    "markingScheme": [
+      "Lifecycle impact (2)",
+      "State preservation mechanism (3)"
+    ]
+  }
+]

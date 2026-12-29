@@ -1,0 +1,296 @@
+[
+  {
+    "id": "fc_gen121_1",
+    "subjectCode": "GEN-121",
+    "front": "What does POLC stand for?",
+    "back": "Planning, Organizing, Leading, and Controlling.",
+    "note": "Week 1: Four core functions of management."
+  },
+  {
+    "id": "fc_gen121_2",
+    "subjectCode": "GEN-121",
+    "front": "What does PESTEL stand for?",
+    "back": "Political, Economic, Social, Technological, Environmental, Legal.",
+    "note": "Week 3: Used to analyze macro-environmental forces."
+  },
+  {
+    "id": "fc_gen121_3",
+    "subjectCode": "GEN-121",
+    "front": "SMART Goals vs. OKRs",
+    "back": "SMART defines Specific, Measurable, Achievable, Relevant, Time-bound goals. OKRs pair ambitious Objectives with measurable Key Results.",
+    "note": "Week 4: Strategic Goal Setting."
+  },
+  {
+    "id": "fc_gen121_4",
+    "subjectCode": "GEN-121",
+    "front": "What is Groupthink?",
+    "back": "A bias in cohesive groups where desire for harmony overrides critical evaluation of alternatives.",
+    "note": "Week 6: Managerial Decision-Making."
+  },
+  {
+    "id": "fc_gen121_5",
+    "subjectCode": "GEN-121",
+    "front": "Tuckman's 5 stages of team development",
+    "back": "Forming, Storming, Norming, Performing, Adjourning.",
+    "note": "Week 10: Group Dynamics."
+  },
+  {
+    "id": "fc_gen121_6",
+    "subjectCode": "GEN-121",
+    "front": "Kurt Lewin's 3-Step Change Model",
+    "back": "Unfreeze (prepare for change) → Change (implement transition) → Refreeze (stabilize new norm).",
+    "note": "Week 15: Change Management."
+  },
+  {
+    "id": "fc_gen128_1",
+    "subjectCode": "GEN-128",
+    "front": "Main themes of Surah Aal-e-Imran (Ayat 1–28)",
+    "back": "Truth of the Quran, Tawheed (Oneness of Allah), divine attributes, and Allah's knowledge of the hidden and manifest.",
+    "note": "Week 1."
+  },
+  {
+    "id": "fc_gen128_2",
+    "subjectCode": "GEN-128",
+    "front": "What is Mubahila in Surah Aal-e-Imran?",
+    "back": "A mutual invocation of Allah's curse between truthful and false claimants in the dialogue with the People of the Book regarding Hazrat Isa (AS).",
+    "note": "Week 2: Ayat 29–60."
+  },
+  {
+    "id": "fc_gen128_3",
+    "subjectCode": "GEN-128",
+    "front": "Key lessons from the Battle of Uhud",
+    "back": "Importance of obeying the Prophet (PBUH), patience (Sabr), steadfastness, and recognizing early signs of hypocrisy.",
+    "note": "Weeks 4–5: Surah Aal-e-Imran."
+  },
+  {
+    "id": "fc_gen128_4",
+    "subjectCode": "GEN-128",
+    "front": "Arabic Grammar: Wahid/Jama, Tazkeer-o-Tanees, Zamaer Muttasila",
+    "back": "Singular/Plural nouns, Masculine/Feminine gender distinctions, and Attached Pronouns.",
+    "note": "Week 8: Midterm Arabic Grammar."
+  },
+  {
+    "id": "fc_gen128_5",
+    "subjectCode": "GEN-128",
+    "front": "Core social injunctions in Surah An-Nisa (Ayat 1–37)",
+    "back": "Protection of orphans' rights, marriage rules, Haq Mehr (dower), inheritance shares (Wirasat), and social justice.",
+    "note": "Weeks 7 & 10."
+  },
+  {
+    "id": "fc_gen128_6",
+    "subjectCode": "GEN-128",
+    "front": "Define Fail Maazi, Fail Muzare, and Fail Amr",
+    "back": "Past tense (Maazi), Present/Future tense (Muzare), and Imperative/Command verb (Amr).",
+    "note": "Week 16: Final Arabic Grammar."
+  },
+  {
+    "id": "fc_ccc352_1",
+    "subjectCode": "CCC-352",
+    "front": "4 Coffman Conditions for Deadlock",
+    "back": "Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. All four must hold simultaneously.",
+    "note": "Week 8: Deadlocks."
+  },
+  {
+    "id": "fc_ccc352_2",
+    "subjectCode": "CCC-352",
+    "front": "Difference between Hard Link and Soft (Symbolic) Link",
+    "back": "Hard link points directly to the inode (survives original deletion). Soft link points to the path (breaks if original is deleted).",
+    "note": "OS Lab Week 5."
+  },
+  {
+    "id": "fc_ccc352_3",
+    "subjectCode": "CCC-352",
+    "front": "Critical Section Problem Requirements",
+    "back": "Mutual Exclusion, Progress, and Bounded Waiting.",
+    "note": "Week 6: Synchronization."
+  },
+  {
+    "id": "fc_ccc352_4",
+    "subjectCode": "CCC-352",
+    "front": "What is Demand Paging?",
+    "back": "A virtual memory technique that loads pages into RAM only when they are actually accessed (triggering a page fault on first access).",
+    "note": "Week 11: Virtual Memory."
+  },
+  {
+    "id": "fc_ccc352_5",
+    "subjectCode": "CCC-352",
+    "front": "What is Thrashing?",
+    "back": "Excessive paging where the OS spends more time swapping pages between RAM and disk than executing actual processes.",
+    "note": "Week 12: Virtual Memory."
+  },
+  {
+    "id": "fc_ccc352_6",
+    "subjectCode": "CCC-352",
+    "front": "Purpose of fork(), getpid(), and getppid()",
+    "back": "fork() creates a child process; getpid() returns the calling process's ID; getppid() returns the parent process's ID.",
+    "note": "OS Lab Week 13."
+  },
+  {
+    "id": "fc_cdc353_1",
+    "subjectCode": "CDC-353",
+    "front": "What is User-Centered Design (UCD)?",
+    "back": "An iterative design process that places end-users' needs, goals, and usability testing at every phase of development.",
+    "note": "Week 1: HCI Contexts."
+  },
+  {
+    "id": "fc_cdc353_2",
+    "subjectCode": "CDC-353",
+    "front": "Low-Fidelity vs. High-Fidelity Prototypes",
+    "back": "Low-fi uses simple wireframes for fast, cheap layout/flow iteration. High-fi mimics the final visual design and interactions.",
+    "note": "HCI Lab Weeks 4 & 6."
+  },
+  {
+    "id": "fc_cdc353_3",
+    "subjectCode": "CDC-353",
+    "front": "Forward vs. Backward Rendering",
+    "back": "Forward rendering (rasterization) projects 3D primitives onto the 2D screen. Backward rendering (ray-casting/tracing) traces rays from the camera into the scene.",
+    "note": "Week 7: CG Fundamentals."
+  },
+  {
+    "id": "fc_cdc353_4",
+    "subjectCode": "CDC-353",
+    "front": "Z-Buffer (Depth Buffering)",
+    "back": "Stores the smallest Z (depth) value seen so far for each pixel so only the closest visible surface is drawn.",
+    "note": "Week 11: Visibility & Occlusion."
+  },
+  {
+    "id": "fc_cdc353_5",
+    "subjectCode": "CDC-353",
+    "front": "What is MIP-mapping?",
+    "back": "Pre-computing downscaled versions of a texture to prevent aliasing and speed up rendering when objects appear far away.",
+    "note": "Week 13: Texturing."
+  },
+  {
+    "id": "fc_cdc353_6",
+    "subjectCode": "CDC-353",
+    "front": "Bezier & Spline Curves",
+    "back": "Smooth parametric curves controlled by anchor/control points used to model curved paths, fonts, and 3D surfaces.",
+    "note": "Week 17: Approximation Techniques."
+  },
+  {
+    "id": "fc_cdc333_1",
+    "subjectCode": "CDC-333",
+    "front": "Temporal vs. Spatial Locality",
+    "back": "Temporal: recently accessed data is likely to be reused soon. Spatial: addresses near a recently accessed address are likely to be accessed soon.",
+    "note": "Week 2 & 8: Cache Memory."
+  },
+  {
+    "id": "fc_cdc333_2",
+    "subjectCode": "CDC-333",
+    "front": "Immediate vs. Direct vs. Indirect Addressing",
+    "back": "Immediate: operand is inside the instruction. Direct: instruction holds memory address of operand. Indirect: instruction holds address of a pointer to the operand.",
+    "note": "Week 4: Addressing Modes."
+  },
+  {
+    "id": "fc_cdc333_3",
+    "subjectCode": "CDC-333",
+    "front": "RISC vs. CISC",
+    "back": "RISC uses simple, fixed-length instructions and load/store architecture optimized for pipelining. CISC uses complex, variable-length instructions.",
+    "note": "Week 11."
+  },
+  {
+    "id": "fc_cdc333_4",
+    "subjectCode": "CDC-333",
+    "front": "What are the 3 types of Pipeline Hazards?",
+    "back": "Structural (hardware resource conflict), Data (operand dependency), and Control (branching).",
+    "note": "Week 13: Pipelining."
+  },
+  {
+    "id": "fc_cdc333_5",
+    "subjectCode": "CDC-333",
+    "front": "Hardwired vs. Microprogrammed Control",
+    "back": "Hardwired uses fixed logic gates (faster, less flexible). Microprogrammed uses microinstructions in control memory (slower, easier to update).",
+    "note": "Week 15."
+  },
+  {
+    "id": "fc_cdc333_6",
+    "subjectCode": "CDC-333",
+    "front": "SMP vs. Cluster Multiprocessors",
+    "back": "SMP shares a single main memory and OS across CPUs. Clusters connect independent computers over a network, each with its own memory and OS.",
+    "note": "Week 16."
+  },
+  {
+    "id": "fc_cde371_1",
+    "subjectCode": "CDE-371",
+    "front": "CSS Box Model Layers (inside out)",
+    "back": "Content → Padding → Border → Margin.",
+    "note": "Lab Week 5."
+  },
+  {
+    "id": "fc_cde371_2",
+    "subjectCode": "CDE-371",
+    "front": "Flexbox vs. CSS Grid",
+    "back": "Flexbox is 1D (row OR column alignment). CSS Grid is 2D (simultaneous rows AND columns).",
+    "note": "Lab Week 6."
+  },
+  {
+    "id": "fc_cde371_3",
+    "subjectCode": "CDE-371",
+    "front": "SOAP vs. REST",
+    "back": "SOAP is a strict XML-based messaging protocol. REST is a lightweight architectural style using standard HTTP methods and typically JSON.",
+    "note": "Week 10: Web Services."
+  },
+  {
+    "id": "fc_cde371_4",
+    "subjectCode": "CDE-371",
+    "front": "Cookies vs. Local Storage",
+    "back": "Cookies (~4KB) are sent with every HTTP request and support expiry. Local Storage (~5–10MB) stays purely client-side until cleared.",
+    "note": "Week 12 / Lab Week 12."
+  },
+  {
+    "id": "fc_cde371_5",
+    "subjectCode": "CDE-371",
+    "front": "React useState vs. useEffect",
+    "back": "useState manages reactive component data that triggers re-renders. useEffect runs side effects like API fetches, timers, or subscriptions.",
+    "note": "Lab Weeks 14–16."
+  },
+  {
+    "id": "fc_cde371_6",
+    "subjectCode": "CDE-371",
+    "front": "What is AJAX?",
+    "back": "Asynchronous JavaScript and XML/JSON—updates parts of a web page dynamically by fetching server data without a full page reload.",
+    "note": "Week 15."
+  },
+  {
+    "id": "fc_cde315_1",
+    "subjectCode": "CDE-315",
+    "front": "Android OS Architecture Layers (bottom to top)",
+    "back": "Linux Kernel → HAL / Native Libraries & ART → Application Framework → System & User Apps.",
+    "note": "Week 3."
+  },
+  {
+    "id": "fc_cde315_2",
+    "subjectCode": "CDE-315",
+    "front": "Explicit vs. Implicit Intent",
+    "back": "Explicit Intent specifies the exact target component/Activity class. Implicit Intent declares a general action (e.g., open browser/dialer) for Android to resolve.",
+    "note": "Week 6."
+  },
+  {
+    "id": "fc_cde315_3",
+    "subjectCode": "CDE-315",
+    "front": "What happens to an Activity on screen rotation?",
+    "back": "By default, Android destroys and recreates the Activity to load configuration-specific resources.",
+    "note": "Week 7: Orientation Changes."
+  },
+  {
+    "id": "fc_cde315_4",
+    "subjectCode": "CDE-315",
+    "front": "SharedPreferences vs. Room Database",
+    "back": "SharedPreferences (or DataStore) stores small key-value settings. Room (SQLite wrapper) handles structured, relational, or large datasets.",
+    "note": "Week 10: Data Persistence."
+  },
+  {
+    "id": "fc_cde315_5",
+    "subjectCode": "CDE-315",
+    "front": "Why avoid HTTP calls on the Main Thread?",
+    "back": "It blocks UI rendering, causes ANR (Application Not Responding), and triggers NetworkOnMainThreadException.",
+    "note": "Week 14: Threading."
+  },
+  {
+    "id": "fc_cde315_6",
+    "subjectCode": "CDE-315",
+    "front": "What is an APK?",
+    "back": "Android Package Kit—the packaged file containing compiled bytecode, resources, assets, and AndroidManifest.xml used to install an app.",
+    "note": "Lab Week 16."
+  }
+]

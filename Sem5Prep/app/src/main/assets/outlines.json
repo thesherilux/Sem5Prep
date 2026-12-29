@@ -1,0 +1,1192 @@
+[
+  {
+    "courseCode": "GEN-121",
+    "title": "Introduction to Management",
+    "creditHours": "2 (2+0)",
+    "duration": "18 Weeks",
+    "description": "Whether operating within a multinational corporation, a creative agency, a non-profit organization, or an entrepreneurial startup, effective management is the cornerstone of organizational success. This course introduces students to the foundational pillars of management: Planning, Organizing, Leading, and Controlling (POLC). It blends classical management theories with modern workplace practices such as flat hierarchies, cross-functional teams, dynamic goal-setting metrics, and remote workforce models.",
+    "clos": [
+      {
+        "no": "CLO-1",
+        "description": "Explain the foundational functions of management (POLC) and trace how managerial roles have evolved from rigid industrial structures to modern agile environments."
+      },
+      {
+        "no": "CLO-2",
+        "description": "Apply strategic planning tools (SWOT, OKRs) and decision-making matrices to optimize constrained resources within an organizational unit."
+      },
+      {
+        "no": "CLO-3",
+        "description": "Analyze team dynamics, motivational drivers, and interpersonal conflict styles to foster collaboration in diverse work environments."
+      },
+      {
+        "no": "CLO-4",
+        "description": "Evaluate leadership styles, organizational control mechanisms, change models, and ethical CSR practices."
+      }
+    ],
+    "theoryWeeks": [
+      {
+        "week": 1,
+        "content": "Introduction to Organizations and Management: Defining an organization; efficiency vs. effectiveness; the 4 core functions of management (POLC). Universal application of management across industries."
+      },
+      {
+        "week": 2,
+        "content": "The Evolution of Management Thought: Classical administrative approaches vs. the Human Relations movement. Modern Systems Theory and Contingency management in volatile markets."
+      },
+      {
+        "week": 3,
+        "content": "Organizational Culture and Environment: Shared values, stories, and workplace environments. Assessing macro-environmental forces (PESTEL) affecting organizations in Pakistan."
+      },
+      {
+        "week": 4,
+        "content": "Foundations of Planning & Strategic Goal Setting: The operational planning process; defining SMART goals and introducing Objectives and Key Results (OKRs) used in modern corporate environments."
+      },
+      {
+        "week": 5,
+        "content": "Strategic Management & Competitive Advantage: Developing corporate and business-level strategies; formulating a SWOT analysis; identifying sustainable competitive advantages."
+      },
+      {
+        "week": 6,
+        "content": "Managerial Decision-Making: The rational decision-making model vs. bounded rationality; identifying common cognitive biases in group decisions; overcoming Groupthink."
+      },
+      {
+        "week": 7,
+        "content": "Designing Organizational Structures: Centralization vs. decentralization; line vs. staff authority; functional, divisional, and cross-functional matrix designs in the modern workforce."
+      },
+      {
+        "week": 8,
+        "content": "Human Resource Basics & Talent Management: Understanding the talent lifecycle: job analysis, competency-based recruitment basics, performance appraisals, and retention strategies."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Group Dynamics and High-Performance Teams: Classifying groups vs. teams; stages of group development (Tuckman's Model); building psychological safety and reducing social loafing."
+      },
+      {
+        "week": 11,
+        "content": "Motivating a Diverse Workforce: Content theories (Maslow, Herzberg) vs. Process theories (Expectancy, Equity). Tailoring intrinsic and extrinsic incentives for modern multi-generational teams."
+      },
+      {
+        "week": 12,
+        "content": "Leadership Paradigms in Modern Organizations: Trait and Behavioral theories; Situational and Contingency leadership models; Transformational vs. Transactional leadership styles."
+      },
+      {
+        "week": 13,
+        "content": "Managing Workplace Conflict & Communication: The communication process and interpersonal barriers; types of conflict; conflict resolution styles using the Thomas-Kilmann Grid."
+      },
+      {
+        "week": 14,
+        "content": "Foundations of Organizational Control: The 3-step management control loop; feedforward, concurrent, and feedback control models. Designing Key Performance Indicators (KPIs) for organizational units."
+      },
+      {
+        "week": 15,
+        "content": "Change Management and Innovation: Organizational inertia and why employees resist change; Kurt Lewin's three-step change model (Unfreeze, Change, Refreeze)."
+      },
+      {
+        "week": 16,
+        "content": "Managerial Ethics and Corporate Social Responsibility (CSR): Defining ethical boundaries in business; sustainability and green management practices; triple bottom line (People, Planet, Profit)."
+      },
+      {
+        "week": 17,
+        "content": "SEMESTER REVISION"
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "labWeeks": [],
+    "theoryWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "50%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Quiz / Assignment / Practical / Class Participation",
+        "weight": "20%"
+      }
+    ],
+    "labWeightage": [],
+    "recommendedBooks": [
+      "Robbins, S. P., Coulter, M., & DeCenzo, D. A. Fundamentals of Management.",
+      "Kinicki, A., & Williams, B. K. Management: A Practical Introduction. McGraw-Hill.",
+      "Daft, R. L. Management. Cengage Learning.",
+      "Harvard Business Review (HBR). HBR's 10 Must Reads on Managing People. Harvard Business Review Press.",
+      "Localized Materials: Contemporary corporate studies, operational profiles, and CSR initiatives documented by regional management reviews at LUMS and IBA Karachi."
+    ]
+  },
+  {
+    "courseCode": "GEN-128",
+    "title": "Teaching of Quran-II",
+    "creditHours": "1 (1+0)",
+    "duration": "18 Weeks",
+    "description": "Comprehensive study of selected portions from Surah Aal-e-Imran and Surah An-Nisa. Covers affirmation of faith, monotheism, attributes of Allah, lives of Prophets, interfaith dialogue, spending in the way of Allah, patience, early signs of hypocrisy, martyrdom, historical context of the Battle of Uhud, social and legal injunctions (rights of orphans, marriage, inheritance, women's rights, justice), migration, jihad, sincerity in worship, and basic Arabic grammar (singular/plural, gender, pronouns, and verb forms).",
+    "clos": [
+      {
+        "no": "CLO-1",
+        "description": "Comprehend key themes and teachings of Surah Aal-e-Imran and Surah An-Nisa with literal and idiomatic translation."
+      },
+      {
+        "no": "CLO-2",
+        "description": "Explain historical lessons from the Battle of Uhud, social justice injunctions, and moral responsibilities in contemporary life."
+      },
+      {
+        "no": "CLO-3",
+        "description": "Apply foundational Arabic grammar concepts (Wahid/Jama, Tazkeer-o-Tanees, attached pronouns, and verb tenses) to understand Quranic text."
+      }
+    ],
+    "theoryWeeks": [
+      {
+        "week": 1,
+        "content": "Surah Aal-e-Imran (Ayat 1-28): Truth of the Quran, Tawheed and attributes of Allah, invitation to turn toward Allah, knowledge of the hidden and manifest belongs only to Allah."
+      },
+      {
+        "week": 2,
+        "content": "Surah Aal-e-Imran (Ayat 29-60): Dialogue with the People of the Book, mention of Hazrat Isa (AS) and Hazrat Maryam (AS), invitation to Mubahila, interfaith ethics."
+      },
+      {
+        "week": 3,
+        "content": "Surah Aal-e-Imran (Ayat 61-91): Creed of Hazrat Ibrahim (AS), identity of the Muslim Ummah, spending in the way of Allah, responsibilities of the Ummah."
+      },
+      {
+        "week": 4,
+        "content": "Surah Aal-e-Imran (Ayat 92-120): Best Infaq in the way of Allah, background of the Battle of Uhud, tactics of the People of the Book, causes of the Battle of Uhud."
+      },
+      {
+        "week": 5,
+        "content": "Surah Aal-e-Imran (Ayat 121-150): Events of the Battle of Uhud, patience and perseverance (Sabr-o-Istiqlal), early signs of hypocrisy."
+      },
+      {
+        "week": 6,
+        "content": "Surah Aal-e-Imran (Ayat 151-180): Virtue of martyrs (Shuhada), identifying hypocrites (Munafiqeen), philosophy of trial, Islamic concept of martyrdom."
+      },
+      {
+        "week": 7,
+        "content": "Surah Aal-e-Imran (Ayat 181-200) & Surah An-Nisa (Ayat 1-10): Stinginess and denial of rights, rights of orphans, basic principles of marriage and inheritance, rights of women."
+      },
+      {
+        "week": 8,
+        "content": "Arabic Grammar: Singular and plural (Wahid Jama), masculine and feminine gender (Tazkeer-o-Tanees), attached pronouns (Zamaer Muttasila)."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Surah An-Nisa (Ayat 11-37): Rulings of inheritance (Wirasat), marriage matters, dower (Haq Mehr), justice and social justice."
+      },
+      {
+        "week": 11,
+        "content": "Surah An-Nisa (Ayat 38-65): Condemnation of showing off (Riyakari), hypocrisy, obedience to Allah and His Messenger (PBUH), referring disputes back to Allah and the Prophet (PBUH)."
+      },
+      {
+        "week": 12,
+        "content": "Surah An-Nisa (Ayat 66-94): Migration (Hijrah) and Jihad, recognizing oppressor and oppressed, rulings of Salah, reasons for Hijrah, rulings of Jihad."
+      },
+      {
+        "week": 13,
+        "content": "Surah An-Nisa (Ayat 95-122): Ranks of participation in Jihad, further explanation of hypocrisy, enmity of Shaytan, virtues of Jihad."
+      },
+      {
+        "week": 14,
+        "content": "Surah An-Nisa (Ayat 123-147): Reward and punishment, importance of justice, training in Dua and Zikr, reality of knowledge and action, society founded on justice."
+      },
+      {
+        "week": 15,
+        "content": "Surah An-Nisa (Ayat 148-176): Ill-suspicion and backbiting, truth of Hazrat Isa (AS), certainty of the Hereafter, concept of Trinity, concluding rules of inheritance, following Quran and Sunnah."
+      },
+      {
+        "week": 16,
+        "content": "Arabic Grammar: Definition and types of Past Tense (Fail Maazi), Present/Future Tense (Fail Muzare), Imperative Verb (Fail Amr)."
+      },
+      {
+        "week": 17,
+        "content": "REVISION"
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "labWeeks": [],
+    "theoryWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "50%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Quiz / Assignment / Practical / Class Participation",
+        "weight": "20%"
+      }
+    ],
+    "labWeightage": [],
+    "recommendedBooks": [
+      "Afham Tarjuma-tul-Quran (Vol. 1) by Dr. Mujahid Ahmad, Prof. Muhammad Akram Madani, Imtiaz Ahmad Tarar.",
+      "Any authentic translation/Tafseer containing word-for-word and idiomatic translation with brief commentary of Surah Aal-e-Imran and Surah An-Nisa."
+    ]
+  },
+  {
+    "courseCode": "CCC-352",
+    "title": "Operating Systems",
+    "creditHours": "3 (2+1)",
+    "duration": "18 Weeks",
+    "description": "To help students gain a general understanding of the principles and concepts governing the functions of operating systems and acquaint students with the layered approach that makes design, implementation and operation of the complex OS possible.",
+    "clos": [
+      {
+        "no": "CLO-1",
+        "description": "Understand the characteristics of different structures of Operating Systems and identify the core functions of Operating Systems."
+      },
+      {
+        "no": "CLO-2",
+        "description": "By using tools, analyze and evaluate the algorithms of the core functions of Operating Systems and explain the major performance issues."
+      },
+      {
+        "no": "CLO-3",
+        "description": "Demonstrate knowledge in applying system software and tools available in modern operating systems."
+      }
+    ],
+    "theoryWeeks": [
+      {
+        "week": 1,
+        "content": "Operating systems basics, functions of operating system, types of operating systems."
+      },
+      {
+        "week": 2,
+        "content": "System calls, process concept and scheduling."
+      },
+      {
+        "week": 3,
+        "content": "Inter-process communication, multithreaded programming, and multithreading models, Threading issues."
+      },
+      {
+        "week": 4,
+        "content": "Process scheduling algorithms."
+      },
+      {
+        "week": 5,
+        "content": "Thread scheduling, multiple-processor scheduling."
+      },
+      {
+        "week": 6,
+        "content": "Synchronization, critical section."
+      },
+      {
+        "week": 7,
+        "content": "Synchronization hardware, synchronization problems."
+      },
+      {
+        "week": 8,
+        "content": "Deadlocks, detecting and recovering from deadlocks."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Memory management, swapping, contiguous memory allocation."
+      },
+      {
+        "week": 11,
+        "content": "Segmentation & paging, virtual memory management, demand paging."
+      },
+      {
+        "week": 12,
+        "content": "Thrashing, memory-mapped files, file systems, file concept."
+      },
+      {
+        "week": 13,
+        "content": "Directory and disk structure, directory implementation."
+      },
+      {
+        "week": 14,
+        "content": "Free space management."
+      },
+      {
+        "week": 15,
+        "content": "Disk structure and scheduling."
+      },
+      {
+        "week": 16,
+        "content": "Swap space management, system protection."
+      },
+      {
+        "week": 17,
+        "content": "Virtual machines, operating system security."
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "labWeeks": [
+      {
+        "week": 1,
+        "content": "Install Oracle VirtualBox and Ubuntu Linux. Create a VM, configure settings, boot into Linux, explore desktop and basic terminal commands."
+      },
+      {
+        "week": 2,
+        "content": "Navigate the Linux file system using pwd, cd, ls, and tree. Explore /bin, /etc, /home, /usr, /var."
+      },
+      {
+        "week": 3,
+        "content": "Practice mount and umount. Display disk partitions using lsblk and blkid, verify file system integrity using fsck and e2fsck."
+      },
+      {
+        "week": 4,
+        "content": "Create files/directories and modify permissions using chmod and chown. Experiment with umask."
+      },
+      {
+        "week": 5,
+        "content": "Create and compare hard links and symbolic (soft) links using ln. Observe behavior after modifying or deleting the original file."
+      },
+      {
+        "week": 6,
+        "content": "Configure and test special permissions (SUID, SGID, and Sticky Bit) on files and directories."
+      },
+      {
+        "week": 7,
+        "content": "Explore /dev directory and device files. View and modify terminal settings using stty."
+      },
+      {
+        "week": 8,
+        "content": "Revision"
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Manage Linux services using systemctl (start, stop, restart, enable, disable, status). Create a custom systemd service."
+      },
+      {
+        "week": 11,
+        "content": "Study Linux boot process via GRUB configuration files and system logs from bootloader to systemd."
+      },
+      {
+        "week": 12,
+        "content": "Write, compile, and execute a C program using gcc. Inspect executable using objdump and readelf."
+      },
+      {
+        "week": 13,
+        "content": "Develop C programs demonstrating fork(), getpid(), getppid(), and practice I/O redirection in Linux shell."
+      },
+      {
+        "week": 14,
+        "content": "Demonstrate IPC using unnamed pipes and FIFOs. Send signals using kill and observe behaviors."
+      },
+      {
+        "week": 15,
+        "content": "Write multithreaded C programs using POSIX threads (pthread_create, pthread_join) and mutex locks."
+      },
+      {
+        "week": 16,
+        "content": "Experiment with CPU scheduling priorities and affinity. Create/format a file system using mkfs and mke2fs."
+      },
+      {
+        "week": 17,
+        "content": "Revision"
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "theoryWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "50%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Quiz / Assignment / Practical / Class Participation",
+        "weight": "20%"
+      }
+    ],
+    "labWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "20%"
+      },
+      {
+        "component": "Experiment / Lab Reports / Viva Voce / Project / PBL",
+        "weight": "50%"
+      }
+    ],
+    "recommendedBooks": [
+      "Operating System Concepts, 9th Edition by Abraham Silberschatz.",
+      "Modern Operating Systems, 4th Edition by Andrew S. Tanenbaum.",
+      "Operating Systems: Internals and Design Principles, 9th Edition by William Stallings."
+    ]
+  },
+  {
+    "courseCode": "CDC-353",
+    "title": "HCI & Computer Graphics",
+    "creditHours": "3 (2+1)",
+    "duration": "18 Weeks",
+    "description": "Explores the dynamic intersection of Human-Computer Interaction (HCI) and Computer Graphics. Covers HCI contexts, user-centered design, usability principles, visual design elements, and accessibility alongside Computer Graphics fundamentals including rendering techniques, geometric modeling, and interactive graphics programming with OpenGL.",
+    "clos": [
+      {
+        "no": "CLO-1",
+        "description": "Explain context of HCI and different measures for evaluation, and basic principles of implementing computer graphics."
+      },
+      {
+        "no": "CLO-2",
+        "description": "Apply principles of good design for people from the perspective of age and disabilities."
+      },
+      {
+        "no": "CLO-3",
+        "description": "Analyze techniques for user-centered design for medium-sized software."
+      },
+      {
+        "no": "CLO-4",
+        "description": "Evaluate the usability of a medium-sized software user interface."
+      },
+      {
+        "no": "CLO-5",
+        "description": "Comprehend the structure of modern computer graphics systems."
+      },
+      {
+        "no": "CLO-6",
+        "description": "Compare key algorithms for modeling and rendering graphical data."
+      },
+      {
+        "no": "CLO-7",
+        "description": "Develop interactive computer graphics programs using OpenGL."
+      }
+    ],
+    "theoryWeeks": [
+      {
+        "week": 1,
+        "content": "Contexts for HCI, Psychology of usable things, Processes for User-Centered Design."
+      },
+      {
+        "week": 2,
+        "content": "Metrics and Measures for Evaluation, Usability heuristics and principles of Usability testing, Physical capabilities."
+      },
+      {
+        "week": 3,
+        "content": "Cognitive and social models for interaction design, Principles of good interaction design."
+      },
+      {
+        "week": 4,
+        "content": "Accessibility, Principles of GUI, Visual design elements, Data gathering, Task analysis, Prototyping, Help and user documentation."
+      },
+      {
+        "week": 5,
+        "content": "Internationalization, Usability inspection methods, Usability testing methods, New Interaction Technologies, Usability in practice."
+      },
+      {
+        "week": 6,
+        "content": "Visual Design and Typography, Icon Design, Ubiquitous, Augmented and Virtual Reality."
+      },
+      {
+        "week": 7,
+        "content": "Computer Graphics Fundamental Concepts: forward and backward rendering (ray-casting and rasterization)."
+      },
+      {
+        "week": 8,
+        "content": "Applications of computer graphics: game engines, CAD, visualization, VR, polygonal representation, basic radiometry, similar triangles, projection model."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Use of standard graphics APIs (HCI, GUI construction), basic rendering: emission and scattering of light and numerical integration."
+      },
+      {
+        "week": 11,
+        "content": "Affine and coordinate system transformations, ray tracing, visibility and occlusion, depth buffering."
+      },
+      {
+        "week": 12,
+        "content": "Painter's algorithm, ray tracing, forward and backward rendering equation."
+      },
+      {
+        "week": 13,
+        "content": "Simple triangle rasterization, rendering with a shader-based API, texture mapping, minification and magnification (trilinear MIP-mapping)."
+      },
+      {
+        "week": 14,
+        "content": "Application of spatial data structures to rendering, sampling and anti-aliasing."
+      },
+      {
+        "week": 15,
+        "content": "Scene graphs and the graphics pipeline; geometric modeling."
+      },
+      {
+        "week": 16,
+        "content": "Basic geometric operations such as intersection calculation, proximity tests, polynomial curves and surfaces."
+      },
+      {
+        "week": 17,
+        "content": "Approximation techniques: polynomial curves, Bezier curves, spline curves and surfaces, animation as a sequence of still images."
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "labWeeks": [
+      {
+        "week": 1,
+        "content": "Create a basic frame structure for a website or Mobile App."
+      },
+      {
+        "week": 2,
+        "content": "Design a Website Landing Page Banner or Mobile App Welcome Screen."
+      },
+      {
+        "week": 3,
+        "content": "Create a Sitemap and User Flow for a Website or Mobile App."
+      },
+      {
+        "week": 4,
+        "content": "Create Low-Fidelity Wireframes for a Website (3 Pages) or Mobile App (3 Screens)."
+      },
+      {
+        "week": 5,
+        "content": "Develop a Component Library for a Website or Mobile App."
+      },
+      {
+        "week": 6,
+        "content": "Design High-Fidelity Screens for a Website or Mobile App."
+      },
+      {
+        "week": 7,
+        "content": "Create an Interactive Prototype for a Website or Mobile App."
+      },
+      {
+        "week": 8,
+        "content": "Present a Complete Website or Mobile App UI/UX Project."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Install and configure OpenGL. Develop a basic program to create a window and display graphical output."
+      },
+      {
+        "week": 11,
+        "content": "Create multiple 2D geometric shapes and a simple drawing application."
+      },
+      {
+        "week": 12,
+        "content": "Implement keyboard-controlled transformations on 2D objects."
+      },
+      {
+        "week": 13,
+        "content": "Develop an animated scene such as a moving car, rotating fan, bouncing ball, or solar system."
+      },
+      {
+        "week": 14,
+        "content": "Design and render basic 3D objects such as cubes, pyramids, and prisms."
+      },
+      {
+        "week": 15,
+        "content": "Apply lighting effects to create realistic 3D scenes."
+      },
+      {
+        "week": 16,
+        "content": "Develop an interactive textured graphics application."
+      },
+      {
+        "week": 17,
+        "content": "Present a complete graphics project (2D game, simulation, educational tool, or interactive 3D app)."
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "theoryWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "50%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Quiz / Assignment / Practical / Class Participation",
+        "weight": "20%"
+      }
+    ],
+    "labWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "20%"
+      },
+      {
+        "component": "Experiment / Lab Reports / Viva Voce / Project / PBL",
+        "weight": "50%"
+      }
+    ],
+    "recommendedBooks": [
+      "Designing the User Interface, Ben Shneiderman and Catherine Plaisant, 6th Ed, Pearson, 2016.",
+      "Designing Interactive Systems, Benyon, D., 3rd Ed., Pearson, 2013.",
+      "About Face: The Essentials of Interaction Design, Alan Cooper et al., 4th Ed., Wiley, 2014.",
+      "Computer Graphics with OpenGL, 4th Edition, Donald D. Hearn, Prentice Hall, 2010.",
+      "Foundations of 3D Computer Graphics, S. J. Gortler, MIT Press, 2012.",
+      "Real-Time Rendering, 3rd Edition, A K Peters, 2008."
+    ]
+  },
+  {
+    "courseCode": "CDC-333",
+    "title": "Computer Architecture",
+    "creditHours": "3 (3+0)",
+    "duration": "18 Weeks",
+    "description": "Focuses on understanding how computers work by exploring the processor, memory, I/O system, data representation, peripherals, and parallel architectures. Analyzes performance evaluation, limitations, and design tradeoffs in single-processor and multicore computing systems.",
+    "clos": [
+      {
+        "no": "CLO-1",
+        "description": "Comprehend the operations of key elements within a computer system, such as CPU, control unit, memory, I/O, and storage."
+      },
+      {
+        "no": "CLO-2",
+        "description": "Grasp the principles of designing instruction sets, encompassing RISC architectures and fundamental assembly programming."
+      },
+      {
+        "no": "CLO-3",
+        "description": "Acquire knowledge about pipelining and parallelism features employed in single processors, multiple processors, and multicore architectures."
+      }
+    ],
+    "theoryWeeks": [
+      {
+        "week": 1,
+        "content": "Introduction to Computer Architecture: Computer System Evolution, Performance and other Issues."
+      },
+      {
+        "week": 2,
+        "content": "Computer System Components, Memory System: Cache Memory System, Internal Memory System, External Storage System."
+      },
+      {
+        "week": 3,
+        "content": "External storage and Input/Output System, Instruction Set Characteristics and Functions."
+      },
+      {
+        "week": 4,
+        "content": "Addressing Modes and Formats: Instruction Set Characteristics, Instruction Set Addressing Modes."
+      },
+      {
+        "week": 5,
+        "content": "Processor Structure and Function, Instruction-Level Parallelism."
+      },
+      {
+        "week": 6,
+        "content": "Types of Architectures: Superscalar Processors, Parallel Architectures, Multi-cores, Performance Evaluation."
+      },
+      {
+        "week": 7,
+        "content": "A Top-Level View of Computer Function and Interconnection, Internal Memory Technology."
+      },
+      {
+        "week": 8,
+        "content": "Cache Memory, External Memory, Intel instruction set and Formats."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Performance measurement and Benchmarking, Input Output Devices."
+      },
+      {
+        "week": 11,
+        "content": "Reduced Instruction Set Computers (RISC) vs CISC etc."
+      },
+      {
+        "week": 12,
+        "content": "CPU Performance, Improvement techniques."
+      },
+      {
+        "week": 13,
+        "content": "Functional parallelism i.e. Pipelining support."
+      },
+      {
+        "week": 14,
+        "content": "Instruction-Level Parallelism and Superscalar Processors."
+      },
+      {
+        "week": 15,
+        "content": "Hardwired / Microprogrammed Architectures."
+      },
+      {
+        "week": 16,
+        "content": "Multiprocessor Systems: SMP versus Clusters."
+      },
+      {
+        "week": 17,
+        "content": "Multicore Architectures and future directions."
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "labWeeks": [],
+    "theoryWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "50%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Quiz / Assignment / Practical / Class Participation",
+        "weight": "20%"
+      }
+    ],
+    "labWeightage": [],
+    "recommendedBooks": [
+      "Computer Organization and Design: The Hardware/Software Interface, 3rd Edition, Patterson & Hennessy.",
+      "Computer Organization & Architecture, 8th Edition, William Stallings."
+    ]
+  },
+  {
+    "courseCode": "CDE-371",
+    "title": "Web Technologies",
+    "creditHours": "3 (2+1)",
+    "duration": "18 Weeks",
+    "description": "Covers the fundamental building blocks of the internet and diverse technologies powering the web—from core web application concepts, server configuration, and protocols to client-side scripting, AJAX, JSON, React, search technologies, and SEO.",
+    "clos": [
+      {
+        "no": "CLO-1",
+        "description": "Understand the fundamentals of web technologies and their applications."
+      },
+      {
+        "no": "CLO-2",
+        "description": "Apply knowledge in building and configuring web servers."
+      },
+      {
+        "no": "CLO-3",
+        "description": "Develop skills in client-side scripting using JavaScript and AJAX."
+      },
+      {
+        "no": "CLO-4",
+        "description": "Gain proficiency in search technologies, SEO, and emerging web frameworks; evaluate web pages and SEO tags."
+      },
+      {
+        "no": "CLO-5",
+        "description": "Proficiently use modern tools and techniques to create solutions for complex web problems."
+      }
+    ],
+    "theoryWeeks": [
+      {
+        "week": 1,
+        "content": "Introduction to Web Applications."
+      },
+      {
+        "week": 2,
+        "content": "TCP/IP Application Services."
+      },
+      {
+        "week": 3,
+        "content": "Web Servers: Basic Operation, Virtual hosting."
+      },
+      {
+        "week": 4,
+        "content": "Chunked transfers, Caching support, Extensibility."
+      },
+      {
+        "week": 5,
+        "content": "SGML, HTML5 Languages and Applications."
+      },
+      {
+        "week": 6,
+        "content": "CSS3, XML Languages and Applications."
+      },
+      {
+        "week": 7,
+        "content": "Core XML, XHTML."
+      },
+      {
+        "week": 8,
+        "content": "XHTML MP."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Web Service: SOAP, REST, WML, XSL."
+      },
+      {
+        "week": 11,
+        "content": "Web Services: Operations, Processing HTTP Requests, Processing HTTP Responses."
+      },
+      {
+        "week": 12,
+        "content": "Cookie Coordination, Privacy and P3P, Complex HTTP Interactions."
+      },
+      {
+        "week": 13,
+        "content": "Dynamic Content Delivery, Server Configuration, Server Security."
+      },
+      {
+        "week": 14,
+        "content": "Web Browsers Architecture and Processes, Active Browser Pages, JavaScript."
+      },
+      {
+        "week": 15,
+        "content": "DHTML, AJAX, JSON, Approaches to Web Application Development."
+      },
+      {
+        "week": 16,
+        "content": "Programming in any Scripting language, Search Technologies, Search Engine Optimization."
+      },
+      {
+        "week": 17,
+        "content": "XML Query Language, Semantic Web, Future Web Application Framework."
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "labWeeks": [
+      {
+        "week": 1,
+        "content": "Compare web browsers, analyze URL structure, use ping & nslookup, compare IPv4 and IPv6."
+      },
+      {
+        "week": 2,
+        "content": "Trace DNS lookup, draw client-server cycle, diagram 1-tier, 2-tier & 3-tier architectures."
+      },
+      {
+        "week": 3,
+        "content": "Build HTML page with headings, paragraphs, lists, hyperlinks, images, tables, and a registration form."
+      },
+      {
+        "week": 4,
+        "content": "Create semantic HTML5 page (header, nav, section, article, footer), audio/video, compare inline/internal/external CSS."
+      },
+      {
+        "week": 5,
+        "content": "CSS classes/IDs, specificity, colors/fonts/borders, box model via browser DevTools."
+      },
+      {
+        "week": 6,
+        "content": "Positioning & Float, Flexbox navigation menu, CSS Grid photo gallery, media queries."
+      },
+      {
+        "week": 7,
+        "content": "Install Tailwind CSS via CDN, build responsive Navbar, Hero section & Card components."
+      },
+      {
+        "week": 8,
+        "content": "JS variables (var/let/const), arithmetic/logical ops, if-else, switch, for/while/do-while loops."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "JS user-defined functions, scope, arrays & objects, higher-order functions, try-catch."
+      },
+      {
+        "week": 11,
+        "content": "DOM selection (getElementById, querySelector), modify content/styles, dynamic elements, map/filter/reduce."
+      },
+      {
+        "week": 12,
+        "content": "Click/keyboard events, event bubbling & capturing, preventDefault/stopPropagation, Local Storage & Cookies."
+      },
+      {
+        "week": 13,
+        "content": "Create/parse JSON, XMLHttpRequest, fetch data from public REST API and display dynamically."
+      },
+      {
+        "week": 14,
+        "content": "Install React using Vite, create components, JSX syntax, props, and useState."
+      },
+      {
+        "week": 15,
+        "content": "Reusable components, React events, controlled forms, refs, API fetching."
+      },
+      {
+        "week": 16,
+        "content": "useState & useEffect, CRUD functionality: To-Do app (Add, Update, Delete, Complete)."
+      },
+      {
+        "week": 17,
+        "content": "Configure React Router, debug with browser DevTools, write tests with Jest & React Testing Library."
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "theoryWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "50%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Quiz / Assignment / Practical / Class Participation",
+        "weight": "20%"
+      }
+    ],
+    "labWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "20%"
+      },
+      {
+        "component": "Experiment / Lab Reports / Viva Voce / Project / PBL",
+        "weight": "50%"
+      }
+    ],
+    "recommendedBooks": [
+      "Web Application Architecture: Principles, Protocols and Practices, Leon Shklar & Richard Rosen, Wiley, 2nd Ed., 2009.",
+      "Web Technologies: A Computer Science Perspective, Jeffrey C. Jackson, Prentice Hall, 1st Ed., 2006."
+    ]
+  },
+  {
+    "courseCode": "CDE-315",
+    "title": "Mobile Application Development",
+    "creditHours": "3 (2+1)",
+    "duration": "18 Weeks",
+    "description": "Provides a comprehensive journey through mobile development platforms. Covers building and deploying mobile applications, mobile programming languages, overcoming mobility/wireless constraints, and essential architectures and frameworks for mobile app development.",
+    "clos": [
+      {
+        "no": "CLO-1",
+        "description": "Discuss different architectures & frameworks for Mobile Application development."
+      },
+      {
+        "no": "CLO-2",
+        "description": "Develop mobile applications using current software development environments."
+      },
+      {
+        "no": "CLO-3",
+        "description": "Compare the different performance tradeoffs in mobile application development."
+      },
+      {
+        "no": "CLO-4",
+        "description": "Proficiently use modern tools and techniques to create solutions for solving complex problems."
+      }
+    ],
+    "theoryWeeks": [
+      {
+        "week": 1,
+        "content": "Introduction and importance of mobile applications, Mobile Application Development Platforms."
+      },
+      {
+        "week": 2,
+        "content": "HTML5 for Mobiles."
+      },
+      {
+        "week": 3,
+        "content": "Android OS: Architecture, Framework and Application Development."
+      },
+      {
+        "week": 4,
+        "content": "iOS: Architecture, Framework."
+      },
+      {
+        "week": 5,
+        "content": "Application Development with Windows Mobile; Eclipse; Fragments."
+      },
+      {
+        "week": 6,
+        "content": "Calling Built-in Applications using Intents; Displaying Notifications."
+      },
+      {
+        "week": 7,
+        "content": "Components of a Screen; Adapting to Display Orientation; Managing Changes to Screen Orientation."
+      },
+      {
+        "week": 8,
+        "content": "Utilizing the Action Bar; Creating the User Interface."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Listening for UI Notifications; Views; User Preferences; Persisting Data; Sharing Data."
+      },
+      {
+        "week": 11,
+        "content": "Sending SMS Messages; Getting Feedback; Sending E-mail."
+      },
+      {
+        "week": 12,
+        "content": "Displaying Maps; Consuming Web Services Using HTTP."
+      },
+      {
+        "week": 13,
+        "content": "Web Services: Accessing and creating."
+      },
+      {
+        "week": 14,
+        "content": "Threading; Publishing Android Applications."
+      },
+      {
+        "week": 15,
+        "content": "Deployment on App Stores, Mobile Programming Languages."
+      },
+      {
+        "week": 16,
+        "content": "Challenges with Mobility and Wireless Communication; Location-aware Applications."
+      },
+      {
+        "week": 17,
+        "content": "Performance/Power Tradeoffs; Mobile Platform Constraints; Emerging Technologies."
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "labWeeks": [
+      {
+        "week": 1,
+        "content": "Install Android Studio and create a simple 'Hello World' application."
+      },
+      {
+        "week": 2,
+        "content": "Create a mobile-friendly webpage containing headings, images, links, and forms."
+      },
+      {
+        "week": 3,
+        "content": "Create a student information app: change image and name from resource and string folders."
+      },
+      {
+        "week": 4,
+        "content": "Create two activities and navigate between them."
+      },
+      {
+        "week": 5,
+        "content": "Make a bottom navigation using fragments inside a single host."
+      },
+      {
+        "week": 6,
+        "content": "Open Browser and Dialer using buttons (Implicit Intents)."
+      },
+      {
+        "week": 7,
+        "content": "Design a registration form using TextView, EditText, Button, and RadioButton controls."
+      },
+      {
+        "week": 8,
+        "content": "Create a simple menu and display messages when menu items are selected."
+      },
+      {
+        "week": 9,
+        "content": "MID TERM EXAMS"
+      },
+      {
+        "week": 10,
+        "content": "Store and retrieve a username using SharedPreferences."
+      },
+      {
+        "week": 11,
+        "content": "Create an application that opens SMS or Email apps with prefilled text."
+      },
+      {
+        "week": 12,
+        "content": "Display data from a simple API."
+      },
+      {
+        "week": 13,
+        "content": "Create a countdown timer."
+      },
+      {
+        "week": 14,
+        "content": "Display a location on Google Maps using coordinates."
+      },
+      {
+        "week": 15,
+        "content": "Create an application that displays the device's current location coordinates."
+      },
+      {
+        "week": 16,
+        "content": "Generate an APK file and install it on an Android device or emulator."
+      },
+      {
+        "week": 17,
+        "content": "Develop a Campus Feedback App (email form, 10-minute timer, current location, success message)."
+      },
+      {
+        "week": 18,
+        "content": "END SEMESTER EXAMS"
+      }
+    ],
+    "theoryWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "50%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Quiz / Assignment / Practical / Class Participation",
+        "weight": "20%"
+      }
+    ],
+    "labWeightage": [
+      {
+        "component": "End-Semester Exam",
+        "weight": "30%"
+      },
+      {
+        "component": "Mid-Semester Exam",
+        "weight": "20%"
+      },
+      {
+        "component": "Experiment / Lab Reports / Viva Voce / Project / PBL",
+        "weight": "50%"
+      }
+    ],
+    "recommendedBooks": [
+      "Professional Android Application Development, Reto Meier, Wrox, 2015.",
+      "iOS Programming: The Big Nerd Ranch Guide, Conway, Hillegass & Keur, 5th Ed., 2014.",
+      "Android Programming: The Big Nerd Ranch Guide, Phillips & Hardy, 2nd Ed., 2014."
+    ]
+  }
+]
