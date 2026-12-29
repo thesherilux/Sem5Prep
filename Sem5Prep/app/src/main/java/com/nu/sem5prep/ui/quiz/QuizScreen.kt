@@ -1,6 +1,7 @@
 package com.nu.sem5prep.ui.quiz
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -19,13 +21,18 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Shuffle
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -34,12 +41,18 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,50 +62,102 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.nu.sem5prep.data.datastore.SettingsDataStore
+import com.nu.sem5prep.data.db.AppDatabase
+import com.nu.sem5prep.data.db.entities.QuizResult
+import com.nu.sem5prep.data.model.QuizQuestion
 import com.nu.sem5prep.data.repository.AssetLoader
+import kotlinx.coroutines.launch
+import kotlin.random.Random
 
 private val CorrectGreen = Color(0xFF2E7D32)
 private val CorrectGreenBg = Color(0xFFE8F5E9)
 private val WrongRed = Color(0xFFC62828)
 private val WrongRedBg = Color(0xFFFFEBEE)
 
+private fun shuffleQuestionOptions(q: QuizQuestion, rng: Random): QuizQuestion {
+    val indexed = q.options.mapIndexed { idx, text -> idx to text }.shuffled(rng)
+    val newCorrect = indexed.indexOfFirst { it.first == q.correctIndex }.coerceAtLeast(0)
+    return q.copy(
+        options = indexed.map { it.second },
+        correctIndex = newCorrect
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuizScreen(
     subjectCode: String,
     weekRange: String,
+    weekNumber: Int = 0,
+    showBack: Boolean = true,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
-    val normalizedSubject = remember(subjectCode) { subjectCode.trim() }
-    val normalizedRange = remember(weekRange) {
-        weekRange.trim().lowercase().ifEmpty { "all" }
-    }
+    val scope = rememberCoroutineScope()
+    val db = remember { AppDatabase.get(context) }
+    val courses = remember { AssetLoader.loadCourses(context) }
+    val history by db.quizDao().getAll().collectAsState(initial = emptyList())
 
-    val questionsResult = remember(normalizedSubject, normalizedRange) {
+    var activeSubject by remember(subjectCode) { mutableStateOf(subjectCode.trim()) }
+    var activeRange by remember(weekRange, weekNumber) {
+        val raw = weekRange.trim().lowercase()
+        mutableStateOf(
+            when {
+                raw == "mid" || raw == "final" -> raw
+                weekNumber in 1..8 -> "mid"
+                weekNumber >= 10 -> "final"
+                else -> "all"
+            }
+        )
+    }
+    var activeWeek by remember(weekNumber) { mutableIntStateOf(weekNumber) }
+    var shuffleSeed by remember { mutableLongStateOf(System.nanoTime()) }
+    var showHistoryDialog by remember { mutableStateOf(false) }
+
+    val questionsResult = remember(activeSubject, activeRange, activeWeek, shuffleSeed) {
+        val rng = Random(shuffleSeed)
         val allQuizzes = AssetLoader.loadQuizzes(context)
-        val bySubject = if (normalizedSubject.isBlank()) {
+        val bySubject = if (activeSubject.isBlank()) {
             allQuizzes
         } else {
-            allQuizzes.filter { it.subjectCode.trim().equals(normalizedSubject, ignoreCase = true) }
+            allQuizzes.filter { it.subjectCode.trim().equals(activeSubject, ignoreCase = true) }
         }
-        val bySubjectAndRange = if (normalizedRange == "all") {
+        val byExactWeek = if (activeWeek > 0) {
+            bySubject.filter { it.week == activeWeek }
+        } else {
+            emptyList()
+        }
+        val bySubjectAndRange = if (activeRange == "all") {
             bySubject
         } else {
-            bySubject.filter { it.weekRange.trim().equals(normalizedRange, ignoreCase = true) }
+            bySubject.filter { it.weekRange.trim().equals(activeRange, ignoreCase = true) }
         }
 
-        when {
-            bySubjectAndRange.isNotEmpty() -> Pair(bySubjectAndRange, null)
+        val (rawList, notice) = when {
+            byExactWeek.isNotEmpty() -> Pair(
+                byExactWeek,
+                "Showing Week $activeWeek question(s) for $activeSubject."
+            )
+            bySubjectAndRange.isNotEmpty() -> Pair(
+                bySubjectAndRange,
+                if (activeWeek > 0) "No exact Week $activeWeek tag — showing shuffled ${activeRange.replaceFirstChar { it.uppercase() }} pool for $activeSubject." else null
+            )
             bySubject.isNotEmpty() -> Pair(
                 bySubject,
-                "Showing all $normalizedSubject questions (no \"$normalizedRange\" subset found)."
+                "Showing all $activeSubject questions (shuffled)."
             )
             else -> Pair(
                 allQuizzes,
-                if (normalizedSubject.isNotBlank()) "No questions found for $normalizedSubject; showing all quizzes." else null
+                if (activeSubject.isNotBlank()) "No questions found for $activeSubject; showing all shuffled quizzes." else null
             )
         }
+
+        val shuffled = rawList
+            .shuffled(rng)
+            .map { shuffleQuestionOptions(it, rng) }
+
+        Pair(shuffled, notice)
     }
 
     val questions = questionsResult.first
@@ -102,21 +167,64 @@ fun QuizScreen(
     var selectedOption by remember { mutableStateOf<Int?>(null) }
     var score by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
+    var savedThisRun by remember { mutableStateOf(false) }
+    val wrongIds = remember { mutableStateListOf<String>() }
+
+    fun resetQuiz(newShuffle: Boolean = true) {
+        if (newShuffle) shuffleSeed = System.nanoTime()
+        currentIndex = 0
+        selectedOption = null
+        score = 0
+        finished = false
+        savedThisRun = false
+        wrongIds.clear()
+    }
+
+    LaunchedEffect(finished) {
+        if (finished && !savedThisRun && questions.isNotEmpty()) {
+            savedThisRun = true
+            val accuracy = score.toFloat() / questions.size.toFloat()
+            val saveCode = activeSubject.ifBlank { "ALL" }
+            val saveRange = if (activeWeek > 0) "W$activeWeek" else activeRange
+            db.quizDao().insert(
+                QuizResult(
+                    subjectCode = saveCode,
+                    weekRange = saveRange,
+                    score = score,
+                    total = questions.size,
+                    accuracy = accuracy,
+                    wrongQuestionIds = wrongIds.joinToString(",")
+                )
+            )
+            SettingsDataStore.recordStudyActivity(context)
+        }
+    }
 
     val titleText = when {
-        normalizedSubject.isBlank() && normalizedRange == "all" -> "Quick Quiz"
-        normalizedSubject.isBlank() -> "${normalizedRange.replaceFirstChar { it.uppercase() }} Quiz"
-        normalizedRange == "all" -> "$normalizedSubject Quiz"
-        else -> "$normalizedSubject • ${normalizedRange.replaceFirstChar { it.uppercase() }}"
+        activeSubject.isBlank() && activeRange == "all" -> "Quiz"
+        activeSubject.isBlank() -> "${activeRange.replaceFirstChar { it.uppercase() }} Quiz"
+        activeWeek > 0 -> "$activeSubject • W$activeWeek"
+        activeRange == "all" -> "$activeSubject Quiz"
+        else -> "$activeSubject • ${activeRange.replaceFirstChar { it.uppercase() }}"
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(titleText) },
+                title = { Text(titleText, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    if (showBack) {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        }
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { showHistoryDialog = true }) {
+                        Icon(Icons.Filled.History, contentDescription = "Quiz history")
+                    }
+                    IconButton(onClick = { resetQuiz(newShuffle = true) }) {
+                        Icon(Icons.Filled.Shuffle, contentDescription = "Shuffle questions")
                     }
                 }
             )
@@ -128,8 +236,56 @@ fun QuizScreen(
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            // Quick subject & term filter chips
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                FilterChip(
+                    selected = activeSubject.isBlank(),
+                    onClick = {
+                        activeSubject = ""
+                        activeWeek = 0
+                        resetQuiz(true)
+                    },
+                    label = { Text("All") }
+                )
+                courses.forEach { course ->
+                    FilterChip(
+                        selected = activeSubject.equals(course.code, ignoreCase = true),
+                        onClick = {
+                            activeSubject = course.code
+                            activeWeek = 0
+                            resetQuiz(true)
+                        },
+                        label = { Text(course.code) }
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                listOf("all" to "All Terms", "mid" to "Midterm", "final" to "Final").forEach { (key, label) ->
+                    FilterChip(
+                        selected = activeRange == key && activeWeek == 0,
+                        onClick = {
+                            activeRange = key
+                            activeWeek = 0
+                            resetQuiz(true)
+                        },
+                        label = { Text(label) }
+                    )
+                }
+            }
+
             if (questions.isEmpty()) {
                 ElevatedCard(modifier = Modifier.fillMaxWidth()) {
                     Column(
@@ -138,7 +294,9 @@ fun QuizScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text("No quiz questions available.", style = MaterialTheme.typography.titleMedium)
-                        Button(onClick = onBack) { Text("Back") }
+                        if (showBack) {
+                            Button(onClick = onBack) { Text("Back") }
+                        }
                     }
                 }
                 return@Column
@@ -147,11 +305,11 @@ fun QuizScreen(
             if (finished) {
                 val pct = ((score * 100f) / questions.size).toInt()
                 val feedback = when {
-                    pct >= 80 -> "Excellent work! You're exam-ready."
-                    pct >= 60 -> "Solid progress! Review the missed explanations."
-                    else -> "Good practice! Try the flashcards and retry."
+                    pct >= 80 -> "Excellent work! Saved to your progress."
+                    pct >= 60 -> "Solid progress! Saved to your history."
+                    else -> "Good practice! Try flashcards & retry."
                 }
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 ElevatedCard(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp)
@@ -197,29 +355,33 @@ fun QuizScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
+                        if (wrongIds.isNotEmpty()) {
+                            Text(
+                                text = "${wrongIds.size} missed question(s) recorded.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = WrongRed
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(6.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             OutlinedButton(
-                                onClick = {
-                                    currentIndex = 0
-                                    selectedOption = null
-                                    score = 0
-                                    finished = false
-                                },
+                                onClick = { resetQuiz(true) },
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text("Retry")
                             }
-                            Button(
-                                onClick = onBack,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("Done")
+                            if (showBack) {
+                                Button(
+                                    onClick = onBack,
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text("Done")
+                                }
                             }
                         }
                     }
@@ -242,8 +404,9 @@ fun QuizScreen(
                 }
             }
 
-            val q = questions[currentIndex]
-            val progress = (currentIndex + 1).toFloat() / questions.size.toFloat()
+            val safeIndex = currentIndex.coerceIn(0, questions.lastIndex)
+            val q = questions[safeIndex]
+            val progress = (safeIndex + 1).toFloat() / questions.size.toFloat()
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -251,7 +414,7 @@ fun QuizScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Question ${currentIndex + 1} of ${questions.size}",
+                    text = "Question ${safeIndex + 1} of ${questions.size}",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -291,8 +454,9 @@ fun QuizScreen(
                     color = MaterialTheme.colorScheme.tertiaryContainer,
                     shape = RoundedCornerShape(8.dp)
                 ) {
+                    val weekTag = if (q.week > 0) " • W${q.week}" else ""
                     Text(
-                        text = q.weekRange.replaceFirstChar { it.uppercase() },
+                        text = q.weekRange.replaceFirstChar { it.uppercase() } + weekTag,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onTertiaryContainer,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -351,7 +515,11 @@ fun QuizScreen(
                     onClick = {
                         if (selectedOption == null) {
                             selectedOption = idx
-                            if (idx == q.correctIndex) score++
+                            if (idx == q.correctIndex) {
+                                score++
+                            } else if (!wrongIds.contains(q.id)) {
+                                wrongIds.add(q.id)
+                            }
                         }
                     },
                     enabled = !isAnswered,
@@ -435,8 +603,8 @@ fun QuizScreen(
 
                 Button(
                     onClick = {
-                        if (currentIndex + 1 < questions.size) {
-                            currentIndex++
+                        if (safeIndex + 1 < questions.size) {
+                            currentIndex = safeIndex + 1
                             selectedOption = null
                         } else {
                             finished = true
@@ -448,7 +616,7 @@ fun QuizScreen(
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text(
-                        text = if (currentIndex + 1 < questions.size) "Next Question" else "Finish Quiz",
+                        text = if (safeIndex + 1 < questions.size) "Next Question" else "Finish Quiz",
                         style = MaterialTheme.typography.labelLarge
                     )
                 }
@@ -456,5 +624,71 @@ fun QuizScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+
+    if (showHistoryDialog) {
+        AlertDialog(
+            onDismissRequest = { showHistoryDialog = false },
+            title = { Text("Quiz History") },
+            text = {
+                if (history.isEmpty()) {
+                    Text("No completed quizzes yet. Finish a quiz to track your progress!")
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 320.dp)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        history.take(15).forEachIndexed { idx, res ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "${res.subjectCode} • ${res.weekRange.uppercase()}",
+                                        style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.SemiBold
+                                    )
+                                    Text(
+                                        text = "Score: ${res.score}/${res.total}",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Text(
+                                    text = "${(res.accuracy * 100f).toInt()}%",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (res.accuracy >= 0.7f) CorrectGreen else MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            if (idx < history.take(15).lastIndex) {
+                                HorizontalDivider()
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showHistoryDialog = false }) {
+                    Text("Close")
+                }
+            },
+            dismissButton = {
+                if (history.isNotEmpty()) {
+                    TextButton(
+                        onClick = {
+                            scope.launch { db.quizDao().deleteAll() }
+                        }
+                    ) {
+                        Text("Clear", color = WrongRed)
+                    }
+                }
+            }
+        )
     }
 }

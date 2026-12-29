@@ -2,6 +2,7 @@ package com.nu.sem5prep.ui.flashcards
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,13 +21,20 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.NavigateBefore
 import androidx.compose.material.icons.automirrored.filled.NavigateNext
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -37,49 +45,96 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.nu.sem5prep.data.datastore.SettingsDataStore
+import com.nu.sem5prep.data.db.AppDatabase
+import com.nu.sem5prep.data.db.entities.Bookmark
+import com.nu.sem5prep.data.model.FlashcardItem
 import com.nu.sem5prep.data.repository.AssetLoader
+import kotlinx.coroutines.launch
+import kotlin.random.Random
+
+private val MasteredGreen = Color(0xFF2E7D32)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FlashcardScreen(
     subjectCode: String,
+    showBack: Boolean = true,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
-    val normalizedSubject = remember(subjectCode) { subjectCode.trim() }
-    val cards = remember(normalizedSubject) {
-        val all = AssetLoader.loadFlashcards(context)
-        val filtered = if (normalizedSubject.isBlank()) {
-            all
-        } else {
-            all.filter { it.subjectCode.trim().equals(normalizedSubject, ignoreCase = true) }
-        }
-        filtered.ifEmpty { all }
+    val scope = rememberCoroutineScope()
+    val db = remember { AppDatabase.get(context) }
+    val courses = remember { AssetLoader.loadCourses(context) }
+    val allCards = remember { AssetLoader.loadFlashcards(context) }
+    val bookmarks by db.bookmarkDao().all().collectAsState(initial = emptyList())
+    val bookmarkedIds = remember(bookmarks) {
+        bookmarks.filter { it.type == "flashcard" }.map { it.itemId }.toSet()
     }
+
+    var activeFilter by remember(subjectCode) { mutableStateOf(subjectCode.trim()) }
+    var shuffleSeed by remember { mutableLongStateOf(System.nanoTime()) }
+    val queue = remember { mutableStateListOf<FlashcardItem>() }
+    val masteredIds = remember { mutableStateListOf<String>() }
 
     var index by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
+
+    val baseDeck = remember(activeFilter, shuffleSeed, bookmarkedIds.size) {
+        val filtered = when {
+            activeFilter == "__SAVED__" -> allCards.filter { bookmarkedIds.contains(it.id) }
+            activeFilter.isBlank() -> allCards
+            else -> allCards.filter { it.subjectCode.trim().equals(activeFilter, ignoreCase = true) }
+        }
+        filtered.shuffled(Random(shuffleSeed))
+    }
+
+    LaunchedEffect(baseDeck) {
+        queue.clear()
+        queue.addAll(baseDeck)
+        masteredIds.clear()
+        index = 0
+        flipped = false
+    }
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(if (normalizedSubject.isBlank()) "Flashcards" else "$normalizedSubject Flashcards")
+                    val label = when {
+                        activeFilter == "__SAVED__" -> "Saved Cards"
+                        activeFilter.isBlank() -> "Flashcards"
+                        else -> "$activeFilter Flashcards"
+                    }
+                    Text(label, fontWeight = FontWeight.Bold)
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    if (showBack) {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        }
+                    }
+                },
+                actions = {
+                    IconButton(onClick = { shuffleSeed = System.nanoTime() }) {
+                        Icon(Icons.Filled.Shuffle, contentDescription = "Shuffle flashcards")
                     }
                 }
             )
@@ -91,15 +146,76 @@ fun FlashcardScreen(
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            if (cards.isEmpty()) {
-                Text("No flashcards available.", style = MaterialTheme.typography.bodyLarge)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                FilterChip(
+                    selected = activeFilter.isBlank(),
+                    onClick = {
+                        activeFilter = ""
+                        shuffleSeed = System.nanoTime()
+                    },
+                    label = { Text("All") }
+                )
+                FilterChip(
+                    selected = activeFilter == "__SAVED__",
+                    onClick = {
+                        activeFilter = "__SAVED__"
+                        shuffleSeed = System.nanoTime()
+                    },
+                    label = { Text("Saved (${bookmarkedIds.size})") },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Filled.Bookmark,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                )
+                courses.forEach { course ->
+                    FilterChip(
+                        selected = activeFilter.equals(course.code, ignoreCase = true),
+                        onClick = {
+                            activeFilter = course.code
+                            shuffleSeed = System.nanoTime()
+                        },
+                        label = { Text(course.code) }
+                    )
+                }
+            }
+
+            if (queue.isEmpty()) {
+                ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+                    Column(
+                        modifier = Modifier.padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = if (activeFilter == "__SAVED__") "No bookmarked flashcards yet." else "No flashcards available.",
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        if (activeFilter == "__SAVED__") {
+                            Text(
+                                text = "Tap the bookmark icon on any card to save it here.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
                 return@Column
             }
 
-            val card = cards[index]
-            val progress = (index + 1).toFloat() / cards.size.toFloat()
+            val safeIndex = index.coerceIn(0, queue.lastIndex)
+            val card = queue[safeIndex]
+            val isSaved = bookmarkedIds.contains(card.id)
+            val progress = (safeIndex + 1).toFloat() / queue.size.toFloat()
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -107,22 +223,16 @@ fun FlashcardScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Card ${index + 1} of ${cards.size}",
+                    text = "Card ${safeIndex + 1} of ${queue.size}",
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Surface(
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    shape = RoundedCornerShape(8.dp)
-                ) {
-                    Text(
-                        text = card.subjectCode,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                    )
-                }
+                Text(
+                    text = "Got it: ${masteredIds.size}",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MasteredGreen,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
 
             LinearProgressIndicator(
@@ -151,7 +261,12 @@ fun FlashcardScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 240.dp)
-                    .clickable { flipped = !flipped },
+                    .clickable {
+                        flipped = !flipped
+                        if (flipped) {
+                            scope.launch { SettingsDataStore.recordStudyActivity(context) }
+                        }
+                    },
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.elevatedCardColors(
                     containerColor = cardColor,
@@ -161,23 +276,69 @@ fun FlashcardScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(24.dp),
+                        .padding(22.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    Surface(
-                        color = if (flipped) {
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-                        } else {
-                            MaterialTheme.colorScheme.secondaryContainer
-                        },
-                        shape = RoundedCornerShape(50)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = if (flipped) "ANSWER" else "QUESTION • TAP TO FLIP",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
-                        )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Surface(
+                                color = if (flipped) {
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                                } else {
+                                    MaterialTheme.colorScheme.secondaryContainer
+                                },
+                                shape = RoundedCornerShape(50)
+                            ) {
+                                Text(
+                                    text = if (flipped) "ANSWER" else "QUESTION • TAP TO FLIP",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
+                                )
+                            }
+                            Surface(
+                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f),
+                                shape = RoundedCornerShape(8.dp)
+                            ) {
+                                Text(
+                                    text = card.subjectCode,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
+
+                        IconButton(
+                            onClick = {
+                                scope.launch {
+                                    if (isSaved) {
+                                        db.bookmarkDao().remove(card.id)
+                                    } else {
+                                        db.bookmarkDao().add(
+                                            Bookmark(
+                                                itemId = card.id,
+                                                type = "flashcard",
+                                                subjectCode = card.subjectCode
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+                        ) {
+                            Icon(
+                                imageVector = if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                                contentDescription = if (isSaved) "Remove bookmark" else "Bookmark flashcard",
+                                tint = if (isSaved) MaterialTheme.colorScheme.primary else cardContentColor
+                            )
+                        }
                     }
 
                     Text(
@@ -215,7 +376,12 @@ fun FlashcardScreen(
             }
 
             Button(
-                onClick = { flipped = !flipped },
+                onClick = {
+                    flipped = !flipped
+                    if (flipped) {
+                        scope.launch { SettingsDataStore.recordStudyActivity(context) }
+                    }
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
@@ -230,18 +396,62 @@ fun FlashcardScreen(
                 Text(if (flipped) "Hide Answer" else "Reveal Answer")
             }
 
+            if (flipped) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = {
+                            val insertAt = (safeIndex + 3).coerceAtMost(queue.size)
+                            queue.add(insertAt, card)
+                            index = (safeIndex + 1).coerceAtMost(queue.lastIndex)
+                            flipped = false
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Icon(Icons.Filled.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Still learning")
+                    }
+
+                    Button(
+                        onClick = {
+                            if (!masteredIds.contains(card.id)) masteredIds.add(card.id)
+                            index = (safeIndex + 1) % queue.size
+                            flipped = false
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MasteredGreen,
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Got it")
+                    }
+                }
+            }
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 OutlinedButton(
                     onClick = {
-                        index = if (index > 0) index - 1 else cards.lastIndex
+                        index = if (safeIndex > 0) safeIndex - 1 else queue.lastIndex
                         flipped = false
                     },
                     modifier = Modifier
                         .weight(1f)
-                        .height(48.dp),
+                        .height(46.dp),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Icon(
@@ -255,12 +465,12 @@ fun FlashcardScreen(
 
                 Button(
                     onClick = {
-                        index = (index + 1) % cards.size
+                        index = (safeIndex + 1) % queue.size
                         flipped = false
                     },
                     modifier = Modifier
                         .weight(1f)
-                        .height(48.dp),
+                        .height(46.dp),
                     shape = RoundedCornerShape(12.dp)
                 ) {
                     Text("Next")

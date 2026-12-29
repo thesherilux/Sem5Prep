@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Graduation cap top diamond -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,31 L81,43.5 L54,56 L27,43.5 Z" />
+    <!-- Graduation cap underside band -->
+    <path
+        android:fillColor="#FFE9ECEF"
+        android:pathData="M37,49.5 L37,62.5 C37,67 44.6,71 54,71 C63.4,71 71,67 71,62.5 L71,49.5 L54,57.5 Z" />
+    <!-- Gold tassel cord -->
+    <path
+        android:fillColor="#FFFFC857"
+        android:pathData="M77,45.5 L79.8,45.5 L79.8,63 L77,63 Z" />
+    <!-- Gold tassel tuft -->
+    <path
+        android:fillColor="#FFFFC857"
+        android:pathData="M75.5,62.5 L81.3,62.5 L82.5,70 L74.3,70 Z" />
+    <!-- Subtle book bar beneath cap -->
+    <path
+        android:fillColor="#FFFFC857"
+        android:pathData="M39,74.5 L69,74.5 C70.1,74.5 71,75.4 71,76.5 C71,77.6 70.1,78.5 69,78.5 L39,78.5 C37.9,78.5 37,77.6 37,76.5 C37,75.4 37.9,74.5 39,74.5 Z" />
+</vector>

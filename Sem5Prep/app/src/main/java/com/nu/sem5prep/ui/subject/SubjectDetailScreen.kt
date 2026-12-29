@@ -16,8 +16,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Style
@@ -54,9 +56,10 @@ import com.nu.sem5prep.data.repository.AssetLoader
 fun SubjectDetailScreen(
     subjectCode: String,
     onBack: () -> Unit,
-    onStartQuiz: (String) -> Unit,
+    onStartQuiz: (range: String, week: Int) -> Unit,
     onOpenFlashcards: () -> Unit,
-    onOpenQuestions: () -> Unit
+    onOpenQuestions: () -> Unit,
+    onOpenPdfOutline: () -> Unit
 ) {
     val context = LocalContext.current
     val normalizedCode = remember(subjectCode) { subjectCode.trim() }
@@ -80,6 +83,11 @@ fun SubjectDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                },
+                actions = {
+                    IconButton(onClick = onOpenPdfOutline) {
+                        Icon(Icons.Filled.PictureAsPdf, contentDescription = "Open PDF outline")
                     }
                 }
             )
@@ -130,7 +138,7 @@ fun SubjectDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Button(
-                        onClick = { onStartQuiz("all") },
+                        onClick = { onStartQuiz("all", 0) },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp)
                     ) {
@@ -163,14 +171,14 @@ fun SubjectDetailScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     OutlinedButton(
-                        onClick = { onStartQuiz("mid") },
+                        onClick = { onStartQuiz("mid", 0) },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp)
                     ) {
                         Text("Midterm Quiz")
                     }
                     OutlinedButton(
-                        onClick = { onStartQuiz("final") },
+                        onClick = { onStartQuiz("final", 0) },
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(10.dp)
                     ) {
@@ -198,35 +206,93 @@ fun SubjectDetailScreen(
             ) {
                 when (currentTabName) {
                     "Theory" -> {
+                        item {
+                            Text(
+                                text = "Tap any week to practice its quiz",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                         val weeks = outline?.theoryWeeks
                         if (!weeks.isNullOrEmpty()) {
                             items(weeks, key = { "theory_${it.week}" }) { week ->
-                                WeekOutlineCard(week = week, isLab = false)
+                                WeekOutlineCard(
+                                    week = week,
+                                    isLab = false,
+                                    onClick = {
+                                        val range = when {
+                                            week.week in 1..8 -> "mid"
+                                            week.week == 9 -> "mid"
+                                            week.week in 10..17 -> "final"
+                                            else -> "final"
+                                        }
+                                        onStartQuiz(range, week.week)
+                                    }
+                                )
                             }
                         } else {
                             items(course?.topics ?: emptyList()) { topic ->
                                 ElevatedCard(
+                                    onClick = { onStartQuiz("all", 0) },
                                     modifier = Modifier.fillMaxWidth(),
                                     shape = RoundedCornerShape(12.dp)
                                 ) {
-                                    Text(
-                                        text = topic,
-                                        modifier = Modifier.padding(14.dp),
-                                        style = MaterialTheme.typography.bodyMedium
-                                    )
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(14.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Text(
+                                            text = topic,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                        Icon(
+                                            imageVector = Icons.Filled.ChevronRight,
+                                            contentDescription = "Start quiz",
+                                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
                                 }
                             }
                         }
                     }
 
                     "Lab" -> {
+                        item {
+                            Text(
+                                text = "Tap any lab week to practice related quiz questions",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                         items(outline?.labWeeks ?: emptyList(), key = { "lab_${it.week}" }) { week ->
-                            WeekOutlineCard(week = week, isLab = true)
+                            WeekOutlineCard(
+                                week = week,
+                                isLab = true,
+                                onClick = {
+                                    val range = if (week.week <= 9) "mid" else "final"
+                                    onStartQuiz(range, week.week)
+                                }
+                            )
                         }
                     }
 
                     "CLOs & Info" -> {
                         if (outline != null) {
+                            item {
+                                Button(
+                                    onClick = onOpenPdfOutline,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Icon(Icons.Filled.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text("View Official PDF Outline")
+                                }
+                            }
+
                             item {
                                 ElevatedCard(
                                     modifier = Modifier.fillMaxWidth(),
@@ -354,7 +420,11 @@ fun SubjectDetailScreen(
 }
 
 @Composable
-private fun WeekOutlineCard(week: WeekOutline, isLab: Boolean) {
+private fun WeekOutlineCard(
+    week: WeekOutline,
+    isLab: Boolean,
+    onClick: () -> Unit
+) {
     val isExamWeek = week.content.contains("MID TERM EXAMS", ignoreCase = true) ||
         week.content.contains("END SEMESTER EXAMS", ignoreCase = true)
     val bgColor = if (isExamWeek) {
@@ -364,6 +434,7 @@ private fun WeekOutlineCard(week: WeekOutline, isLab: Boolean) {
     }
 
     ElevatedCard(
+        onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.elevatedCardColors(containerColor = bgColor)
@@ -372,7 +443,7 @@ private fun WeekOutlineCard(week: WeekOutline, isLab: Boolean) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(14.dp),
-            verticalAlignment = Alignment.Top,
+            verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Surface(
@@ -422,6 +493,16 @@ private fun WeekOutlineCard(week: WeekOutline, isLab: Boolean) {
                     MaterialTheme.colorScheme.onSurface
                 },
                 modifier = Modifier.weight(1f)
+            )
+            Icon(
+                imageVector = Icons.Filled.ChevronRight,
+                contentDescription = "Practice quiz",
+                tint = if (isExamWeek) {
+                    MaterialTheme.colorScheme.onTertiaryContainer
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                modifier = Modifier.size(20.dp)
             )
         }
     }
