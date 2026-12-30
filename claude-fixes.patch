@@ -1,0 +1,229 @@
+From ca4b94502985f4a0c46401b3e8068ad7ad047c39 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 10:22:16 +0000
+Subject: [PATCH] Back up preferences, cap lab reviews, fix option letters,
+ sign CI builds
+
+---
+ .github/workflows/build.yml                   | 16 ++++++++++++++
+ Sem5Prep/app/build.gradle.kts                 | 22 ++++++++++++++++++-
+ Sem5Prep/app/src/main/assets/quizzes.json     | 22 +++++++++----------
+ .../main/java/com/nu/sem5prep/data/Study.kt   |  3 ++-
+ .../app/src/main/res/xml/backup_rules.xml     |  2 ++
+ .../main/res/xml/data_extraction_rules.xml    |  2 ++
+ 6 files changed, 54 insertions(+), 13 deletions(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index 000fbc6..cc8a7e9 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -29,7 +29,23 @@ jobs:
+         with:
+           gradle-version: '8.7'
+ 
++      - name: Restore signing key
++        env:
++          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
++        run: |
++          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
++            printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/signing.keystore"
++            echo "SIGNING_KEYSTORE_FILE=$RUNNER_TEMP/signing.keystore" >> "$GITHUB_ENV"
++          elif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
++            echo "::warning::Signing secret not available; using a temporary debug key."
++          else
++            echo "::error::SIGNING_KEYSTORE_BASE64 secret is not set."
++            exit 1
++          fi
++
+       - name: Build debug APK
++        env:
++          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+         run: gradle assembleDebug --stacktrace
+         working-directory: Sem5Prep
+ 
+diff --git a/Sem5Prep/app/build.gradle.kts b/Sem5Prep/app/build.gradle.kts
+index 4f64b13..a013e35 100644
+--- a/Sem5Prep/app/build.gradle.kts
++++ b/Sem5Prep/app/build.gradle.kts
+@@ -4,6 +4,9 @@ plugins {
+     id("com.google.devtools.ksp")
+ }
+ 
++// Set by CI. Local builds without it use the default debug key.
++val signingKeystore: String? = System.getenv("SIGNING_KEYSTORE_FILE")
++
+ android {
+     namespace = "com.nu.sem5prep"
+     compileSdk = 34
+@@ -12,10 +15,27 @@ android {
+         applicationId = "com.nu.sem5prep"
+         minSdk = 26
+         targetSdk = 34
+-        versionCode = 1
++        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+         versionName = "1.0"
+     }
+ 
++    signingConfigs {
++        if (signingKeystore != null) {
++            create("ci") {
++                storeFile = file(signingKeystore)
++                storePassword = System.getenv("SIGNING_PASSWORD")
++                keyAlias = "sem5prep"
++                keyPassword = System.getenv("SIGNING_PASSWORD")
++            }
++        }
++    }
++
++    buildTypes {
++        getByName("debug") {
++            signingConfigs.findByName("ci")?.let { signingConfig = it }
++        }
++    }
++
+     buildFeatures {
+         compose = true
+     }
+diff --git a/Sem5Prep/app/src/main/assets/quizzes.json b/Sem5Prep/app/src/main/assets/quizzes.json
+index 297115d..5742666 100644
+--- a/Sem5Prep/app/src/main/assets/quizzes.json
++++ b/Sem5Prep/app/src/main/assets/quizzes.json
+@@ -1133,7 +1133,7 @@
+       "Calling wait() inside an if block violates mutual exclusion guarantees"
+     ],
+     "correctIndex": 1,
+-    "explanation": "Under Signal-and-Continue, an intervening thread can change the state before the woken thread runs, requiring a while re-check (not compiler rules, A)."
++    "explanation": "Under Signal-and-Continue, an intervening thread can change the state before the woken thread runs, requiring a while re-check (not compiler rules, Option A)."
+   },
+   {
+     "id": "CCC-352-Q22",
+@@ -1405,7 +1405,7 @@
+       "Hard links are restricted exclusively to empty directory entries in UNIX"
+     ],
+     "correctIndex": 0,
+-    "explanation": "Soft links store a pathname string resolved across mount points, whereas hard links reference partition- specific inode numbers (not data copies, B)."
++    "explanation": "Soft links store a pathname string resolved across mount points, whereas hard links reference partition- specific inode numbers (not data copies, Option B)."
+   },
+   {
+     "id": "CCC-352-Q39",
+@@ -1581,7 +1581,7 @@
+       "A process shares its call stack and PC with every copy of the program"
+     ],
+     "correctIndex": 2,
+-    "explanation": "A program is passive code on disk, and multiple active processes can execute it concurrently with independent PCs and stacks (A reverses the terms)."
++    "explanation": "A program is passive code on disk, and multiple active processes can execute it concurrently with independent PCs and stacks (Option A reverses the terms)."
+   },
+   {
+     "id": "CCC-352-Q50",
+@@ -2845,7 +2845,7 @@
+       "10 index bits addressing 1024 cache sets"
+     ],
+     "correctIndex": 2,
+-    "explanation": "64 KB / 64 B = 1024 blocks; 1024 / 4-way = 256 sets = 28, so 8 bits form the Index field (not 7 bits, B)."
++    "explanation": "64 KB / 64 B = 1024 blocks; 1024 / 4-way = 256 sets = 28, so 8 bits form the Index field (not 7 bits, Option B)."
+   },
+   {
+     "id": "CDC-333-Q29",
+@@ -3501,7 +3501,7 @@
+       "C, A, D, B resolving Promises before synchronous logs"
+     ],
+     "correctIndex": 2,
+-    "explanation": "Synchronous logs (A, D) run first, then the microtask queue (Promise C), and finally the macrotask queue (setTimeout B)."
++    "explanation": "Synchronous logs A and D run first, then the microtask queue prints C (Promise), and finally the macrotask queue prints B (setTimeout)."
+   },
+   {
+     "id": "CDE-371-Q20",
+@@ -3885,7 +3885,7 @@
+       "Serve stale cached responses offline without checking the network"
+     ],
+     "correctIndex": 0,
+-    "explanation": "no-cache permits storing the response but requires validating freshness with the origin server before reuse (no-store forbids saving, B)."
++    "explanation": "no-cache permits storing the response but requires validating freshness with the origin server before reuse (no-store forbids saving, Option B)."
+   },
+   {
+     "id": "CDE-371-Q44",
+@@ -4349,7 +4349,7 @@
+       "Roughly 60 seconds (one full minute)"
+     ],
+     "correctIndex": 2,
+-    "explanation": "Android triggers an ANR dialog if the UI thread stays blocked from handling input events for roughly 5 seconds (16.6 ms is one frame, A)."
++    "explanation": "Android triggers an ANR dialog if the UI thread stays blocked from handling input events for roughly 5 seconds (16.6 ms is one frame, Option A)."
+   },
+   {
+     "id": "CDE-315-Q23",
+@@ -4589,7 +4589,7 @@
+       "Approximately 100.0 milliseconds per frame"
+     ],
+     "correctIndex": 1,
+-    "explanation": "60 fps yields 1000 ms / 60 ≈ 16.6 ms per frame (8.3 ms, A, is for 120 fps displays)."
++    "explanation": "60 fps yields 1000 ms / 60 ≈ 16.6 ms per frame (8.3 ms, Option A, is for 120 fps displays)."
+   },
+   {
+     "id": "CDE-315-Q38",
+@@ -4957,7 +4957,7 @@
+       "741"
+     ],
+     "correctIndex": 0,
+-    "explanation": "rwx=7, r-x=5, and ---=0 combine into octal 750 (not 755, B)."
++    "explanation": "rwx=7, r-x=5, and ---=0 combine into octal 750 (not 755, Option B)."
+   },
+   {
+     "id": "CCC-352-LAB-Q11",
+@@ -5741,7 +5741,7 @@
+       "color: @accent;"
+     ],
+     "correctIndex": 0,
+-    "explanation": "Standard CSS custom properties are consumed using var(--name), unlike Sass variables ($name, B)."
++    "explanation": "Standard CSS custom properties are consumed using var(--name), unlike Sass variables ($name, Option B)."
+   },
+   {
+     "id": "CDE-371-LAB-Q10",
+@@ -6381,7 +6381,7 @@
+       "setItems(prev => prev.push(targetId))"
+     ],
+     "correctIndex": 0,
+-    "explanation": "filter() returns a brand-new array omitting the matched ID without mutating existing state (splice, B)."
++    "explanation": "filter() returns a brand-new array omitting the matched ID without mutating existing state (splice, Option B)."
+   },
+   {
+     "id": "CDE-371-LAB-Q50",
+diff --git a/Sem5Prep/app/src/main/java/com/nu/sem5prep/data/Study.kt b/Sem5Prep/app/src/main/java/com/nu/sem5prep/data/Study.kt
+index a05be3f..20c2cdb 100644
+--- a/Sem5Prep/app/src/main/java/com/nu/sem5prep/data/Study.kt
++++ b/Sem5Prep/app/src/main/java/com/nu/sem5prep/data/Study.kt
+@@ -53,7 +53,8 @@ object Study {
+         if (known && !isDue(c, id)) return
+         val box = card(c, id)[0].toInt()
+         var due = today() + if (known) listOf(1, 3, 7, 14, 30)[minOf(box, 4)] else 0
+-        val eve = Datesheet.theory(code)?.date?.toEpochDay()?.minus(1)
++        val exam = if (code.endsWith("-LAB", ignoreCase = true)) Datesheet.lab(code.dropLast(4)) else Datesheet.theory(code)
++        val eve = exam?.date?.toEpochDay()?.minus(1)
+         if (eve != null && eve > today()) due = minOf(due, eve)
+         p(c).edit().putString("c:$id", "${if (known) box + 1 else 0},$due").apply()
+     }
+diff --git a/Sem5Prep/app/src/main/res/xml/backup_rules.xml b/Sem5Prep/app/src/main/res/xml/backup_rules.xml
+index e10e218..b77e207 100644
+--- a/Sem5Prep/app/src/main/res/xml/backup_rules.xml
++++ b/Sem5Prep/app/src/main/res/xml/backup_rules.xml
+@@ -1,4 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <full-backup-content>
+     <include domain="database" path="." />
++    <include domain="sharedpref" path="." />
++    <include domain="file" path="datastore/" />
+ </full-backup-content>
+diff --git a/Sem5Prep/app/src/main/res/xml/data_extraction_rules.xml b/Sem5Prep/app/src/main/res/xml/data_extraction_rules.xml
+index 4ae044c..97890e9 100644
+--- a/Sem5Prep/app/src/main/res/xml/data_extraction_rules.xml
++++ b/Sem5Prep/app/src/main/res/xml/data_extraction_rules.xml
+@@ -2,5 +2,7 @@
+ <data-extraction-rules>
+     <cloud-backup>
+         <include domain="database" path="." />
++        <include domain="sharedpref" path="." />
++        <include domain="file" path="datastore/" />
+     </cloud-backup>
+ </data-extraction-rules>
+-- 
+2.43.0
+
