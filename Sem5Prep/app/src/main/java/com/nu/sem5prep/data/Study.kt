@@ -53,7 +53,8 @@ object Study {
         if (known && !isDue(c, id)) return
         val box = card(c, id)[0].toInt()
         var due = today() + if (known) listOf(1, 3, 7, 14, 30)[minOf(box, 4)] else 0
-        val eve = Datesheet.theory(code)?.date?.toEpochDay()?.minus(1)
+        val exam = if (code.endsWith("-LAB", ignoreCase = true)) Datesheet.lab(code.dropLast(4)) else Datesheet.theory(code)
+        val eve = exam?.date?.toEpochDay()?.minus(1)
         if (eve != null && eve > today()) due = minOf(due, eve)
         p(c).edit().putString("c:$id", "${if (known) box + 1 else 0},$due").apply()
     }
