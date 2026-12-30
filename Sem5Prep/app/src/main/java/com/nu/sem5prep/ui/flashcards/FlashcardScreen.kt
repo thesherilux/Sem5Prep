@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Shuffle
@@ -62,7 +63,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.nu.sem5prep.ui.theme.NotoNastaliqUrdu
+import com.nu.sem5prep.ui.theme.isUrduCourse
 import com.nu.sem5prep.data.datastore.SettingsDataStore
 import com.nu.sem5prep.data.db.AppDatabase
 import com.nu.sem5prep.data.db.entities.Bookmark
@@ -84,6 +91,7 @@ fun FlashcardScreen(
     val scope = rememberCoroutineScope()
     val db = remember { AppDatabase.get(context) }
     val courses = remember { AssetLoader.loadCourses(context) }
+    val courseNames = remember(courses) { courses.associate { it.code.uppercase() to it.name } }
     val allCards = remember { AssetLoader.loadFlashcards(context) }
     val bookmarks by db.bookmarkDao().all().collectAsState(initial = emptyList())
     val bookmarkedIds = remember(bookmarks) {
@@ -91,6 +99,7 @@ fun FlashcardScreen(
     }
 
     var activeFilter by remember(subjectCode) { mutableStateOf(subjectCode.trim()) }
+    var showCoursePicker by remember(subjectCode) { mutableStateOf(subjectCode.isBlank()) }
     var shuffleSeed by remember { mutableLongStateOf(System.nanoTime()) }
     val queue = remember { mutableStateListOf<FlashcardItem>() }
     val masteredIds = remember { mutableStateListOf<String>() }
@@ -98,7 +107,9 @@ fun FlashcardScreen(
     var index by remember { mutableIntStateOf(0) }
     var flipped by remember { mutableStateOf(false) }
 
-    val baseDeck = remember(activeFilter, shuffleSeed, bookmarkedIds.size) {
+    // Only the Saved deck depends on bookmarks; other decks must not rebuild mid-review.
+    val savedKey = if (activeFilter == "__SAVED__") bookmarkedIds else emptySet()
+    val baseDeck = remember(activeFilter, shuffleSeed, savedKey) {
         val filtered = when {
             activeFilter == "__DUE__" -> allCards.filter { Study.isDue(context, it.id) }
             activeFilter == "__SAVED__" -> allCards.filter { bookmarkedIds.contains(it.id) }
@@ -120,24 +131,46 @@ fun FlashcardScreen(
         topBar = {
             TopAppBar(
                 title = {
+                    val activeCourseName = if (activeFilter.uppercase().endsWith("-LAB")) {
+                        val baseCode = activeFilter.uppercase().removeSuffix("-LAB")
+                        courseNames[baseCode]?.let { "$it (Lab)" } ?: "Lab"
+                    } else {
+                        courseNames[activeFilter.uppercase()]
+                    }
                     val label = when {
+                        showCoursePicker -> "Flashcards"
                         activeFilter == "__DUE__" -> "Due today"
                         activeFilter == "__SAVED__" -> "Saved Cards"
-                        activeFilter.isBlank() -> "Flashcards"
+                        activeFilter.isBlank() -> "All Courses"
                         else -> "$activeFilter Flashcards"
                     }
-                    Text(label, fontWeight = FontWeight.Bold)
+                    Column {
+                        Text(label, fontWeight = FontWeight.Bold)
+                        if (!showCoursePicker && activeCourseName != null) {
+                            Text(
+                                text = activeCourseName,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 },
                 navigationIcon = {
-                    if (showBack) {
+                    if (!showCoursePicker && !showBack) {
+                        IconButton(onClick = { showCoursePicker = true }) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Choose deck")
+                        }
+                    } else if (showBack) {
                         IconButton(onClick = onBack) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                         }
                     }
                 },
                 actions = {
-                    IconButton(onClick = { shuffleSeed = System.nanoTime() }) {
-                        Icon(Icons.Filled.Shuffle, contentDescription = "Shuffle flashcards")
+                    if (!showCoursePicker) {
+                        IconButton(onClick = { shuffleSeed = System.nanoTime() }) {
+                            Icon(Icons.Filled.Shuffle, contentDescription = "Shuffle flashcards")
+                        }
                     }
                 }
             )
@@ -151,6 +184,136 @@ fun FlashcardScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            if (showCoursePicker) {
+                val dueCount = remember(allCards, queue.size) { allCards.count { Study.isDue(context, it.id) } }
+
+                Text(
+                    text = "Choose a flashcard deck",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "Select a course or review deck to begin.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                ElevatedCard(
+                    onClick = {
+                        activeFilter = ""
+                        shuffleSeed = System.nanoTime()
+                        showCoursePicker = false
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.elevatedCardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text("All Courses (Mixed Deck)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text("${allCards.size} card(s) • Shuffled", style = MaterialTheme.typography.bodySmall)
+                        }
+                        Icon(Icons.Filled.ChevronRight, contentDescription = null)
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    ElevatedCard(
+                        onClick = {
+                            activeFilter = "__DUE__"
+                            shuffleSeed = System.nanoTime()
+                            showCoursePicker = false
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Due today", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text("$dueCount card(s)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    ElevatedCard(
+                        onClick = {
+                            activeFilter = "__SAVED__"
+                            shuffleSeed = System.nanoTime()
+                            showCoursePicker = false
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(14.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text("Saved cards", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                            Text("${bookmarkedIds.size} card(s)", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+
+                courses.forEach { course ->
+                    val cCount = allCards.count { it.subjectCode.trim().equals(course.code, ignoreCase = true) }
+                    ElevatedCard(
+                        onClick = {
+                            activeFilter = course.code
+                            shuffleSeed = System.nanoTime()
+                            showCoursePicker = false
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = RoundedCornerShape(6.dp)
+                                ) {
+                                    Text(
+                                        text = course.code,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                    )
+                                }
+                                Text(
+                                    text = course.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = "$cCount card(s)",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Icon(
+                                imageVector = Icons.Filled.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                return@Column
+            }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -188,16 +351,7 @@ fun FlashcardScreen(
                         )
                     }
                 )
-                courses.forEach { course ->
-                    FilterChip(
-                        selected = activeFilter.equals(course.code, ignoreCase = true),
-                        onClick = {
-                            activeFilter = course.code
-                            shuffleSeed = System.nanoTime()
-                        },
-                        label = { Text(course.code) }
-                    )
-                }
+
             }
 
             if (queue.isEmpty()) {
@@ -352,11 +506,15 @@ fun FlashcardScreen(
                         }
                     }
 
-                    Text(
-                        text = if (flipped) card.back else card.front,
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Medium
-                    )
+                    val isUrduCard = isUrduCourse(card.subjectCode)
+                    CompositionLocalProvider(LocalLayoutDirection provides if (isUrduCard) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+                        Text(
+                            text = if (flipped) card.back else card.front,
+                            style = if (isUrduCard) MaterialTheme.typography.titleLarge.copy(fontFamily = NotoNastaliqUrdu, lineHeight = 40.sp, fontSize = 20.sp) else MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
 
                     if (flipped && card.note.isNotBlank()) {
                         Surface(

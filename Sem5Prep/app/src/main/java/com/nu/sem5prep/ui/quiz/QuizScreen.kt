@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.History
@@ -62,7 +63,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.nu.sem5prep.ui.theme.NotoNastaliqUrdu
+import com.nu.sem5prep.ui.theme.isUrduCourse
 import com.nu.sem5prep.data.datastore.SettingsDataStore
 import com.nu.sem5prep.data.db.AppDatabase
 import com.nu.sem5prep.data.db.entities.QuizResult
@@ -76,10 +83,21 @@ private val CorrectGreenBg = Color(0xFFE8F5E9)
 private val WrongRed = Color(0xFFC62828)
 private val WrongRedBg = Color(0xFFFFEBEE)
 
+// Explanations name options by their original letter, e.g. "(B)" or "Option B".
+private val OptionRef = Regex("""\([A-D](?:, [A-D])*(?=\)| is )|\b[Oo]ption [A-D]\b""")
+private val OptionLetter = Regex("""\b[A-D]\b""")
+
 private fun shuffleQuestionOptions(q: QuizQuestion, rng: Random): QuizQuestion {
     val indexed = q.options.mapIndexed { idx, text -> idx to text }.shuffled(rng)
     val newCorrect = indexed.indexOfFirst { it.first == q.correctIndex }.coerceAtLeast(0)
+    val explanation = OptionRef.replace(q.explanation) { ref ->
+        OptionLetter.replace(ref.value) { letter ->
+            val now = indexed.indexOfFirst { it.first == letter.value[0] - 'A' }
+            if (now < 0) letter.value else ('A' + now).toString()
+        }
+    }
     return q.copy(
+        explanation = explanation,
         options = indexed.map { it.second },
         correctIndex = newCorrect
     )
@@ -98,9 +116,14 @@ fun QuizScreen(
     val scope = rememberCoroutineScope()
     val db = remember { AppDatabase.get(context) }
     val courses = remember { AssetLoader.loadCourses(context) }
+    val courseNames = remember(courses) { courses.associate { it.code.uppercase() to it.name } }
+    val allQuizzes = remember { AssetLoader.loadQuizzes(context) }
     val history by db.quizDao().getAll().collectAsState(initial = emptyList())
 
     var activeSubject by remember(subjectCode) { mutableStateOf(subjectCode.trim()) }
+    var showCoursePicker by remember(subjectCode, weekRange, weekNumber) {
+        mutableStateOf(subjectCode.isBlank() && weekNumber == 0 && weekRange.trim().lowercase() == "all")
+    }
     var activeRange by remember(weekRange, weekNumber) {
         val raw = weekRange.trim().lowercase()
         mutableStateOf(
@@ -118,7 +141,6 @@ fun QuizScreen(
 
     val questionsResult = remember(activeSubject, activeRange, activeWeek, shuffleSeed) {
         val rng = Random(shuffleSeed)
-        val allQuizzes = AssetLoader.loadQuizzes(context)
         val bySubject = if (activeSubject.isBlank()) {
             allQuizzes
         } else {
@@ -206,8 +228,15 @@ fun QuizScreen(
         }
     }
 
+    val activeCourseName = if (activeSubject.uppercase().endsWith("-LAB")) {
+        val baseCode = activeSubject.uppercase().removeSuffix("-LAB")
+        courseNames[baseCode]?.let { "$it (Lab)" } ?: "Lab"
+    } else {
+        courseNames[activeSubject.uppercase()]
+    }
     val titleText = when {
-        activeSubject.isBlank() && activeRange == "all" -> "Quiz"
+        showCoursePicker -> "Quiz"
+        activeSubject.isBlank() && activeRange == "all" -> "All Courses Quiz"
         activeSubject.isBlank() -> "${activeRange.replaceFirstChar { it.uppercase() }} Quiz"
         activeWeek > 0 -> "$activeSubject • W$activeWeek"
         activeRange == "all" -> "$activeSubject Quiz"
@@ -217,9 +246,24 @@ fun QuizScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(titleText, fontWeight = FontWeight.Bold) },
+                title = {
+                    Column {
+                        Text(titleText, fontWeight = FontWeight.Bold)
+                        if (!showCoursePicker && activeCourseName != null) {
+                            Text(
+                                text = activeCourseName,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                },
                 navigationIcon = {
-                    if (showBack) {
+                    if (!showCoursePicker && !showBack) {
+                        IconButton(onClick = { showCoursePicker = true }) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Choose course")
+                        }
+                    } else if (showBack) {
                         IconButton(onClick = onBack) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                         }
@@ -229,8 +273,10 @@ fun QuizScreen(
                     IconButton(onClick = { showHistoryDialog = true }) {
                         Icon(Icons.Filled.History, contentDescription = "Quiz history")
                     }
-                    IconButton(onClick = { resetQuiz(newShuffle = true) }) {
-                        Icon(Icons.Filled.Shuffle, contentDescription = "Shuffle questions")
+                    if (!showCoursePicker) {
+                        IconButton(onClick = { resetQuiz(newShuffle = true) }) {
+                            Icon(Icons.Filled.Shuffle, contentDescription = "Shuffle questions")
+                        }
                     }
                 }
             )
@@ -244,33 +290,135 @@ fun QuizScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Quick subject & term filter chips
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                FilterChip(
-                    selected = activeSubject.isBlank(),
+            if (showCoursePicker) {
+                val missedSet = Study.missed(context)
+                fun countFor(code: String?): Int {
+                    val bySub = if (code == null) allQuizzes
+                    else allQuizzes.filter { it.subjectCode.trim().equals(code, ignoreCase = true) }
+                    return when (activeRange) {
+                        "mid" -> bySub.count { it.weekRange.trim().equals("mid", ignoreCase = true) }
+                        "final" -> bySub.count { it.weekRange.trim().equals("final", ignoreCase = true) }
+                        "missed" -> bySub.count { it.id in missedSet }
+                        else -> bySub.size
+                    }
+                }
+
+                Text(
+                    text = "Choose a course quiz",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "Pick a term below, then tap a course to start.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    listOf("all" to "All Terms", "mid" to "Midterm", "final" to "Final", "missed" to "Missed").forEach { (key, label) ->
+                        FilterChip(
+                            selected = activeRange == key,
+                            onClick = { activeRange = key },
+                            label = { Text(label) }
+                        )
+                    }
+                }
+
+                val allCount = countFor(null)
+                ElevatedCard(
                     onClick = {
                         activeSubject = ""
                         activeWeek = 0
                         resetQuiz(true)
+                        showCoursePicker = false
                     },
-                    label = { Text("All") }
-                )
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.elevatedCardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = "All Courses (Mixed Quiz)",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "$allCount question(s) • Shuffled",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                        Icon(Icons.Filled.ChevronRight, contentDescription = null)
+                    }
+                }
+
                 courses.forEach { course ->
-                    FilterChip(
-                        selected = activeSubject.equals(course.code, ignoreCase = true),
+                    val qCount = countFor(course.code)
+                    ElevatedCard(
                         onClick = {
                             activeSubject = course.code
                             activeWeek = 0
                             resetQuiz(true)
+                            showCoursePicker = false
                         },
-                        label = { Text(course.code) }
-                    )
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Surface(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = RoundedCornerShape(6.dp)
+                                ) {
+                                    Text(
+                                        text = course.code,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                                    )
+                                }
+                                Text(
+                                    text = course.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = "$qCount question(s)",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Icon(
+                                imageVector = Icons.Filled.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
+                Spacer(modifier = Modifier.height(12.dp))
+                return@Column
             }
 
             Row(
@@ -481,17 +629,48 @@ fun QuizScreen(
                 }
             }
 
+            val isUrduCurrent = isUrduCourse(q.subjectCode)
             ElevatedCard(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp)
-            ) {
-                Text(
-                    text = q.question,
-                    modifier = Modifier.padding(18.dp),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Medium
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.elevatedCardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
+            ) {
+                CompositionLocalProvider(LocalLayoutDirection provides if (isUrduCurrent) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                            shape = RoundedCornerShape(50)
+                        ) {
+                            Text(
+                                text = if (isUrduCurrent) "سوال" else "QUESTION",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
+                            )
+                        }
+                        Text(
+                            text = q.question,
+                            modifier = Modifier.fillMaxWidth(),
+                            style = if (isUrduCurrent) MaterialTheme.typography.titleMedium.copy(fontFamily = NotoNastaliqUrdu, lineHeight = 40.sp, fontSize = 19.sp) else MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+                }
             }
+            Text(
+                text = if (isUrduCurrent) "صحیح جواب منتخب کریں:" else "Choose the correct option:",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp)
+            )
 
             q.options.forEachIndexed { idx, opt ->
                 val isAnswered = selectedOption != null
@@ -538,16 +717,31 @@ fun QuizScreen(
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
+                    val isUrduOpt = isUrduCourse(q.subjectCode)
+                    val optLetter = listOf("A", "B", "C", "D").getOrElse(idx) { "${idx + 1}" }
+                    CompositionLocalProvider(LocalLayoutDirection provides if (isUrduOpt) LayoutDirection.Rtl else LayoutDirection.Ltr) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
+                        Surface(
+                            color = if (isAnswered && isCorrect) CorrectGreen else if (isAnswered && isSelected) WrongRed else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            shape = RoundedCornerShape(8.dp)
+                        ) {
+                            Text(
+                                text = optLetter,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isAnswered && (isCorrect || isSelected)) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp)
+                            )
+                        }
                         Text(
                             text = opt,
-                            style = MaterialTheme.typography.bodyLarge,
+                            style = if (isUrduOpt) MaterialTheme.typography.bodyLarge.copy(fontFamily = NotoNastaliqUrdu, lineHeight = 34.sp, fontSize = 16.sp) else MaterialTheme.typography.bodyLarge,
                             color = contentColor,
                             fontWeight = if (isAnswered && (isCorrect || isSelected)) FontWeight.SemiBold else FontWeight.Normal,
                             modifier = Modifier.weight(1f)
@@ -569,6 +763,7 @@ fun QuizScreen(
                                 modifier = Modifier.size(22.dp)
                             )
                         }
+                    }
                     }
                 }
             }
@@ -599,11 +794,15 @@ fun QuizScreen(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
-                            Text(
-                                text = q.explanation,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer
-                            )
+                            val isUrduExp = isUrduCourse(q.subjectCode)
+                            CompositionLocalProvider(LocalLayoutDirection provides if (isUrduExp) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+                                Text(
+                                    text = q.explanation,
+                                    style = if (isUrduExp) MaterialTheme.typography.bodyMedium.copy(fontFamily = NotoNastaliqUrdu, lineHeight = 30.sp, fontSize = 15.sp) else MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
                         }
                     }
                 }
@@ -656,7 +855,12 @@ fun QuizScreen(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "${res.subjectCode} • ${res.weekRange.uppercase()}",
+                                        text = buildString {
+                                            append(res.subjectCode)
+                                            val hName = courseNames[res.subjectCode.uppercase()]
+                                            if (hName != null) append(" — $hName")
+                                            append(" • ${res.weekRange.uppercase()}")
+                                        },
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.SemiBold
                                     )

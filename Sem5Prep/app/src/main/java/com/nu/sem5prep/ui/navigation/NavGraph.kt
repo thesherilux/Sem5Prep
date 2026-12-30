@@ -1,12 +1,10 @@
 package com.nu.sem5prep.ui.navigation
 
-import androidx.compose.material.icons.filled.School
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.PictureAsPdf
-import androidx.compose.material.icons.filled.Quiz
-import androidx.compose.material.icons.filled.Style
+import androidx.compose.material.icons.filled.School
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -23,12 +21,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
+import com.nu.sem5prep.ui.ai.AskAiScreen
 import com.nu.sem5prep.ui.dashboard.DashboardScreen
 import com.nu.sem5prep.ui.flashcards.FlashcardScreen
 import com.nu.sem5prep.ui.outlines.OutlinesPdfScreen
 import com.nu.sem5prep.ui.outlines.outlinePdfPageForCourse
 import com.nu.sem5prep.ui.prepare.PrepareScreen
 import com.nu.sem5prep.ui.quiz.QuizScreen
+import com.nu.sem5prep.ui.study.StudyHubScreen
 import com.nu.sem5prep.ui.subject.SubjectDetailScreen
 
 private data class BottomTab(
@@ -40,10 +40,8 @@ private data class BottomTab(
 
 private val BottomTabs = listOf(
     BottomTab("Home", "dashboard", "dashboard", Icons.Filled.Home),
-    BottomTab("Prepare", "prepare", "prepare?subject=", Icons.Filled.School),
-    BottomTab("Quiz", "quiz", "quiz?subject=&range=all&week=0", Icons.Filled.Quiz),
-    BottomTab("Cards", "flashcards", "flashcards?subject=", Icons.Filled.Style),
-    BottomTab("Outlines", "outlines", "outlines?page=0", Icons.Filled.PictureAsPdf)
+    BottomTab("AI", "ask", "ask?subject=", Icons.Filled.AutoAwesome),
+    BottomTab("Study", "study", "study?subject=", Icons.Filled.School)
 )
 
 @Composable
@@ -85,7 +83,31 @@ fun NavGraph(nav: NavHostController) {
         ) {
             composable("dashboard") {
                 DashboardScreen(
-                    onSubjectClick = { code -> nav.navigate("subject/$code") }
+                    onSubjectClick = { code -> nav.navigate("study?subject=$code") },
+                    onAskAiClick = { nav.navigate("ask?subject=") },
+                    onOpenOutlines = { nav.navigate("outlines?page=0") }
+                )
+            }
+            composable(
+                route = "study?subject={subject}",
+                arguments = listOf(navArgument("subject") { defaultValue = "" })
+            ) { back ->
+                StudyHubScreen(
+                    initialSubject = back.arguments?.getString("subject") ?: "",
+                    onOpenOutlines = { nav.navigate("outlines?page=0") },
+                    onOpenPrepare = { code -> nav.navigate("prepare?subject=$code") },
+                    onOpenQuiz = { code -> nav.navigate("quiz?subject=$code&range=all&week=0") },
+                    onOpenFlashcards = { code -> nav.navigate("flashcards?subject=$code") },
+                    onOpenAskAi = { code -> nav.navigate("ask?subject=$code") }
+                )
+            }
+            composable(
+                route = "ask?subject={subject}",
+                arguments = listOf(navArgument("subject") { defaultValue = "" })
+            ) { back ->
+                AskAiScreen(
+                    initialSubject = back.arguments?.getString("subject") ?: "",
+                    onBack = { nav.popBackStack() }
                 )
             }
             composable(
@@ -125,7 +147,7 @@ fun NavGraph(nav: NavHostController) {
                     subjectCode = subject,
                     weekRange = range,
                     weekNumber = week,
-                    showBack = subject.isNotBlank() || week > 0 || range != "all",
+                    showBack = true,
                     onBack = { nav.popBackStack() }
                 )
             }
@@ -136,7 +158,7 @@ fun NavGraph(nav: NavHostController) {
                 val subject = back.arguments?.getString("subject") ?: ""
                 FlashcardScreen(
                     subjectCode = subject,
-                    showBack = subject.isNotBlank(),
+                    showBack = true,
                     onBack = { nav.popBackStack() }
                 )
             }
@@ -150,13 +172,16 @@ fun NavGraph(nav: NavHostController) {
                 )
             ) { back ->
                 val page = back.arguments?.getInt("page") ?: 0
-                OutlinesPdfScreen(initialPage = page)
+                OutlinesPdfScreen(initialPage = page, onBack = { nav.popBackStack() })
             }
             composable(
                 route = "prepare?subject={subject}",
                 arguments = listOf(navArgument("subject") { defaultValue = "" })
             ) { back ->
-                PrepareScreen(back.arguments?.getString("subject") ?: "") { code, week ->
+                PrepareScreen(
+                    initialSubject = back.arguments?.getString("subject") ?: "",
+                    onBack = { nav.popBackStack() }
+                ) { code, week ->
                     nav.navigate("quiz?subject=$code&range=${if (week <= 8) "mid" else "final"}&week=$week")
                 }
             }

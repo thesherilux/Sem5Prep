@@ -1,0 +1,242 @@
+[
+  {
+    "code": "CCC-352-LAB",
+    "week": 1,
+    "title": "Virtualization Lab: VirtualBox Setup & Ubuntu Linux Installation"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 2,
+    "title": "Linux CLI Fundamentals: Navigation & File Management"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 3,
+    "title": "I/O Redirection, Pipes & Text-Processing Filters"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 4,
+    "title": "Users, Groups & Linux File Permissions (Octal & Symbolic)"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 5,
+    "title": "Special Permissions, Links & Archive Compression"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 6,
+    "title": "Process Monitoring, Signals & Job Control"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 7,
+    "title": "System Services & Daemon Management with systemd"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 8,
+    "title": "Shell Scripting Essentials (Variables, Conditionals & Loops)"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 10,
+    "title": "C Programming on Linux: GCC Compilation & Makefiles"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 11,
+    "title": "Process Creation & Control in C: fork(), exec() & wait()"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 12,
+    "title": "Inter-Process Communication (IPC): Pipes & FIFOs"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 13,
+    "title": "Multithreading in C with POSIX Threads (pthreads)"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 14,
+    "title": "Thread Synchronization: Mutex Locks & Condition Variables"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 15,
+    "title": "POSIX Semaphores & Producer-Consumer Implementation"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 16,
+    "title": "Memory & File System Calls in Linux (Low-Level I/O)"
+  },
+  {
+    "code": "CCC-352-LAB",
+    "week": 17,
+    "title": "Disk, Network Diagnostics & Cron Task Scheduling"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 1,
+    "title": "Development Environment Setup & HTML5 Semantic Lab"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 2,
+    "title": "HTML5 Forms, Tables, Media & Accessibility Attributes"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 3,
+    "title": "CSS3 Box Model, Selectors, Variables & Positioning"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 4,
+    "title": "Responsive Web Design with Tailwind CSS Utility Classes"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 5,
+    "title": "JavaScript ES6+ Basics: Arrays, Functions & Destructuring"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 6,
+    "title": "DOM Manipulation, Event Listeners & Event Delegation"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 7,
+    "title": "Form Validation, LocalStorage & Client-Side State in JS"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 8,
+    "title": "Asynchronous JS, Fetch API / AJAX & Dynamic Rendering"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 10,
+    "title": "Node.js, npm & Scaffolding React Apps with Vite"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 11,
+    "title": "React Components, JSX, Props & Conditional Rendering"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 12,
+    "title": "React State Management: useState & Controlled Forms"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 13,
+    "title": "React Side Effects, Data Fetching & Custom Hooks (useEffect)"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 14,
+    "title": "Client-Side Routing (React Router) & Context API"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 15,
+    "title": "Unit Testing JavaScript & React with Jest & RTL"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 16,
+    "title": "Component Integration Testing, Async Tests & Coverage"
+  },
+  {
+    "code": "CDE-371-LAB",
+    "week": 17,
+    "title": "Production Builds (Vite), Linting & Deployment Workflows"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 1,
+    "title": "Android Studio Setup, AVD Emulator & Project Structure"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 2,
+    "title": "XML UI Design: ConstraintLayout, LinearLayout & Resources"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 3,
+    "title": "Activity Lifecycle Debugging with Logcat & Saved State"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 4,
+    "title": "Explicit & Implicit Intents, Extras & Activity Result API"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 5,
+    "title": "Fragments, FragmentManager & BottomNavigationView"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 6,
+    "title": "RecyclerView, Custom Adapter & ViewHolder Pattern"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 7,
+    "title": "Menus, Dialogs, Snackbars & Material Design Components"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 8,
+    "title": "Key-Value Persistence with SharedPreferences & DataStore"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 10,
+    "title": "Local Relational Storage: SQLiteOpenHelper & Room Lab"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 11,
+    "title": "Runtime Permissions & Camera / Gallery Intent Lab"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 12,
+    "title": "Google Maps SDK Integration, Markers & Fused Location"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 13,
+    "title": "Networking Lab: Retrofit, Gson & Coroutines"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 14,
+    "title": "Firebase Integration: Authentication & Cloud Firestore"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 15,
+    "title": "Notifications, Notification Channels & WorkManager"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 16,
+    "title": "Testing & Debugging in Android Studio (JUnit, Espresso, Profiler)"
+  },
+  {
+    "code": "CDE-315-LAB",
+    "week": 17,
+    "title": "Release Build, ProGuard/R8, Keystore Signing & APK/AAB Export"
+  }
+]

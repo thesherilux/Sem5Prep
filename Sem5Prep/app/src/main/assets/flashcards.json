@@ -1,296 +1,1052 @@
 [
   {
-    "id": "fc_gen121_1",
+    "id": "GEN-121-FC-W1",
     "subjectCode": "GEN-121",
-    "front": "What does POLC stand for?",
-    "back": "Planning, Organizing, Leading, and Controlling.",
-    "note": "Week 1: Four core functions of management."
+    "front": "[Week 1] Introduction to Organizations and Management",
+    "back": "An organization is a deliberate arrangement of people brought together to accomplish a specific purpose that individuals could not achieve alone.",
+    "note": "A classic Mid-Term trap is swapping efficiency and effectiveness in scenario questions."
   },
   {
-    "id": "fc_gen121_2",
+    "id": "GEN-121-FC-W2",
     "subjectCode": "GEN-121",
-    "front": "What does PESTEL stand for?",
-    "back": "Political, Economic, Social, Technological, Environmental, Legal.",
-    "note": "Week 3: Used to analyze macro-environmental forces."
+    "front": "[Week 2] The Evolution of Management Thought",
+    "back": "Classical administrative approaches (e.g., Henri Fayol, Max Weber) treated organizations like machines—emphasizing formal hierarchy, division of labor, rigid rules, and unity of command.",
+    "note": "Expect a compare-and-contrast short question: \"How does Modern Systems Theory differ from the Classical approach?\" (Answer: Classical views the firm as a closed, rigid machine; Systems views it as an ."
   },
   {
-    "id": "fc_gen121_3",
+    "id": "GEN-121-FC-W3",
     "subjectCode": "GEN-121",
-    "front": "SMART Goals vs. OKRs",
-    "back": "SMART defines Specific, Measurable, Achievable, Relevant, Time-bound goals. OKRs pair ambitious Objectives with measurable Key Results.",
-    "note": "Week 4: Strategic Goal Setting."
+    "front": "[Week 3] Organizational Culture and Environment",
+    "back": "Organizational culture is the shared system of values, principles, traditions, stories, rituals, and norms that dictate how employees behave and solve problems (e.g., \"move fast and break things\" vs. \"zero- defect safety first\").",
+    "note": "Do not confuse Political and Legal in PESTEL MCQs."
   },
   {
-    "id": "fc_gen121_4",
+    "id": "GEN-121-FC-W4",
     "subjectCode": "GEN-121",
-    "front": "What is Groupthink?",
-    "back": "A bias in cohesive groups where desire for harmony overrides critical evaluation of alternatives.",
-    "note": "Week 6: Managerial Decision-Making."
+    "front": "[Week 4] Foundations of Planning & Strategic Goal Setting",
+    "back": "Operational planning translates broad company direction into actionable short-term roadmaps. Effective goals follow the SMART criteria so employees know exactly what success looks like.",
+    "note": "In exams, you may be given a poorly written goal statement and asked to rewrite it using SMART or OKR syntax. Always include a number/percentage and a specific deadline."
   },
   {
-    "id": "fc_gen121_5",
+    "id": "GEN-121-FC-W5",
     "subjectCode": "GEN-121",
-    "front": "Tuckman's 5 stages of team development",
-    "back": "Forming, Storming, Norming, Performing, Adjourning.",
-    "note": "Week 10: Group Dynamics."
+    "front": "[Week 5] Strategic Management & Competitive Advantage",
+    "back": "Strategy defines how an organization competes and wins over time. Corporate-level strategy decides which businesses/industries a company operates in (growth, stability, renewal, or diversification via acquisitions). Business-level strategy defines how a unit competes in its specific market (cost leadership, differentiation, or focus).",
+    "note": "Never place an external factor (like \"rising fuel prices\" or \"new competitor entering\") under Weaknesses. Weaknesses are strictly internal flaws you control; external negative forces are Threats."
   },
   {
-    "id": "fc_gen121_6",
+    "id": "GEN-121-FC-W6",
     "subjectCode": "GEN-121",
-    "front": "Kurt Lewin's 3-Step Change Model",
-    "back": "Unfreeze (prepare for change) → Change (implement transition) → Refreeze (stabilize new norm).",
-    "note": "Week 15: Change Management."
+    "front": "[Week 6] Managerial Decision-Making",
+    "back": "The rational decision-making model assumes managers have complete information, unlimited time, and zero bias to choose the single optimal solution. In reality, managers operate under bounded rationality—limited information, time pressure, and cognitive constraints—so they satisfice (pick the first solution that is \"good enough\").",
+    "note": "Expect scenario MCQs distinguishing satisficing (bounded rationality) from maximizing (rational model), and escalation of commitment from anchoring."
   },
   {
-    "id": "fc_gen128_1",
-    "subjectCode": "GEN-128",
-    "front": "Main themes of Surah Aal-e-Imran (Ayat 1–28)",
-    "back": "Truth of the Quran, Tawheed (Oneness of Allah), divine attributes, and Allah's knowledge of the hidden and manifest.",
-    "note": "Week 1."
+    "id": "GEN-121-FC-W7",
+    "subjectCode": "GEN-121",
+    "front": "[Week 7] Organizational Designing Structures",
+    "back": "Organizational design determines how jobs are grouped and how decisions flow. Centralization keeps decision-making authority concentrated at top headquarters; decentralization pushes authority down to frontline managers. Line authority gives direct command over core operational staff, while staff authority provides specialized advisory support (e.g.",
+    "note": "The classic exam question for Matrix structures is identifying its biggest flaw: dual chains of command, which creates role conflict and power struggles if the two managers disagree."
   },
   {
-    "id": "fc_gen128_2",
-    "subjectCode": "GEN-128",
-    "front": "What is Mubahila in Surah Aal-e-Imran?",
-    "back": "A mutual invocation of Allah's curse between truthful and false claimants in the dialogue with the People of the Book regarding Hazrat Isa (AS).",
-    "note": "Week 2: Ayat 29–60."
+    "id": "GEN-121-FC-W8",
+    "subjectCode": "GEN-121",
+    "front": "[Week 8] Human Resource Basics & Talent Management",
+    "back": "Talent management covers the entire employee lifecycle. Job analysis observes and documents what a job requires (tasks, skills, working conditions), producing a job description (what the job entails) and job specification (qualifications needed).",
+    "note": "Distinguish Job Description (focuses on the role/tasks) from Job Specification (focuses on the person/skills)."
   },
   {
-    "id": "fc_gen128_3",
-    "subjectCode": "GEN-128",
-    "front": "Key lessons from the Battle of Uhud",
-    "back": "Importance of obeying the Prophet (PBUH), patience (Sabr), steadfastness, and recognizing early signs of hypocrisy.",
-    "note": "Weeks 4–5: Surah Aal-e-Imran."
+    "id": "GEN-121-FC-W10",
+    "subjectCode": "GEN-121",
+    "front": "[Week 10] Group Dynamics and High-Performance Teams",
+    "back": "A work group shares information to help individual members perform their own isolated tasks, whereas a team generates positive synergy through coordinated effort and shared accountability.",
+    "note": "Know the exact order of Tuckman's stages and the exact fix for social loafing: make individual contributions visible and measurable (e.g., individual Git commits and peer evaluations)."
   },
   {
-    "id": "fc_gen128_4",
-    "subjectCode": "GEN-128",
-    "front": "Arabic Grammar: Wahid/Jama, Tazkeer-o-Tanees, Zamaer Muttasila",
-    "back": "Singular/Plural nouns, Masculine/Feminine gender distinctions, and Attached Pronouns.",
-    "note": "Week 8: Midterm Arabic Grammar."
+    "id": "GEN-121-FC-W11",
+    "subjectCode": "GEN-121",
+    "front": "[Week 11] Motivating a Diverse Workforce",
+    "back": "Content theories ask what motivates people. Maslow's Hierarchy of Needs ranks five tiers (Physiological → Safety → Social → Esteem → Self-Actualization).",
+    "note": "The #1 Final Exam trap in Week 11 is Herzberg's theory: Salary is a hygiene factor, NOT a motivator—raising it stops dissatisfaction, not necessarily sparking high intrinsic drive."
   },
   {
-    "id": "fc_gen128_5",
-    "subjectCode": "GEN-128",
-    "front": "Core social injunctions in Surah An-Nisa (Ayat 1–37)",
-    "back": "Protection of orphans' rights, marriage rules, Haq Mehr (dower), inheritance shares (Wirasat), and social justice.",
-    "note": "Weeks 7 & 10."
+    "id": "GEN-121-FC-W12",
+    "subjectCode": "GEN-121",
+    "front": "[Week 12] Leadership Paradigms in Modern Organizations",
+    "back": "Early Trait theories searched for innate characteristics of \"born leaders,\" while Behavioral theories focused on learnable actions (task-oriented vs. people-oriented). Situational and Contingency models argue effective leaders adapt their style to follower readiness and task complexity (e.g.",
+    "note": "Be ready to explain why neither style replaces the other: transactional keeps daily operations stable and predictable, while transformational drives major innovation and cultural change."
   },
   {
-    "id": "fc_gen128_6",
-    "subjectCode": "GEN-128",
-    "front": "Define Fail Maazi, Fail Muzare, and Fail Amr",
-    "back": "Past tense (Maazi), Present/Future tense (Muzare), and Imperative/Command verb (Amr).",
-    "note": "Week 16: Final Arabic Grammar."
+    "id": "GEN-121-FC-W13",
+    "subjectCode": "GEN-121",
+    "front": "[Week 13] Communication & Managing Workplace Conflict",
+    "back": "Effective communication moves a message from Sender → Encoding → Channel → Decoding → Receiver + Feedback, but breaks down due to noise (especially semantic noise like unexplained jargon, filtering, or information overload).",
+    "note": "On MCQs, never confuse Compromising (partial concessions by both sides) with Collaborating (creative win-win solution that fully satisfies both interests)."
   },
   {
-    "id": "fc_ccc352_1",
+    "id": "GEN-121-FC-W14",
+    "subjectCode": "GEN-121",
+    "front": "[Week 14] Foundations of Organizational Control",
+    "back": "Control ensures actual results match planned goals using the 3-step management control loop: (1) Measure actual performance, (2) Compare actual performance against standards, and (3) Take managerial action (do nothing, correct actual performance, or revise an unrealistic standard).",
+    "note": "If actual performance beats the target standard unexpectedly (positive variance), Step 3 does not mean \"ignore it\"—managers should evaluate whether the standard should be raised or capacity expanded."
+  },
+  {
+    "id": "GEN-121-FC-W15",
+    "subjectCode": "GEN-121",
+    "front": "[Week 15] Change Management and Innovation",
+    "back": "Employees resist change due to uncertainty, habit, concern over personal loss/competence, and belief that change is not in the organization's best interest—creating organizational inertia.",
+    "note": "Do not mistake Refreezing for ignoring future change—it simply stabilizes the newly adopted workflow until the next cycle of innovation is needed."
+  },
+  {
+    "id": "GEN-121-FC-W16",
+    "subjectCode": "GEN-121",
+    "front": "[Week 16] Managerial Ethics and Corporate Social Responsibility (CSR)",
+    "back": "Legal compliance sets the minimum floor of acceptable behavior, whereas managerial ethics often requires going above the law to protect stakeholders and public trust. Corporate Social Responsibility (CSR) is a business's obligation to pursue long-term goals that benefit society beyond pure legal requirements.",
+    "note": "Expect a direct question on the Triple Bottom Line: be ready to name all three Ps (People, Planet, Profit) and give one concrete corporate example for each."
+  },
+  {
+    "id": "GEN-121-FC-W17",
+    "subjectCode": "GEN-121",
+    "front": "[Week 17] Semester Revision (End-Semester Exam Integration)",
+    "back": "Week 17 ties the entire POLC lifecycle together in preparation for the Week 18 End Semester Exam: Planning (Weeks 3–6): PESTEL → SMART / OKRs → SWOT → Decision-Making (Rational vs. Bounded Rationality). Organizing (Weeks 7–8): Centralization vs. Decentralization, Line vs. Staff, Functional/Divisional/Matrix, Job Analysis & Talent Lifecycle.",
+    "note": "Week 17 study guide"
+  },
+  {
+    "id": "CCC-352-FC-W1",
     "subjectCode": "CCC-352",
-    "front": "4 Coffman Conditions for Deadlock",
-    "back": "Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. All four must hold simultaneously.",
-    "note": "Week 8: Deadlocks."
+    "front": "[Week 1] Introduction to Operating Systems & Computer System Architecture",
+    "back": "An Operating System (OS) acts as a resource allocator and control program bridging user applications and hardware. Modern systems rely on dual-mode operation (user mode and kernel mode) enforced by a hardware mode bit to prevent errant programs from executing privileged instructions (e.g., I/O control, timer modification, interrupt masking).",
+    "note": "Never confuse a trap (synchronous, caused by software error or system call) with a hardware interrupt (asynchronous, signaled by an external device like a keyboard or disk controller)."
   },
   {
-    "id": "fc_ccc352_2",
+    "id": "CCC-352-FC-W2",
     "subjectCode": "CCC-352",
-    "front": "Difference between Hard Link and Soft (Symbolic) Link",
-    "back": "Hard link points directly to the inode (survives original deletion). Soft link points to the path (breaks if original is deleted).",
-    "note": "OS Lab Week 5."
+    "front": "[Week 2] Operating System Structures & System Calls",
+    "back": "OS services include program execution, I/O operations, file-system manipulation, inter-process communication, error detection, resource allocation, and protection. System calls expose kernel services via APIs (POSIX, Win32) using registers, memory blocks, or the stack to pass parameters.",
+    "note": "A common MCQ trap asks why programmers prefer APIs (like POSIX read()) over raw system calls: APIs guarantee portability across systems and abstract architecture-specific trap instructions."
   },
   {
-    "id": "fc_ccc352_3",
+    "id": "CCC-352-FC-W3",
     "subjectCode": "CCC-352",
-    "front": "Critical Section Problem Requirements",
-    "back": "Mutual Exclusion, Progress, and Bounded Waiting.",
-    "note": "Week 6: Synchronization."
+    "front": "[Week 3] Process Management: Concepts, PCB & Operations",
+    "back": "A process is a program in execution comprising text (code), data (globals), heap (dynamic memory), and stack (local variables/return addresses). It transitions through five states: New, Ready, Running, Waiting (Blocked), and Terminated.",
+    "note": "Total processes created by n consecutive unconditional fork() calls is 2ⁿ, while the number of newly created child processes is 2n − 1."
   },
   {
-    "id": "fc_ccc352_4",
+    "id": "CCC-352-FC-W4",
     "subjectCode": "CCC-352",
-    "front": "What is Demand Paging?",
-    "back": "A virtual memory technique that loads pages into RAM only when they are actually accessed (triggering a page fault on first access).",
-    "note": "Week 11: Virtual Memory."
+    "front": "[Week 4] Threads & Concurrency (Multithreading Models)",
+    "back": "A thread is the basic unit of CPU utilization sharing code, data, and open files with sibling threads in the same process, while maintaining its own thread ID, program counter, register set, and stack. User-level threads (managed without kernel support) are fast to switch but block the entire process on a blocking system call.",
+    "note": "Be ready to explain why One-to-One threading outperforms Many-to-One on multicore CPUs: kernel threads can execute truly in parallel across cores, whereas Many-to-One serializes all user threads onto ."
   },
   {
-    "id": "fc_ccc352_5",
+    "id": "CCC-352-FC-W5",
     "subjectCode": "CCC-352",
-    "front": "What is Thrashing?",
-    "back": "Excessive paging where the OS spends more time swapping pages between RAM and disk than executing actual processes.",
-    "note": "Week 12: Virtual Memory."
+    "front": "[Week 5] CPU Scheduling Algorithms & Evaluation Criteria",
+    "back": "The short-term scheduler selects a Ready process for CPU execution. Scheduling criteria include maximizing CPU utilization and throughput, and minimizing turnaround time (completion − arrival), waiting time (turnaround − burst), and response time (first run − arrival).",
+    "note": "If Round Robin's time quantum q is excessively large, RR degenerates into FCFS. If q is too small, context-switch overhead dominates CPU time and degrades throughput."
   },
   {
-    "id": "fc_ccc352_6",
+    "id": "CCC-352-FC-W6",
     "subjectCode": "CCC-352",
-    "front": "Purpose of fork(), getpid(), and getppid()",
-    "back": "fork() creates a child process; getpid() returns the calling process's ID; getppid() returns the parent process's ID.",
-    "note": "OS Lab Week 13."
+    "front": "[Week 6] Process Synchronization: Critical Section & Hardware Solutions",
+    "back": "A race condition arises when multiple processes/threads access shared mutable data concurrently and the final outcome depends on interleaving order. Any valid Critical Section (CS) solution must satisfy three criteria: Mutual Exclusion, Progress, and Bounded Waiting.",
+    "note": "Remember that Peterson's software solution assumes sequential memory consistency; on modern out-of-order CPUs, compilers or hardware may reorder loads/stores, requiring explicit memory barriers."
   },
   {
-    "id": "fc_cdc353_1",
+    "id": "CCC-352-FC-W7",
+    "subjectCode": "CCC-352",
+    "front": "[Week 7] Classic Synchronization Problems & Monitors",
+    "back": "Classic synchronization problems test deadlock-free and starvation-free coordination: Bounded- Buffer (Producer-Consumer) uses mutex=1, empty=N, and full=0; Readers-Writers allows concurrent reads but exclusive writes; Dining Philosophers highlights circular deadlock when five philosophers each pick up their left chopstick simultaneously.",
+    "note": "Swapping wait(empty) and wait(mutex) in the Producer causes deadlock when the buffer is full: the producer holds mutex while sleeping on empty, blocking the consumer from freeing a slot."
+  },
+  {
+    "id": "CCC-352-FC-W8",
+    "subjectCode": "CCC-352",
+    "front": "[Week 8] Deadlocks: Characterization, Prevention, Avoidance & Recovery",
+    "back": "A deadlock occurs when a set of processes is permanently blocked waiting for resources held by others in the set. Four necessary conditions must hold simultaneously: Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.",
+    "note": "Breaking Circular Wait (by enforcing a strict global resource-ordering lock hierarchy) is the most practical deadlock prevention technique used in production kernels."
+  },
+  {
+    "id": "CCC-352-FC-W10",
+    "subjectCode": "CCC-352",
+    "front": "[Week 10] Main Memory Management: Contiguous Allocation & Paging",
+    "back": "Contiguous allocation suffers from external fragmentation (First-Fit, Best-Fit, Worst-Fit). Paging eliminates external fragmentation by dividing logical memory into fixed-size pages and physical memory into equal-size frames, mapped via a per-process Page Table.",
+    "note": "Paging eliminates external fragmentation completely, but still suffers from internal fragmentation inside the final page allocated to a process."
+  },
+  {
+    "id": "CCC-352-FC-W11",
+    "subjectCode": "CCC-352",
+    "front": "[Week 11] Virtual Memory: Demand Paging & Page Replacement",
+    "back": "Demand paging loads pages into RAM only when referenced (lazy swapping), allowing processes to run even when larger than physical RAM. Accessing a non-resident page triggers a page fault trap; the OS reads the page from backing store, updates the page table valid bit, and restarts the instruction.",
+    "note": "Even a tiny page-fault rate (e.g., p = 0.001) drastically slows memory access because disk service time is measured in milliseconds while RAM access is in nanoseconds (a 105× gap)."
+  },
+  {
+    "id": "CCC-352-FC-W12",
+    "subjectCode": "CCC-352",
+    "front": "[Week 12] Frame Allocation, Thrashing & Working-Set Model",
+    "back": "Frames are allocated globally (any process can steal a frame from another) or locally (each process only replaces its own frames). Equal and proportional allocation distribute frames fairly.",
+    "note": "Adding more processes when the CPU is underutilized due to thrashing makes thrashing worse because each process gets even fewer frames, driving page faults higher."
+  },
+  {
+    "id": "CCC-352-FC-W13",
+    "subjectCode": "CCC-352",
+    "front": "[Week 13] Mass-Storage Structure & Disk Scheduling Algorithms",
+    "back": "Magnetic HDD access time equals seek time (moving arm to cylinder) + rotational latency (waiting for sector under head) + transfer time.",
+    "note": "In exam calculations, always check whether the problem specifies SCAN (must travel all the way to cylinder 0 or max-1 before reversing) or LOOK (reverses immediately at the farthest requested cylinder."
+  },
+  {
+    "id": "CCC-352-FC-W14",
+    "subjectCode": "CCC-352",
+    "front": "[Week 14] File-System Interface & Access Methods",
+    "back": "A file is a named logical storage unit mapped onto physical devices by the OS. File attributes (name, identifier, type, location, size, protection, timestamps) reside in directory entries. Access methods include sequential (read/write in order), direct/relative (random block access), and indexed.",
+    "note": "Hard links cannot span across different mounted file systems (because inode numbers are unique only per partition), whereas symbolic links can point across file systems."
+  },
+  {
+    "id": "CCC-352-FC-W15",
+    "subjectCode": "CCC-352",
+    "front": "[Week 15] File-System Implementation & Allocation Methods",
+    "back": "On-disk structures include the boot control block, volume control block (superblock), directory structure, and per-file File Control Block (inode in UNIX).",
+    "note": "Journaling guarantees file-system structural consistency (no corrupt directory trees) after a crash, but standard metadata-only journaling does not always guarantee unsaved user data bytes were flushe."
+  },
+  {
+    "id": "CCC-352-FC-W16",
+    "subjectCode": "CCC-352",
+    "front": "[Week 16] I/O Systems: Polling, Interrupts, DMA & Buffering",
+    "back": "The I/O subsystem hides hardware diversity behind uniform device drivers and standardized interfaces (character, block, network).",
+    "note": "Remember the distinction: a cache holds a copy of data that also exists elsewhere to speed up reads, whereas a buffer may hold the only existing copy of data in transit between two devices of differen."
+  },
+  {
+    "id": "CCC-352-FC-W17",
+    "subjectCode": "CCC-352",
+    "front": "[Week 17] Protection & Security in Operating Systems",
+    "back": "Protection controls internal access by authorized programs/users to OS resources following the Principle of Least Privilege. The abstract Access Matrix models domains (rows) vs.",
+    "note": "A classic exam distinction: Authentication verifies who a user is (e.g., password, biometric), while Authorization determines what resources an authenticated user is permitted to access."
+  },
+  {
+    "id": "CDC-353-FC-W1",
     "subjectCode": "CDC-353",
-    "front": "What is User-Centered Design (UCD)?",
-    "back": "An iterative design process that places end-users' needs, goals, and usability testing at every phase of development.",
-    "note": "Week 1: HCI Contexts."
+    "front": "[Week 1] Foundations of Human-Computer Interaction (HCI) & Usability",
+    "back": "HCI studies the design, evaluation, and implementation of interactive computing systems for human use. Usability is measured along five core dimensions: Learnability, Efficiency, Memorability, Errors (frequency and severity), and Satisfaction.",
+    "note": "Be able to distinguish the Gulf of Execution (difficulty figuring out how to act) from the Gulf of Evaluation (difficulty figuring out what happened after acting)."
   },
   {
-    "id": "fc_cdc353_2",
+    "id": "CDC-353-FC-W2",
     "subjectCode": "CDC-353",
-    "front": "Low-Fidelity vs. High-Fidelity Prototypes",
-    "back": "Low-fi uses simple wireframes for fast, cheap layout/flow iteration. High-fi mimics the final visual design and interactions.",
-    "note": "HCI Lab Weeks 4 & 6."
+    "front": "[Week 2] Human Factors: Perception, Memory & Cognition",
+    "back": "Effective interfaces align with human sensory and cognitive limits. Short-term (working) memory holds roughly 7 ± 2 chunks (Miller's Law, refined to ~4 chunks for unchunked items) and decays rapidly without rehearsal. Gestalt principles explain how users visually group elements: Proximity, Similarity, Continuity, Closure, and Figure-Ground.",
+    "note": "Expect a numerical or conceptual MCQ on Fitts' Law: doubling both distance D and width W keeps the ratio D/W constant and leaves movement time unchanged."
   },
   {
-    "id": "fc_cdc353_3",
+    "id": "CDC-353-FC-W3",
     "subjectCode": "CDC-353",
-    "front": "Forward vs. Backward Rendering",
-    "back": "Forward rendering (rasterization) projects 3D primitives onto the 2D screen. Backward rendering (ray-casting/tracing) traces rays from the camera into the scene.",
-    "note": "Week 7: CG Fundamentals."
+    "front": "[Week 3] Interaction Design, Affordances & Mental Models",
+    "back": "An affordance is the relationship between an object's properties and a user's capabilities determining how it can be used. A signifier is the perceivable cue (e.g., \"PUSH\" label, shadow, underline) that communicates where the action takes place. Constraints (physical, cultural, semantic, logical) prevent errors before they occur.",
+    "note": "Do not confuse affordance (what actions are possible) with signifier (the visible indicator communicating that action)."
   },
   {
-    "id": "fc_cdc353_4",
+    "id": "CDC-353-FC-W4",
     "subjectCode": "CDC-353",
-    "front": "Z-Buffer (Depth Buffering)",
-    "back": "Stores the smallest Z (depth) value seen so far for each pixel so only the closest visible surface is drawn.",
-    "note": "Week 11: Visibility & Occlusion."
+    "front": "[Week 4] Prototyping, Wireframing & User-Centered Design (UCD)",
+    "back": "User-Centered Design (UCD) iterates through four stages: Understand context of use → Specify user requirements → Produce design solutions → Evaluate against requirements.",
+    "note": "Lo-fi prototypes encourage honest structural critique because users feel comfortable criticizing rough sketches rather than polished UI mockups."
   },
   {
-    "id": "fc_cdc353_5",
+    "id": "CDC-353-FC-W5",
     "subjectCode": "CDC-353",
-    "front": "What is MIP-mapping?",
-    "back": "Pre-computing downscaled versions of a texture to prevent aliasing and speed up rendering when objects appear far away.",
-    "note": "Week 13: Texturing."
+    "front": "[Week 5] Usability Evaluation & Nielsen's Heuristics",
+    "back": "Usability evaluation combines inspection methods (experts review the UI without users, e.g., Heuristic Evaluation, Cognitive Walkthrough) and empirical testing (real users perform tasks, e.g., Think-Aloud protocol, A/B testing). Jakob Nielsen's 10 Usability Heuristics provide industry-standard rules for catching usability defects quickly.",
+    "note": "Heuristic Evaluation requires evaluators to inspect the interface independently first before aggregating findings, preventing groupthink and bias."
   },
   {
-    "id": "fc_cdc353_6",
+    "id": "CDC-353-FC-W6",
     "subjectCode": "CDC-353",
-    "front": "Bezier & Spline Curves",
-    "back": "Smooth parametric curves controlled by anchor/control points used to model curved paths, fonts, and 3D surfaces.",
-    "note": "Week 17: Approximation Techniques."
+    "front": "[Week 6] Accessibility, Universal Design & Inclusive Interfaces",
+    "back": "Accessibility ensures people with visual, auditory, motor, or cognitive disabilities can perceive, understand, navigate, and interact with digital products. The W3C Web Content Accessibility Guidelines (WCAG) organize requirements under four principles known as POUR: Perceivable, Operable, Understandable, and Robust.",
+    "note": "Memorize the exact WCAG AA contrast thresholds: 4.5:1 (normal text) and 3:1 (large text / UI components)."
   },
   {
-    "id": "fc_cdc333_1",
+    "id": "CDC-353-FC-W7",
+    "subjectCode": "CDC-353",
+    "front": "[Week 7] Introduction to Computer Graphics & Display Systems",
+    "back": "Computer graphics synthesizes visual images from mathematical descriptions. Raster graphics represent images as a discrete 2D grid of pixels stored in a framebuffer (resolution-dependent, ideal for photos). Vector graphics store geometric primitives as mathematical equations (resolution-independent, ideal for logos and CAD).",
+    "note": "Be ready to calculate framebuffer memory in MB given resolution and bit depth—always divide bit depth by 8 to convert bits to bytes!"
+  },
+  {
+    "id": "CDC-353-FC-W8",
+    "subjectCode": "CDC-353",
+    "front": "[Week 8] 2D Rasterization Algorithms: Line & Circle Drawing",
+    "back": "Scan conversion (rasterization) maps continuous mathematical shapes onto discrete integer pixel coordinates. The DDA (Digital Differential Analyzer) algorithm increments along the dominant axis using floating-point arithmetic and rounding.",
+    "note": "Bresenham outperforms DDA because it eliminates slow floating-point division and rounding operations inside the inner pixel loop, preventing cumulative rounding drift."
+  },
+  {
+    "id": "CDC-353-FC-W10",
+    "subjectCode": "CDC-353",
+    "front": "[Week 10] 2D Geometric Transformations & Homogeneous Coordinates",
+    "back": "Core 2D transformations are Translation, Scaling, Rotation, and Shearing. While scaling and rotation are linear (2×2 matrices), translation is additive. Introducing Homogeneous Coordinates (x, y, 1) upgrades all 2D transforms to uniform 3×3 matrix multiplications so sequences can be composed into a single composite matrix.",
+    "note": "When multiplying column vectors v' = M3 · M2 · M1 · v, transformations execute from right to left (M1 applies first)."
+  },
+  {
+    "id": "CDC-353-FC-W11",
+    "subjectCode": "CDC-353",
+    "front": "[Week 11] 2D Viewing Pipeline & Clipping Algorithms",
+    "back": "The 2D viewing pipeline maps a rectangular region in World Coordinates (the window) onto a rectangular region in Device Coordinates (the viewport). Clipping discards geometry outside the window before rasterization.",
+    "note": "Remember the exact bitwise checks in Cohen-Sutherland: bitwise OR = 0 accepts; bitwise AND ≠ 0 rejects; bitwise AND = 0 (with OR ≠ 0) requires subdivision/clipping."
+  },
+  {
+    "id": "CDC-353-FC-W12",
+    "subjectCode": "CDC-353",
+    "front": "[Week 12] 3D Transformations, Projections & Camera Space",
+    "back": "3D geometry uses 4×4 homogeneous matrices. The viewing pipeline transforms vertices from Object → World → Camera (View) → Clip → NDC → Screen space. Orthographic (Parallel) Projection preserves parallel lines and relative proportions regardless of distance (used in CAD).",
+    "note": "Setting the near clipping plane too close to zero (e.g., 0.0001) destroys depth-buffer precision at far distances and triggers Z-fighting flickering."
+  },
+  {
+    "id": "CDC-353-FC-W13",
+    "subjectCode": "CDC-353",
+    "front": "[Week 13] Visible Surface Determination (Hidden-Surface Removal)",
+    "back": "Hidden-surface removal determines which surfaces are visible from the camera and prevents obscured geometry from overwriting closer pixels. Back-Face Culling skips closed-mesh triangles facing away from the viewer using the dot product of the surface normal and view vector.",
+    "note": "Remember that the Z-Buffer still requires sorting for semi-transparent objects (alpha blending) because writing a transparent surface's depth occludes objects behind it."
+  },
+  {
+    "id": "CDC-353-FC-W14",
+    "subjectCode": "CDC-353",
+    "front": "[Week 14] Illumination Models & Shading Techniques",
+    "back": "The Phong Reflection Model approximates local surface lighting as the sum of three components: Ambient (constant indirect fill), Diffuse (Lambertian matte scattering proportional to N · L), and Specular (shiny highlight proportional to (R · V)n, where n is shininess).",
+    "note": "Gouraud shading can completely miss a sharp specular highlight that falls in the interior of a large triangle; Phong shading captures it accurately because it evaluates lighting per pixel."
+  },
+  {
+    "id": "CDC-353-FC-W15",
+    "subjectCode": "CDC-353",
+    "front": "[Week 15] Color Models, Texture Mapping & Anti-Aliasing",
+    "back": "RGB is an additive color model for light-emitting displays; CMY/CMYK is a subtractive model for ink printing; HSV/HSL separates chromatic hue from saturation and brightness for intuitive human editing. Texture Mapping wraps 2D images onto 3D meshes using normalized (u, v) coordinates.",
+    "note": "A full mipmap chain adds exactly 1/3 (33.3%) memory overhead because 1/4 + 1/16 + 1/64 + … = 1/3."
+  },
+  {
+    "id": "CDC-353-FC-W16",
+    "subjectCode": "CDC-353",
+    "front": "[Week 16] Curves, Surfaces & Parametric Representations",
+    "back": "Parametric curves express coordinates as functions of parameter t ∈ [0, 1], avoiding infinite- slope issues of explicit functions y = f(x). Bézier Curves are defined by control points and Bernstein polynomials: the curve always passes through the first and last control points and lies completely within their convex hull.",
+    "note": "A key limitation of Bézier curves is global control: moving a single interior control point alters the entire curve shape, which B-Splines solve via local knot vectors."
+  },
+  {
+    "id": "CDC-353-FC-W17",
+    "subjectCode": "CDC-353",
+    "front": "[Week 17] Ray Tracing, Global Illumination & Graphics Pipeline",
+    "back": "Real-time rasterization uses a programmable GPU pipeline: Vertex Shader (transforms vertices) → Rasterizer (generates fragments) → Fragment/Pixel Shader (computes final colors) → Output Merger (depth/blending).",
+    "note": "Why do ray tracers trace rays backward from the eye into the scene instead of forward from lights? Because almost all photons emitted by light sources never hit the camera lens."
+  },
+  {
+    "id": "CDC-333-FC-W1",
     "subjectCode": "CDC-333",
-    "front": "Temporal vs. Spatial Locality",
-    "back": "Temporal: recently accessed data is likely to be reused soon. Spatial: addresses near a recently accessed address are likely to be accessed soon.",
-    "note": "Week 2 & 8: Cache Memory."
+    "front": "[Week 1] Computer Abstractions, Technology & Performance Metrics",
+    "back": "Computer architecture defines the programmer-visible contract (ISA), whereas computer organization describes the hardware microarchitecture implementing it. Performance is measured as the reciprocal of execution time (Performance = 1 / Execution Time).",
+    "note": "Beware the \"MHz Myth\": comparing CPUs solely by clock rate is invalid without accounting for both Instruction Count (ISA/compiler) and average CPI."
   },
   {
-    "id": "fc_cdc333_2",
+    "id": "CDC-333-FC-W2",
     "subjectCode": "CDC-333",
-    "front": "Immediate vs. Direct vs. Indirect Addressing",
-    "back": "Immediate: operand is inside the instruction. Direct: instruction holds memory address of operand. Indirect: instruction holds address of a pointer to the operand.",
-    "note": "Week 4: Addressing Modes."
+    "front": "[Week 2] Instruction Set Architecture (ISA): RISC vs. CISC",
+    "back": "The ISA specifies data types, registers, memory addressing, instruction formats, and opcode semantics. RISC (e.g., MIPS, RISC-V, ARM) uses fixed-length instructions, a large general-purpose register file, and a strict load-store model where only load/store instructions access memory. CISC (e.g.",
+    "note": "Modern x86 CISC CPUs internally decode complex instructions into fixed-length RISC-like micro- operations (µops) for fast pipelined execution."
   },
   {
-    "id": "fc_cdc333_3",
+    "id": "CDC-333-FC-W3",
     "subjectCode": "CDC-333",
-    "front": "RISC vs. CISC",
-    "back": "RISC uses simple, fixed-length instructions and load/store architecture optimized for pipelining. CISC uses complex, variable-length instructions.",
-    "note": "Week 11."
+    "front": "[Week 3] Addressing Modes, Instruction Formats & Assembly",
+    "back": "Fixed-width 32-bit RISC instructions (like MIPS) use three primary formats to simplify hardware decoding: R-type (register-register ALU), I-type (immediates, loads/stores, conditional branches), and J-type (unconditional jumps).",
+    "note": "In MIPS conditional branches (beq/bne), the 16-bit offset counts words (multiplied by 4) relative to PC + 4, not relative to the branch instruction's own PC."
   },
   {
-    "id": "fc_cdc333_4",
+    "id": "CDC-333-FC-W4",
     "subjectCode": "CDC-333",
-    "front": "What are the 3 types of Pipeline Hazards?",
-    "back": "Structural (hardware resource conflict), Data (operand dependency), and Control (branching).",
-    "note": "Week 13: Pipelining."
+    "front": "[Week 4] Computer Arithmetic: ALU, Signed Numbers & Overflow",
+    "back": "Signed integers use Two's Complement representation (range for n bits: −2ⁿ⁻¹ to +2ⁿ⁻¹ − 1), allowing addition and subtraction to share the same adder hardware. Overflow occurs only when adding two numbers of the same sign produces a result of the opposite sign.",
+    "note": "Adding a positive integer and a negative integer in Two's Complement can never produce signed overflow."
   },
   {
-    "id": "fc_cdc333_5",
+    "id": "CDC-333-FC-W5",
     "subjectCode": "CDC-333",
-    "front": "Hardwired vs. Microprogrammed Control",
-    "back": "Hardwired uses fixed logic gates (faster, less flexible). Microprogrammed uses microinstructions in control memory (slower, easier to update).",
-    "note": "Week 15."
+    "front": "[Week 5] Single-Cycle Processor Datapath & Control Unit",
+    "back": "A single-cycle processor executes every instruction in exactly one long clock cycle (CPI = 1). Its datapath combines Instruction Memory, Register File, ALU, Data Memory, Sign-Extender, and multiplexers. The combinational Control Unit decodes the opcode and sets signals (RegDst, ALUSrc, MemtoReg, RegWrite, MemRead, MemWrite, Branch, ALUOp).",
+    "note": "Single-cycle designs violate the principle \"make the common case fast\" because every fast instruction is forced to wait for the worst-case lw critical path."
   },
   {
-    "id": "fc_cdc333_6",
+    "id": "CDC-333-FC-W6",
     "subjectCode": "CDC-333",
-    "front": "SMP vs. Cluster Multiprocessors",
-    "back": "SMP shares a single main memory and OS across CPUs. Clusters connect independent computers over a network, each with its own memory and OS.",
-    "note": "Week 16."
+    "front": "[Week 6] Multi-Cycle Datapath & Microprogrammed Control",
+    "back": "A multi-cycle processor breaks each instruction into shorter clock cycles matching individual functional units (IF, ID, EX, MEM, WB). Hardware units (a single unified memory and ALU) are reused across cycles, separated by non-architectural registers (IR, MDR, A, B, ALUOut).",
+    "note": "Be ready to explain why multi-cycle requires intermediate registers (IR, MDR, ALUOut): signals must be preserved across clock edges because the unified memory/ALU is overwritten in later steps."
   },
   {
-    "id": "fc_cde371_1",
+    "id": "CDC-333-FC-W7",
+    "subjectCode": "CDC-333",
+    "front": "[Week 7] Pipelining Fundamentals & Performance Analysis",
+    "back": "Pipelining overlaps the execution of multiple instructions like an assembly line across 5 classic stages: IF (Instruction Fetch), ID (Decode/Register Read), EX (Execute/ALU), MEM (Data Memory), and WB (Write Back). Pipeline registers (IF/ID, ID/EX, EX/MEM, MEM/WB) isolate stage outputs.",
+    "note": "A classic exam trap claims pipelining speeds up a single instruction's latency."
+  },
+  {
+    "id": "CDC-333-FC-W8",
+    "subjectCode": "CDC-333",
+    "front": "[Week 8] Pipeline Hazards: Structural, Data & Control",
+    "back": "Hazards prevent the next instruction from executing in its designated clock cycle. Structural hazards occur when two stages need the same hardware unit simultaneously (solved by separating I-cache and D-cache). Data hazards arise from Read-After-Write (RAW) dependencies (solved by forwarding/bypassing and 1-cycle stalls for load-use hazards).",
+    "note": "Forwarding eliminates stalls for back-to-back ALU-to-ALU dependencies, but cannot eliminate the 1- cycle stall for an immediate Load-Use hazard."
+  },
+  {
+    "id": "CDC-333-FC-W10",
+    "subjectCode": "CDC-333",
+    "front": "[Week 10] Instruction-Level Parallelism (ILP) & Branch Prediction",
+    "back": "To achieve CPI < 1, processors exploit ILP via multiple-issue (superscalar) pipelines that fetch and execute several instructions per cycle. Static branch prediction assumes backward branches are taken (loops).",
+    "note": "Register renaming removes WAR and WAW hazards completely, but it can never remove a true RAW data dependency."
+  },
+  {
+    "id": "CDC-333-FC-W11",
+    "subjectCode": "CDC-333",
+    "front": "[Week 11] Memory Hierarchy & Cache Organization Principles",
+    "back": "Memory hierarchies bridge the speed gap between fast CPUs and large DRAM by exploiting temporal locality (reusing recently accessed data) and spatial locality (accessing nearby addresses). Caches divide an address into Tag, Index, and Block Offset fields.",
+    "note": "Remember the Three C's of cache misses: Compulsory (cold-start), Capacity (cache too small), and Conflict (multiple blocks map to the same set; eliminated by full associativity)."
+  },
+  {
+    "id": "CDC-333-FC-W12",
+    "subjectCode": "CDC-333",
+    "front": "[Week 12] Cache Performance, Write Policies & Optimizations",
+    "back": "Cache performance is quantified by Average Memory Access Time (AMAT). On cache writes, Write-Through updates both cache and main memory immediately (uses a write buffer to hide latency), while Write-Back updates only the cache line and sets a dirty bit, writing to DRAM only on eviction (saves memory bandwidth).",
+    "note": "L1 caches optimize primarily for minimal hit time (smaller, lower associativity), whereas L2/L3 caches optimize for low miss rate (larger, higher associativity)."
+  },
+  {
+    "id": "CDC-333-FC-W13",
+    "subjectCode": "CDC-333",
+    "front": "[Week 13] Virtual Memory, Page Tables & TLB Hardware",
+    "back": "Virtual memory maps per-process virtual addresses to physical DRAM frames via OS-managed Page Tables, enabling isolation and programs larger than physical RAM. Because page tables reside in DRAM, CPUs cache recent translations inside the Translation Lookaside Buffer (TLB)—a fast fully-associative hardware cache.",
+    "note": "Can you have a TLB miss and a cache hit? Yes—if the translation was evicted from the TLB but the data block still resides in the physically-tagged cache."
+  },
+  {
+    "id": "CDC-333-FC-W14",
+    "subjectCode": "CDC-333",
+    "front": "[Week 14] I/O Organization, Buses, Interrupts & DMA",
+    "back": "System interconnects link CPUs, memory, and I/O devices via shared buses or point-to-point links (e.g., PCIe). Buses carry address, data, and control lines using either synchronous (shared clock) or asynchronous (handshaking) protocols.",
+    "note": "Synchronous buses are faster for short internal connections (no handshake latency), whereas asynchronous buses handle longer distances and devices of vastly different speeds."
+  },
+  {
+    "id": "CDC-333-FC-W15",
+    "subjectCode": "CDC-333",
+    "front": "[Week 15] Storage Systems, RAID Levels & Dependability",
+    "back": "Dependability combines Reliability (MTTF: Mean Time To Failure) and Availability (MTTF / (MTTF + MTTR)).",
+    "note": "RAID 0 improves speed and capacity but actually decreases reliability compared to a single disk because any one drive failure destroys the entire array."
+  },
+  {
+    "id": "CDC-333-FC-W16",
+    "subjectCode": "CDC-333",
+    "front": "[Week 16] Multicore Processors, Flynn's Taxonomy & Coherence",
+    "back": "Flynn's Taxonomy classifies architectures into SISD (single-core scalar), SIMD (vector/GPU), MISD (rare/fault-tolerant), and MIMD (multicore CPUs). In shared-memory multicore systems, private L1/L2 caches risk holding stale copies of the same memory line.",
+    "note": "Cache coherence defines what values can be returned by a read to a single address; memory consistency defines when a write to one address becomes visible relative to other addresses."
+  },
+  {
+    "id": "CDC-333-FC-W17",
+    "subjectCode": "CDC-333",
+    "front": "[Week 17] Vector Processors, GPUs & Warehouse-Scale Computing",
+    "back": "Data-Level Parallelism (DLP) executes one operation across many data elements simultaneously using SIMD vector extensions (e.g., AVX-512) and massively multithreaded GPUs (SIMT: Single Instruction, Multiple Threads) that hide memory latency by switching among thousands of resident warps/wavefronts.",
+    "note": "CPUs dedicate silicon area to large caches and branch predictors for low single-thread latency; GPUs dedicate silicon to hundreds of ALUs for massive parallel throughput."
+  },
+  {
+    "id": "CDE-371-FC-W1",
     "subjectCode": "CDE-371",
-    "front": "CSS Box Model Layers (inside out)",
-    "back": "Content → Padding → Border → Margin.",
-    "note": "Lab Week 5."
+    "front": "[Week 1] Internet Architecture, Web Standards & HTTP/HTTPS Protocol",
+    "back": "The Web operates on a stateless client-server model over TCP/IP. Clients resolve domain names to IP addresses via DNS, establish a TCP (or QUIC/UDP for HTTP/3) connection, and exchange HTTP messages consisting of a start line, headers, and an optional body.",
+    "note": "Never confuse 401 Unauthorized (missing or invalid authentication credentials) with 403 Forbidden (authenticated user lacks permission to access the resource)."
   },
   {
-    "id": "fc_cde371_2",
+    "id": "CDE-371-FC-W2",
     "subjectCode": "CDE-371",
-    "front": "Flexbox vs. CSS Grid",
-    "back": "Flexbox is 1D (row OR column alignment). CSS Grid is 2D (simultaneous rows AND columns).",
-    "note": "Lab Week 6."
+    "front": "[Week 2] HTML5 Semantics, Document Structure & Web Forms",
+    "back": "HTML5 structures document meaning rather than visual appearance. Semantic landmark elements (<header>, <nav>, <main>, <article>, <section>, <aside>, <footer>) improve SEO and screen-reader navigation over generic <div> containers. HTML5 forms add native input validation (required, pattern, type=\"email\") and accessibility bindings via <label for=\"...\">.",
+    "note": "A form that uploads files using <input type=\"file\"> silently drops file payloads unless method=\"POST\" and enctype=\"multipart/form-data\" are explicitly set."
   },
   {
-    "id": "fc_cde371_3",
+    "id": "CDE-371-FC-W3",
     "subjectCode": "CDE-371",
-    "front": "SOAP vs. REST",
-    "back": "SOAP is a strict XML-based messaging protocol. REST is a lightweight architectural style using standard HTTP methods and typically JSON.",
-    "note": "Week 10: Web Services."
+    "front": "[Week 3] CSS3 Selectors, Specificity, Box Model & Cascade",
+    "back": "The CSS Cascade resolves conflicting style declarations using origin/importance (!important), specificity, and source order. The CSS Box Model wraps every element in four concentric layers: Content, Padding, Border, and Margin. Setting box-sizing: border-box includes padding and border inside declared width/height, preventing unexpected layout overflow.",
+    "note": "Vertical margins between adjacent block-level elements collapse into a single margin equal to the larger value; horizontal margins never collapse."
   },
   {
-    "id": "fc_cde371_4",
+    "id": "CDE-371-FC-W4",
     "subjectCode": "CDE-371",
-    "front": "Cookies vs. Local Storage",
-    "back": "Cookies (~4KB) are sent with every HTTP request and support expiry. Local Storage (~5–10MB) stays purely client-side until cleared.",
-    "note": "Week 12 / Lab Week 12."
+    "front": "[Week 4] Responsive Layouts: Flexbox, CSS Grid & Media Queries",
+    "back": "Modern responsive design combines fluid units (%, rem, vw, fr), media queries, and modern layout engines. Flexbox is a one-dimensional layout model aligning items along a single main axis (row or column). CSS Grid is a two-dimensional layout model controlling rows and columns simultaneously with fractional (fr) tracks and named grid areas.",
+    "note": "When flex-direction: column is set, the main axis rotates vertically—so justify-content now controls vertical alignment and align-items controls horizontal alignment."
   },
   {
-    "id": "fc_cde371_5",
+    "id": "CDE-371-FC-W5",
     "subjectCode": "CDE-371",
-    "front": "React useState vs. useEffect",
-    "back": "useState manages reactive component data that triggers re-renders. useEffect runs side effects like API fetches, timers, or subscriptions.",
-    "note": "Lab Weeks 14–16."
+    "front": "[Week 5] JavaScript Fundamentals: Types, Scope, Closures & Hoisting",
+    "back": "JavaScript is dynamically typed and single-threaded. Declarations with var are function-scoped and hoisted initialized as undefined; let and const are block-scoped and hoisted into a Temporal Dead Zone (TDZ) until their declaration line executes.",
+    "note": "Using const on an object or array prevents reassigning the variable binding, NOT mutating the object's properties or array elements inside."
   },
   {
-    "id": "fc_cde371_6",
+    "id": "CDE-371-FC-W6",
     "subjectCode": "CDE-371",
-    "front": "What is AJAX?",
-    "back": "Asynchronous JavaScript and XML/JSON—updates parts of a web page dynamically by fetching server data without a full page reload.",
-    "note": "Week 15."
+    "front": "[Week 6] DOM Manipulation, Event Handling & Event Propagation",
+    "back": "The Document Object Model (DOM) represents HTML as a live tree of nodes manipulated via JS (querySelector, createElement, textContent). When an event fires on a target element, it propagates in three phases: Capturing (window down to target), Target, and Bubbling (target back up to window).",
+    "note": "Always distinguish event.target (the innermost element actually clicked) from event.currentTarget (the element to which the listener is attached)."
   },
   {
-    "id": "fc_cde315_1",
-    "subjectCode": "CDE-315",
-    "front": "Android OS Architecture Layers (bottom to top)",
-    "back": "Linux Kernel → HAL / Native Libraries & ART → Application Framework → System & User Apps.",
-    "note": "Week 3."
+    "id": "CDE-371-FC-W7",
+    "subjectCode": "CDE-371",
+    "front": "[Week 7] Asynchronous JavaScript: Callbacks, Promises & Async/Await",
+    "back": "JavaScript runs on a single call stack coordinated by the Event Loop. Asynchronous tasks offload to Web APIs; once complete, callbacks enter either the Microtask Queue (Promise .then/.catch, queueMicrotask) or the Macrotask Queue (setTimeout, DOM events).",
+    "note": "Expect an event-loop output-order question on exams: synchronous code runs first, then all microtasks (Promises), and finally macrotasks (setTimeout) even when the delay is 0 ms."
   },
   {
-    "id": "fc_cde315_2",
-    "subjectCode": "CDE-315",
-    "front": "Explicit vs. Implicit Intent",
-    "back": "Explicit Intent specifies the exact target component/Activity class. Implicit Intent declares a general action (e.g., open browser/dialer) for Android to resolve.",
-    "note": "Week 6."
+    "id": "CDE-371-FC-W8",
+    "subjectCode": "CDE-371",
+    "front": "[Week 8] Client-Side Storage, Fetch API, JSON & CORS",
+    "back": "Browsers enforce the Same-Origin Policy (SOP), restricting scripts from reading responses across different scheme, host, or port triples. CORS (Cross-Origin Resource Sharing) relaxes SOP via server headers (Access-Control-Allow-Origin) and preflight OPTIONS requests for non-simple requests.",
+    "note": "Remember that CORS is enforced by the browser, not by cURL or Postman; a server returning a 200 OK without the right CORS header still gets blocked from JavaScript access."
   },
   {
-    "id": "fc_cde315_3",
-    "subjectCode": "CDE-315",
-    "front": "What happens to an Activity on screen rotation?",
-    "back": "By default, Android destroys and recreates the Activity to load configuration-specific resources.",
-    "note": "Week 7: Orientation Changes."
+    "id": "CDE-371-FC-W10",
+    "subjectCode": "CDE-371",
+    "front": "[Week 10] Server-Side Architecture, Node.js / Express & Middleware",
+    "back": "Node.js executes JavaScript on the server using V8 and non-blocking event-driven I/O, making it well-suited for I/O-heavy web APIs rather than CPU-bound blocking tasks. Express.",
+    "note": "A common Express bug is registering the 4-argument error handler above routes or omitting the next parameter—Express identifies error middleware strictly by fn.length === 4."
   },
   {
-    "id": "fc_cde315_4",
-    "subjectCode": "CDE-315",
-    "front": "SharedPreferences vs. Room Database",
-    "back": "SharedPreferences (or DataStore) stores small key-value settings. Room (SQLite wrapper) handles structured, relational, or large datasets.",
-    "note": "Week 10: Data Persistence."
+    "id": "CDE-371-FC-W11",
+    "subjectCode": "CDE-371",
+    "front": "[Week 11] RESTful API Design, HTTP Verbs & Data Serialization",
+    "back": "REST (Representational State Transfer) is an architectural style guided by six constraints: Client- Server, Statelessness, Cacheability, Uniform Interface, Layered System, and Code-on-Demand (optional). RESTful URIs identify plural nouns (resources such as /api/courses/371) rather than verbs (/getCourse), letting HTTP methods specify the operation.",
+    "note": "Sending a POST twice typically creates two duplicate resources (non-idempotent), whereas repeating a PUT or DELETE leaves the server in the same state (idempotent)."
   },
   {
-    "id": "fc_cde315_5",
-    "subjectCode": "CDE-315",
-    "front": "Why avoid HTTP calls on the Main Thread?",
-    "back": "It blocks UI rendering, causes ANR (Application Not Responding), and triggers NetworkOnMainThreadException.",
-    "note": "Week 14: Threading."
+    "id": "CDE-371-FC-W12",
+    "subjectCode": "CDE-371",
+    "front": "[Week 12] Databases in Web Apps: SQL vs. NoSQL & ORM/ODM",
+    "back": "Web back-ends persist data in Relational (SQL) databases (PostgreSQL, MySQL) with strict schemas, joins, and ACID transactions, or NoSQL databases (MongoDB document store, Redis key-value cache) designed for flexible schemas and horizontal scaling. ORMs/ODMs (e.g.",
+    "note": "Indexes speed up SELECT reads dramatically via B-trees, but add write overhead because every INSERT, UPDATE, and DELETE must update the index structures too."
   },
   {
-    "id": "fc_cde315_6",
+    "id": "CDE-371-FC-W13",
+    "subjectCode": "CDE-371",
+    "front": "[Week 13] Authentication, Authorization, Sessions & JWT",
+    "back": "Authentication verifies identity (who you are); Authorization verifies permissions (what you can do). Passwords must never be stored in plaintext—use slow, salted cryptographic hashing (bcrypt, Argon2).",
+    "note": "Do not confuse encoding (Base64URL in JWT payload, reversible without a key), encryption (confidentiality with a key), and hashing (one-way password verification)."
+  },
+  {
+    "id": "CDE-371-FC-W14",
+    "subjectCode": "CDE-371",
+    "front": "[Week 14] Web Security: OWASP Top 10, XSS, CSRF & SQL Injection",
+    "back": "Common web vulnerabilities exploit untrusted input or ambient browser credentials. XSS (Cross- Site Scripting) injects malicious JavaScript into pages viewed by victims (mitigated by context-aware output escaping and Content Security Policy).",
+    "note": "Client-side validation improves UX only—never security. Attackers can bypass HTML/JS validation completely with cURL or browser DevTools, so all validation must be enforced server-side."
+  },
+  {
+    "id": "CDE-371-FC-W15",
+    "subjectCode": "CDE-371",
+    "front": "[Week 15] Modern Front-End Architecture: SPAs, Virtual DOM & State",
+    "back": "Single-Page Applications (SPAs) load one HTML shell and dynamically swap views via the History API and client-side routing. Component frameworks like React manage UI declaratively as a function of state, using a Virtual DOM and diffing/reconciliation to batch minimal real DOM updates.",
+    "note": "Never use an array index as a React key when items can be reordered, inserted, or deleted—it causes mismatched DOM state during reconciliation."
+  },
+  {
+    "id": "CDE-371-FC-W16",
+    "subjectCode": "CDE-371",
+    "front": "[Week 16] Web Performance, Caching Headers, CDNs & Accessibility",
+    "back": "Web performance relies on reducing bytes transferred, round trips, and main-thread blocking time. HTTP caching uses Cache-Control (max-age, public/private) and conditional validation headers (ETag / If-None-Match returning 304 Not Modified). CDNs (Content Delivery Networks) serve static assets from geographically nearby edge servers.",
+    "note": "A classic exam trap: Cache-Control: no-cache does not mean \"do not cache\"—it means \"cache it, but revalidate with the origin server (e.g., via ETag) before serving it."
+  },
+  {
+    "id": "CDE-371-FC-W17",
+    "subjectCode": "CDE-371",
+    "front": "[Week 17] Real-Time Web, WebSockets, Deployment & CI/CD Pipelines",
+    "back": "Standard HTTP is request-response, forcing real-time apps to choose between Short Polling, Long Polling, Server-Sent Events (SSE) (unidirectional server → client stream over HTTP), and WebSockets (persistent, full-duplex bidirectional TCP connection upgraded from HTTP via 101 Switching Protocols).",
+    "note": "Containers (Docker) share the host OS kernel and isolate processes, making them far lighter and faster to boot than full Virtual Machines that emulate entire guest OS kernels."
+  },
+  {
+    "id": "CDE-315-FC-W1",
     "subjectCode": "CDE-315",
-    "front": "What is an APK?",
-    "back": "Android Package Kit—the packaged file containing compiled bytecode, resources, assets, and AndroidManifest.xml used to install an app.",
-    "note": "Lab Week 16."
+    "front": "[Week 1] Mobile Ecosystems, Platforms & Native vs. Cross-Platform",
+    "back": "Mobile apps operate under tighter CPU, memory, battery, screen-size, and intermittent-network constraints than desktop apps.",
+    "note": "Be able to explain why hybrid WebView apps lag behind native/Flutter apps in scrolling smoothness: DOM layout runs inside an embedded browser engine rather than native/GPU rendering pipelines."
+  },
+  {
+    "id": "CDE-315-FC-W2",
+    "subjectCode": "CDE-315",
+    "front": "[Week 2] Android Architecture, Application Components & Manifest",
+    "back": "The Android software stack layers from bottom to top: Linux Kernel (drivers, security, power) → HAL (Hardware Abstraction Layer) → ART (Android Runtime using AOT/JIT bytecode compilation) & Native C/C++ Libraries → Java/Kotlin API Framework → System & User Apps. Every app runs inside its own sandboxed Linux UID and VM instance.",
+    "note": "Modern Android uses ART (Android Runtime) with Ahead-Of-Time (AOT) compilation instead of the legacy Dalvik JIT VM, improving launch speed and battery efficiency."
+  },
+  {
+    "id": "CDE-315-FC-W3",
+    "subjectCode": "CDE-315",
+    "front": "[Week 3] Activity Lifecycle, State Preservation & Fragments",
+    "back": "The OS manages Activity memory aggressively via lifecycle callbacks: onCreate() → onStart() → onResume() (foreground active) → onPause() (partially obscured) → onStop() (hidden) → onDestroy(). A configuration change (e.g., screen rotation or dark-mode toggle) destroys and recreates the Activity by default.",
+    "note": "Expect a rotation lifecycle question: rotating the screen triggers onPause → onStop → onSaveInstanceState → onDestroy → onCreate → onStart → onRestoreInstanceState → onResume."
+  },
+  {
+    "id": "CDE-315-FC-W4",
+    "subjectCode": "CDE-315",
+    "front": "[Week 4] Intents, Intent Filters & Inter-Component Navigation",
+    "back": "An Intent is a messaging object requesting an action from another app component. Explicit Intents name the exact target class (used for internal app navigation). Implicit Intents declare an abstract action/MIME type (e.g., ACTION_VIEW, ACTION_SEND), allowing the OS to resolve any app whose <intent- filter> matches.",
+    "note": "Never pass large bitmaps or huge lists inside Intent extras—it throws TransactionTooLargeException. Pass a lightweight URI or database ID instead."
+  },
+  {
+    "id": "CDE-315-FC-W5",
+    "subjectCode": "CDE-315",
+    "front": "[Week 5] User Interface Design: Layouts, Views & Material Design",
+    "back": "Android XML layouts arrange View widgets inside ViewGroup containers. Flat hierarchies using ConstraintLayout outperform deeply nested LinearLayout trees by reducing measure/layout passes. To display large scrolling lists smoothly without allocating thousands of views, RecyclerView recycles off-screen item views via the ViewHolder pattern.",
+    "note": "Always use sp for font sizes and dp for layout dimensions/margins; using raw px makes UI elements shrink unreadably on high-DPI displays."
+  },
+  {
+    "id": "CDE-315-FC-W6",
+    "subjectCode": "CDE-315",
+    "front": "[Week 6] Declarative UI & Cross-Platform Frameworks (Flutter/Compose)",
+    "back": "Modern toolkits (Jetpack Compose, Flutter, SwiftUI) replace imperative XML view mutation (textView.setText()) with declarative UI: UI = f(state). Developers describe what the UI should look like for a given state; when state changes, the framework efficiently rebuilds/recomposes only affected nodes in the widget/element tree.",
+    "note": "Never modify state variables inside a StatefulWidget without wrapping the change in setState()—otherwise the data updates in memory while the screen remains stale."
+  },
+  {
+    "id": "CDE-315-FC-W7",
+    "subjectCode": "CDE-315",
+    "front": "[Week 7] Local Data Persistence: SharedPreferences, SQLite & Room",
+    "back": "Choose local storage based on data structure and sensitivity: SharedPreferences / DataStore (small key-value settings, themes, flags), Internal/External Files (media, documents), and SQLite / Room ORM (structured relational data with complex queries and migrations). Room validates SQL queries at compile time via annotations (@Entity, @Dao, @Database).",
+    "note": "SharedPreferences stores plain XML on disk—never store passwords, API secrets, or auth tokens in it without hardware-backed encryption (EncryptedSharedPreferences / Keystore)."
+  },
+  {
+    "id": "CDE-315-FC-W8",
+    "subjectCode": "CDE-315",
+    "front": "[Week 8] Asynchronous Processing, Threading & Background Work",
+    "back": "Android follows the single-thread UI model: only the Main (UI) thread may touch UI views. Blocking the main thread for >5 seconds triggers an ANR (Application Not Responding) dialog. Offload I/O and heavy tasks using Kotlin Coroutines (Dispatchers.IO for network/disk, Dispatchers.Default for CPU, Dispatchers.",
+    "note": "Use WorkManager (not raw threads or coroutines) for tasks that must complete reliably even if the user closes the app or restarts the phone (e.g., uploading logs or syncing backups)."
+  },
+  {
+    "id": "CDE-315-FC-W10",
+    "subjectCode": "CDE-315",
+    "front": "[Week 10] Networking, RESTful APIs & JSON Serialization",
+    "back": "Mobile apps communicate with cloud back-ends over HTTPS using libraries such as Retrofit / OkHttp (Android), URLSession (iOS), or Dio/http (Flutter). Because mobile connections drop frequently, clients must implement timeouts, exponential-backoff retries, proper HTTP status handling, and graceful offline error states.",
+    "note": "Modern Android (API 28+) blocks unencrypted cleartext http:// traffic by default; production apps must use HTTPS (TLS) rather than enabling cleartext traffic."
+  },
+  {
+    "id": "CDE-315-FC-W11",
+    "subjectCode": "CDE-315",
+    "front": "[Week 11] Architecture Patterns: MVC, MVP, MVVM & Clean Architecture",
+    "back": "Separation of concerns keeps mobile apps testable and maintainable. In MVC, Activities often turn into bloated \"God Classes.\" MVP isolates logic into a Presenter referencing the View interface.",
+    "note": "Never pass an Activity or View context into a ViewModel—it causes a classic memory leak when the rotated Activity cannot be garbage-collected."
+  },
+  {
+    "id": "CDE-315-FC-W12",
+    "subjectCode": "CDE-315",
+    "front": "[Week 12] Runtime Permissions, Security & Secure Local Storage",
+    "back": "Since Android 6.0 (API 23), dangerous permissions (camera, location, microphone, contacts) must be requested at runtime with user rationale, not just declared in the manifest.",
+    "note": "Remember the principle of least privilege for location: request ACCESS_COARSE_LOCATION unless the app genuinely needs precise GPS accuracy."
+  },
+  {
+    "id": "CDE-315-FC-W13",
+    "subjectCode": "CDE-315",
+    "front": "[Week 13] Device Sensors, Location Services (GPS) & Notifications",
+    "back": "Mobile sensors include motion (accelerometer, gyroscope), environmental (light, barometer), and position (magnetometer) sensors managed via SensorManager. Fused Location Provider fuses GPS, Wi-Fi, and cellular signals to balance accuracy and battery draw. Notifications require explicit Notification Channels (Android 8.",
+    "note": "Forgetting to create a Notification Channel on Android 8.0+ (API 26) causes posted notifications to fail silently without appearing to the user."
+  },
+  {
+    "id": "CDE-315-FC-W14",
+    "subjectCode": "CDE-315",
+    "front": "[Week 14] Performance Optimization, Memory Management & Battery",
+    "back": "Smooth 60 fps rendering requires finishing every frame inside 16.6 ms (8.3 ms for 120 fps displays). Common bottlenecks include UI-thread work (jank / dropped frames), deep layout overdraw, and memory leaks (static Activity references, unclosed streams, unregistered listeners).",
+    "note": "Remember the exact frame budget for 60 Hz mobile displays: 1000 ms / 60 ≈ 16.67 ms per frame."
+  },
+  {
+    "id": "CDE-315-FC-W15",
+    "subjectCode": "CDE-315",
+    "front": "[Week 15] Mobile Testing: Unit, Integration, UI & Device Labs",
+    "back": "Mobile testing follows the Testing Pyramid: a large base of fast local Unit Tests (JUnit, Mockito — testing ViewModels/business logic on JVM), a middle layer of Integration Tests (testing Room DAOs and Repositories), and a smaller top layer of Instrumented UI Tests (Espresso, Compose UI Test, XCTest — running on emulators or physical devices).",
+    "note": "Testing logic inside a ViewModel without Android framework dependencies allows tests to run rapidly on the developer JVM rather than slowly booting an emulator."
+  },
+  {
+    "id": "CDE-315-FC-W16",
+    "subjectCode": "CDE-315",
+    "front": "[Week 16] Push Notifications, Cloud Back-Ends & Offline-First Sync",
+    "back": "Push notifications use platform brokers—FCM (Firebase Cloud Messaging) on Android and APNs on iOS—so apps do not hold open battery-draining polling sockets. Offline-First Architecture reads UI state directly from a local Room/SQLite cache and synchronizes mutations in the background when connectivity returns.",
+    "note": "Apps rely on FCM/APNs rather than persistent custom TCP polling because OS push brokers multiplex notifications for all apps over a single low-power socket."
+  },
+  {
+    "id": "CDE-315-FC-W17",
+    "subjectCode": "CDE-315",
+    "front": "[Week 17] Build Pipelines, App Signing, Store Deployment & Telemetry",
+    "back": "Release builds compile source code, shrink unused code/resources via R8 / ProGuard (minification + obfuscation), and digitally sign artifacts with a private keystore. Google Play requires Android App Bundles (.aab) rather than monolithic .apk files so the store generates optimized device-specific splits (ABI, density, language).",
+    "note": "Losing the app's upload/signing keystore without Play App Signing enabled prevents you from ever publishing an update under the same package ID."
+  },
+  {
+    "id": "GEN-128-UFC1",
+    "subjectCode": "GEN-128",
+    "front": "توحید اور الفرقان (سورۂ آلِ عمران 1–28)",
+    "back": "اللہ تعالیٰ الحیّ اور القیّوم ہے۔ قرآن حق و باطل میں فرق کرنے والی کتاب ہے اور غیب و شہود کا مکمل علم صرف اللہ کے پاس ہے۔",
+    "note": "ہفتہ 1: اہم بنیادی عقائد"
+  },
+  {
+    "id": "GEN-128-UFC2",
+    "subjectCode": "GEN-128",
+    "front": "مباہلہ اور بین المذاہب اخلاقیات",
+    "back": "اہلِ کتاب کے ساتھ مکالمے کا اصول ’کَلِمَۃٍ سَوَاء‘ (مشترکہ بات یعنی ایک اللہ کی عبادت) ہے۔ حضرت عیسیٰؑ اللہ کے بندے اور رسول تھے۔",
+    "note": "ہفتہ 2: نجران کے وفد کا پس منظر"
+  },
+  {
+    "id": "GEN-128-UFC3",
+    "subjectCode": "GEN-128",
+    "front": "غزوۂ احد اور صبر و استقامت",
+    "back": "اللہ کی راہ میں آزمائشیں سچے ایمان اور نفاق کو واضح کرتی ہیں۔ کامیابی کا راز نظم، اطاعتِ رسول ﷺ اور ثابت قدمی میں ہے۔",
+    "note": "ہفتہ 4–6: اسباب اور سبق"
+  },
+  {
+    "id": "GEN-128-UFC4",
+    "subjectCode": "GEN-128",
+    "front": "واحد، تثنیہ، جمع اور ضمائرِ متصلہ",
+    "back": "عربی میں عدد کی تین اقسام ہیں: واحد، تثنیہ اور جمع۔ ضمائرِ متصلہ الفاظ سے جڑ کر آتی ہیں جیسے کتابُہُ (اس کی کتاب)، بیتُنا (ہمارا گھر)۔",
+    "note": "ہفتہ 8: عربی گرامر"
+  },
+  {
+    "id": "GEN-128-UFC5",
+    "subjectCode": "GEN-128",
+    "front": "وراثت، حق مہر اور معاشرتی انصاف (سورۂ النساء)",
+    "back": "قرآن نے یتیموں، عورتوں اور رشتہ داروں کے وراثتی حصے مقرر کیے ہیں تاکہ کسی کے ساتھ ناانصافی نہ ہو۔ مہر خوش دلی سے ادا کرنا واجب ہے۔",
+    "note": "ہفتہ 7 اور 10: عائلی احکام"
+  },
+  {
+    "id": "GEN-128-UFC6",
+    "subjectCode": "GEN-128",
+    "front": "فعل ماضی، مضارع اور امر کی پہچان",
+    "back": "فعل ماضی (گزرا زمانہ، کَتَبَ)، فعل مضارع (حال و مستقبل، یَکتُبُ — علامات: ا، ت، ی، ن)، فعل امر (حکم، اُکتُب)۔",
+    "note": "ہفتہ 16: عربی گرامر"
+  },
+  {
+    "id": "CCC-352-LAB-FC-W1",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 1] Virtualization Lab: VirtualBox Setup & Ubuntu Linux Installation",
+    "back": "VirtualBox is a Type-2 (hosted) hypervisor that runs guest operating systems inside isolated Virtual Machines (VMs) atop a host OS. Configuring a VM requires allocating virtual CPUs, RAM, a dynamically expanding virtual disk (.vdi), and selecting a network adapter mode.",
+    "note": "Be ready to contrast a dynamically allocated VDI disk (grows as files are added, up to a max cap) with a fixed-size VDI (reserves full host space immediately for faster writes)."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W2",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 2] Linux CLI Fundamentals: Navigation & File Management",
+    "back": "Linux organizes everything under a single rooted Filesystem Hierarchy Standard (FHS) starting at /. Paths are either absolute (starting with /) or relative (starting from the current working directory). Case sensitivity applies strictly to filenames and commands (Lab1.c and lab1.c are distinct files).",
+    "note": "Running rm -rf removes files immediately by unlinking directory entries—Linux CLI has no Recycle Bin or \"undo\" for rm."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W3",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 3] I/O Redirection, Pipes & Text-Processing Filters",
+    "back": "Every Linux process starts with three standard file descriptors: stdin (0), stdout (1), and stderr (2). Redirection routes these streams to/from files, while pipes (|) connect one command's stdout directly to the next command's stdin in memory without creating temporary files.",
+    "note": "A classic lab bug is using cmd > out.txt 2>&1 vs. cmd 2>&1 > out.txt: redirections are evaluated left-to-right, so 2>&1 must come after > out.txt to send stderr into the file."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W4",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 4] Users, Groups & Linux File Permissions (Octal & Symbolic)",
+    "back": "Linux enforces Discretionary Access Control (DAC) across three scopes: User/Owner (u), Group (g), and Others (o). Each scope carries three permission bits: Read (r=4), Write (w=2), and Execute (x=1). On directories, r lists filenames, w allows creating/deleting entries inside, and x allows traversing (cd) into the directory.",
+    "note": "Always use usermod -aG group user (append flag -a); omitting -a replaces all existing supplementary groups and can lock a user out of sudo!"
+  },
+  {
+    "id": "CCC-352-LAB-FC-W5",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 5] Special Permissions, Links & Archive Compression",
+    "back": "Beyond basic rwx, Linux supports three special mode bits: SUID (4000) runs an executable with the file owner's privileges (e.g., /usr/bin/passwd); SGID (2000) inherits group ownership on new files inside a directory; and the Sticky Bit (1000) restricts deletion inside shared directories (like /tmp) to the file's owner or root.",
+    "note": "An uppercase S or T in ls -l output indicates SUID/SGID/Sticky is set without the underlying execute bit (x)."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W6",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 6] Process Monitoring, Signals & Job Control",
+    "back": "Processes are managed by PID and receive asynchronous software notifications called signals. Shell job control lets you run commands in the background (&), suspend the foreground job (Ctrl+Z sends SIGTSTP), inspect active jobs, and resume them in background (bg) or foreground (fg).",
+    "note": "Always try kill -15 (SIGTERM) before kill -9 (SIGKILL) so processes can flush buffers and clean up temporary lock files."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W7",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 7] System Services & Daemon Management with systemd",
+    "back": "systemd (PID 1) is the init system and service manager on modern Linux distributions (Ubuntu, Fedora, Debian). It manages units (.service, .socket, .target, .timer) in parallel at boot. The CLI tool systemctl controls runtime state and boot-time persistence, while journalctl queries centralized binary logs.",
+    "note": "systemctl start launches a service only until the next reboot; systemctl enable configures it to start at boot without starting it right now. Use enable --now for both!"
+  },
+  {
+    "id": "CCC-352-LAB-FC-W8",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 8] Shell Scripting Essentials (Variables, Conditionals & Loops)",
+    "back": "Bash scripts automate repetitive admin tasks. A script starts with a shebang (#!/bin/bash) and requires execute permission (chmod +x). Variables must have no spaces around = during assignment and are dereferenced with $var. Command exit status is stored in $? (0 = success, non-zero = failure).",
+    "note": "Always leave spaces inside square brackets ([ \"$a\" -eq 5 ]) and double-quote variable expansions (\"$1\") to prevent word-splitting errors on filenames with spaces."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W10",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 10] C Programming on Linux: GCC Compilation & Makefiles",
+    "back": "Compiling C with GCC runs four distinct stages: Preprocessing (-E, expands macros/headers), Compilation (-S, generates assembly .s), Assembly (-c, produces object file .o), and Linking (combines .o files and libraries into an executable binary). Makefiles automate incremental rebuilds based on file timestamps.",
+    "note": "Forgetting -pthread when compiling POSIX threads produces undefined reference to pthread_create at the linking stage, not the compiling stage."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W11",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 11] Process Creation & Control in C: fork(), exec() & wait()",
+    "back": "Calling fork() clones the calling process into a parent and child running concurrently from the next instruction. Return value distinguishes them: 0 in child, child's PID (>0) in parent, -1 on failure. The exec() family replaces the caller's address space with a new program while keeping the same PID.",
+    "note": "If exec() succeeds, it never returns—any code placed right after execlp() runs only when exec failed (such as command not found)."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W12",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 12] Inter-Process Communication (IPC): Pipes & FIFOs",
+    "back": "Anonymous pipes (pipe(fd)) provide unidirectional byte-stream IPC between related processes (parent/child after fork()): fd[0] is the read end, and fd[1] is the write end. Named pipes (FIFOs via mkfifo) exist as filesystem entries allowing unrelated processes to communicate. dup2(oldfd, newfd) redirects stdout/stdin to build shell pipelines in C.",
+    "note": "Leaving the unused write end fd[1] open inside the reading process causes read() to block forever instead of returning 0 (EOF)!"
+  },
+  {
+    "id": "CCC-352-LAB-FC-W13",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 13] Multithreading in C with POSIX Threads (pthreads)",
+    "back": "Unlike fork(), which creates an isolated copy of memory, POSIX threads share code, global data, heap, and open file descriptors within one process while keeping separate stacks and registers. Use pthread_create() to launch threads and pthread_join() to wait for completion (preventing main() from exiting early and terminating all threads).",
+    "note": "Never pass the address of a loop counter &i directly to multiple threads in a loop—all threads may read the incremented value of i instead of distinct indices. Pass separate array elements instead."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W14",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 14] Thread Synchronization: Mutex Locks & Condition Variables",
+    "back": "Because threads share global variables, concurrent read-modify-write sequences (like counter++) suffer race conditions. A mutex (pthread_mutex_t) enforces mutual exclusion around the critical section. Condition variables (pthread_cond_t) let threads sleep efficiently until a predicate becomes true, atomically releasing the associated mutex while waiting.",
+    "note": "Compile multithreaded C programs with -fsanitize=thread (ThreadSanitizer) during lab debugging to detect subtle data races automatically."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W15",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 15] POSIX Semaphores & Producer-Consumer Implementation",
+    "back": "POSIX unnamed semaphores (#include <semaphore.h>) maintain an integer counter supporting atomic decrement (sem_wait(), blocks if 0) and increment (sem_post()). Unlike mutexes, semaphores have no thread ownership—any thread can post a semaphore another thread waited on, making them ideal for signaling and bounded-buffer coordination.",
+    "note": "Passing sem_init(&s, 0, 1) works for threads in one process; locking mtx before sem_wait(&empty) causes deadlock when the buffer fills up."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W16",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 16] Memory & File System Calls in Linux (Low-Level I/O)",
+    "back": "Unlike buffered C stdio (fopen/fread), POSIX unbuffered system calls (open, read, write, lseek, close) operate directly on integer file descriptors (fd) inside the kernel. stat() inspects inode metadata (size, permissions, timestamps). Dynamic heap allocation in C uses malloc/calloc/free backed by kernel brk/mmap calls.",
+    "note": "When open() includes O_CREAT without a third permission mode argument (like 0644), the newly created file gets unpredictable garbage permissions from the stack! Operating Systems (CCC-352) — Lab Study."
+  },
+  {
+    "id": "CCC-352-LAB-FC-W17",
+    "subjectCode": "CCC-352-LAB",
+    "front": "[Lab Week 17] Disk, Network Diagnostics & Cron Task Scheduling",
+    "back": "System administrators monitor storage utilization, network sockets, and recurring scheduled jobs. df inspects mounted filesystem free space, while du computes directory usage. Modern networking checks replace deprecated netstat/ifconfig with ip addr and ss. Cron runs scheduled tasks automatically using a 5-field time specification.",
+    "note": "Always use absolute paths inside crontab entries because cron runs with a minimal PATH environment (usually just /usr/bin:/bin)."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W1",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 1] Development Environment Setup & HTML5 Semantic Lab",
+    "back": "Modern front-end labs start with a clean project folder, VS Code, Live Server for instant browser reload, and Browser DevTools (Elements, Console, Network). Every HTML5 page begins with <!DOCTYPE html> (enabling standards mode) and organizes layout meaningfully with semantic landmarks instead of generic <div> wrappers.",
+    "note": "Omitting <!DOCTYPE html> forces the browser into quirks mode, breaking modern CSS box-model and flexbox layouts unpredictably."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W2",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 2] HTML5 Forms, Tables, Media & Accessibility Attributes",
+    "back": "Accessible HTML forms connect every <label for=\"id\"> to its matching input id so clicking the label focuses the input and screen readers announce it. Native HTML5 validation uses attributes like required, minlength, and pattern. Data tables separate header cells (<thead> with <th scope=\"col\">) from body rows (<tbody>).",
+    "note": "Leaving off the name attribute on an <input> causes its value to be omitted completely when the form is submitted or serialized with FormData."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W3",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 3] CSS3 Box Model, Selectors, Variables & Positioning",
+    "back": "CSS3 custom properties (--primary) let labs theme colors consistently from :root. Setting *, *::before, *::after { box-sizing: border-box; } keeps widths predictable.",
+    "note": "A child with position: absolute jumps all the way to the viewport corner if you forget to add position: relative on its parent container."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W4",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 4] Responsive Web Design with Tailwind CSS Utility Classes",
+    "back": "Tailwind CSS applies styling directly inside markup using atomic utility classes (flex, p-4, text-slate-800, rounded-lg) instead of writing separate custom CSS sheets. It uses mobile-first responsive prefixes: unprefixed classes apply at all widths, while sm: (640px), md: (768px), lg: (1024px), and xl: (1280px) override at that width and above.",
+    "note": "Never construct dynamic Tailwind class names via string concatenation like `bg-${color}-500` — Tailwind's purge scanner only sees complete literal class strings and strips partial patterns in producti."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W5",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 5] JavaScript ES6+ Basics: Arrays, Functions & Destructuring",
+    "back": "Lab tasks in modern JavaScript rely heavily on ES6+ features: const/let, arrow functions, template literals, destructuring, spread/rest (...), and non-mutating array higher-order methods (map, filter, reduce, find). Mastering immutable updates is essential before entering React.",
+    "note": "Know the difference between array.map() (returns a new array) and array.forEach() (always returns undefined—so chaining forEach().filter() throws a TypeError)."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W6",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 6] DOM Manipulation, Event Listeners & Event Delegation",
+    "back": "Vanilla JS selects DOM nodes via document.querySelector() / querySelectorAll() and updates content safely with textContent and classList.toggle(). When rendering dynamic lists (like a To-Do app), attach one listener to the parent container (Event Delegation) and check e.target.closest() instead of attaching individual listeners to every button.",
+    "note": "querySelectorAll() returns a static NodeList—if you append new elements later, the old NodeList will not automatically include them."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W7",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 7] Form Validation, LocalStorage & Client-Side State in JS",
+    "back": "Intercept form submissions via form.addEventListener(\"submit\", e => { e.preventDefault(); ... }) so the page does not reload. Persist client-side state (theme choice, draft tasks, cart items) in localStorage, which stores strictly strings — requiring JSON.stringify() on save and JSON.parse() on load.",
+    "note": "Storing an array directly without JSON.stringify() converts it to a flat comma-separated string via .toString(), breaking objects into \"[object Object]\"."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W8",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 8] Asynchronous JS, Fetch API / AJAX & Dynamic Rendering",
+    "back": "Modern AJAX uses the Promise-based fetch() API with async/await to retrieve JSON from REST APIs without full page reloads. Production lab code wraps calls in try { ... } catch (err) { ... } finally { ... } to manage loading spinners, network failures, and HTTP error codes (if (!res.ok) throw ...).",
+    "note": "Forgetting the \"Content-Type\": \"application/json\" header on a POST request causes most Express/REST back-ends to leave req.body empty or undefined."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W10",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 10] Node.js, npm & Scaffolding React Apps with Vite",
+    "back": "Vite is a fast modern build tool replacing Create React App. During development, it serves source files over native browser ES Modules (ESM) with near-instant HMR (Hot Module Replacement). package.json tracks scripts (dev, build, preview) and separates runtime dependencies from build/test devDependencies.",
+    "note": "Never commit node_modules/ to Git; always commit package.json and package-lock.json so teammates reproduce exact dependency versions with npm ci."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W11",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 11] React Components, JSX, Props & Conditional Rendering",
+    "back": "React UIs are built from capitalized functional components returning JSX (syntactic sugar over JavaScript function calls). Every component must return a single root element (use a Fragment <>...</> to avoid extra wrapper divs). Parent components pass read-only data downward via props, and lists require a unique, stable key prop.",
+    "note": "Avoid writing count && <Badge /> when count can be 0—React renders the literal digit 0 to the DOM! Use count > 0 && <Badge /> instead."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W12",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 12] React State Management: useState & Controlled Forms",
+    "back": "Calling useState(initial) returns [state, setState]. Updating state triggers a re- render, and state updates are asynchronous and batched. Always update objects and arrays immutably (spread operator ..., map, filter) rather than mutating directly with .push().",
+    "note": "Calling setCount(count + 1) twice in the same click handler only increments by 1 (stale closure); use setCount(c => c + 1) twice to increment by 2."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W13",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 13] React Side Effects, Data Fetching & Custom Hooks (useEffect)",
+    "back": "useEffect(effectFn, deps) synchronizes a component with external systems (API fetches, timers, subscriptions, document.title). The dependency array controls when it runs: omitted (every render), empty [] (once after mount), or [id] (on mount and whenever id changes). Return a cleanup function to clear timers or abort fetches on unmount.",
+    "note": "Updating state inside a useEffect with no dependency array causes an infinite re-render loop!"
+  },
+  {
+    "id": "CDE-371-LAB-FC-W14",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 14] Client-Side Routing (React Router) & Context API",
+    "back": "React Router enables multi-view navigation inside an SPA without full page reloads using <BrowserRouter>, <Routes>, <Route>, <Link to=\"...\">, and useParams() for dynamic URL segments (e.g., /courses/:id). The Context API (createContext, Provider, useContext) shares global state like auth user or theme without prop drilling through intermediate components.",
+    "note": "Accessing useContext() outside its matching Provider returns the default value passed to createContext() (often undefined)."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W15",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 15] Unit Testing JavaScript & React with Jest & RTL",
+    "back": "Jest is a JavaScript test runner providing describe, test/it, assertions (expect().toBe() vs. toEqual()), and mock functions (jest.fn()). Paired with React Testing Library (RTL), labs test components the way real users interact with them—querying by accessible role or text rather than fragile internal state or CSS class names.",
+    "note": "Using expect({a:1}).toBe({a:1}) fails because two object literals have different references in memory; always use toEqual() for objects and arrays."
+  },
+  {
+    "id": "CDE-371-LAB-FC-W16",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 16] Component Integration Testing, Async Tests & Coverage",
+    "back": "When testing components that fetch data asynchronously or respond to typing/clicks, use @testing-library/user-event (simulates realistic browser events) alongside async RTL queries (await screen.findByText(...)) and mocked fetch calls so tests never hit live external servers. Run jest -- coverage to inspect statement, branch, function, and line coverage.",
+    "note": "Use expect(screen.queryByText(\"Error\")).not.toBeInTheDocument() to assert an element is absent — getByText throws before the assertion runs!"
+  },
+  {
+    "id": "CDE-371-LAB-FC-W17",
+    "subjectCode": "CDE-371-LAB",
+    "front": "[Lab Week 17] Production Builds (Vite), Linting & Deployment Workflows",
+    "back": "Running npm run build invokes Vite (powered by Rollup) to bundle, minify, tree-shake dead code, and content-hash assets inside dist/. Quality gates run ESLint and Jest automatically before deploying static SPA bundles to hosts like Vercel, Netlify, or GitHub Pages—requiring a fallback rewrite rule redirecting all routes to index.",
+    "note": "Never put private database passwords or secret API keys inside VITE_* variables—Vite inlines them publicly into the client JavaScript bundle inside dist/! Web Technologies (CDE-371) — Lab Study Guide ."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W1",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 1] Android Studio Setup, AVD Emulator & Project Structure",
+    "back": "Android Studio builds projects using Gradle. Key directories include manifests/AndroidManifest.xml (app identity, permissions, components), kotlin+java/ (source code), res/ (layouts, drawables, strings, colors, themes), and Gradle Scripts/ (build.gradle.kts configuring minSdk, targetSdk, and dependencies).",
+    "note": "Whenever you edit build.gradle.kts to add a dependency (e.g., Retrofit or Maps), you must click Sync Now so Gradle downloads the artifact and updates the classpath."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W2",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 2] XML UI Design: ConstraintLayout, LinearLayout & Resources",
+    "back": "Layouts declare visual trees inside res/layout/*.xml. Always externalize text into res/values/strings.xml (@string/app_name) for localization and maintainability. Use ViewBinding (buildFeatures { viewBinding = true }) instead of legacy findViewById() for null-safe, type-safe access to views.",
+    "note": "Forgetting to add horizontal and vertical constraints to a widget inside ConstraintLayout causes it to jump to coordinate (0, 0) at runtime even if it looked positioned inside the Design Preview!"
+  },
+  {
+    "id": "CDE-315-LAB-FC-W3",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 3] Activity Lifecycle Debugging with Logcat & Saved State",
+    "back": "Labs trace Activity state transitions in Logcat using Log.d(\"LIFECYCLE\", \"onResume called\"). Rotating the device destroys and recreates the Activity by default, wiping plain in-memory fields unless saved inside onSaveInstanceState(outState: Bundle) and restored in onCreate(savedInstanceState) or onRestoreInstanceState().",
+    "note": "Always check if (savedInstanceState != null) before reading saved Bundle keys in onCreate()—it is null on a fresh cold launch."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W4",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 4] Explicit & Implicit Intents, Extras & Activity Result API",
+    "back": "An Explicit Intent targets an internal Activity class directly (Intent(this, DetailActivity::class.java)) and attaches small primitives via putExtra(\"KEY\", value). An Implicit Intent specifies a generic action and URI (e.g., Intent.ACTION_DIAL or Intent.ACTION_VIEW) so Android lets the user choose a matching app.",
+    "note": "Use Intent.ACTION_DIAL (opens dialer pre-filled, no permission needed) instead of Intent.ACTION_CALL (places call immediately, requires dangerous CALL_PHONE permission)."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W5",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 5] Fragments, FragmentManager & BottomNavigationView",
+    "back": "Fragments are modular UI components hosted inside a FragmentContainerView within an Activity. Transactions are committed through supportFragmentManager.beginTransaction() using replace() or add(). Calling addToBackStack(null) lets the user press the system Back button to return to the previous Fragment instead of closing the Activity.",
+    "note": "Use requireContext() (or safe context?.let {}) inside Fragments to obtain a Context safely; never pass a Fragment's _binding outside onCreateView–onDestroyView."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W6",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 6] RecyclerView, Custom Adapter & ViewHolder Pattern",
+    "back": "RecyclerView displays scrollable collections efficiently by inflating only enough item views to fill the screen plus a tiny buffer, recycling off-screen ViewHolder instances as the user scrolls.",
+    "note": "A common lab bug is forgetting to set recyclerView.layoutManager—the app compiles and runs with zero errors, yet the list renders completely blank!"
+  },
+  {
+    "id": "CDE-315-LAB-FC-W7",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 7] Menus, Dialogs, Snackbars & Material Design Components",
+    "back": "User feedback and navigation rely on Material Design widgets: Options Menu (toolbar overflow actions inflated in onCreateOptionsMenu), Popup/Context Menus, AlertDialog (confirmation dialogs with positive/negative buttons), Toast (brief non-interactive overlay), and Snackbar (Material bottom bar supporting an optional action button like Undo).",
+    "note": "Never forget calling .show() at the end of Toast.makeText(...), Snackbar.make(...), or AlertDialog.Builder(...).create()—omitting it is a silent bug where nothing appears!"
+  },
+  {
+    "id": "CDE-315-LAB-FC-W8",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 8] Key-Value Persistence with SharedPreferences & DataStore",
+    "back": "SharedPreferences persists small key-value pairs (Boolean theme flag, saved username, onboarding status) in a private XML file inside /data/data/<pkg>/shared_prefs/.",
+    "note": "Always prefer apply() over commit() on the UI thread to avoid disk I/O stalls and ANRs."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W10",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 10] Local Relational Storage: SQLiteOpenHelper & Room Lab",
+    "back": "Structured offline records belong in SQLite—managed either manually with SQLiteOpenHelper (onCreate, onUpgrade, ContentValues, Cursor) or cleanly via Room (@Entity table class, @Dao query interface, @Database abstract class). Room validates SQL syntax at compile time and integrates directly with Kotlin coroutines and Flow.",
+    "note": "Changing a Room @Entity column without incrementing the database version and providing a Migration causes an IllegalStateException crash on startup."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W11",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 11] Runtime Permissions & Camera / Gallery Intent Lab",
+    "back": "Dangerous permissions (CAMERA, ACCESS_FINE_LOCATION, READ_MEDIA_IMAGES) must be declared in AndroidManifest.xml and requested at runtime on Android 6.0+ using ActivityResultContracts.RequestPermission(). Always check ContextCompat.checkSelfPermission() first and handle permanent denial gracefully with a fallback dialog directing the user to App Settings.",
+    "note": "Register all registerForActivityResult() launchers unconditionally before onStart() (as class properties or in onCreate())—registering inside a button's onClick throws an IllegalStateException!"
+  },
+  {
+    "id": "CDE-315-LAB-FC-W12",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 12] Google Maps SDK Integration, Markers & Fused Location",
+    "back": "Integrating Google Maps requires adding the play-services-maps dependency, embedding a SupportMapFragment in XML, storing your API key inside AndroidManifest.xml (<meta-data android:name=\"com.google.android.geo.API_KEY\" /> — loaded from local.properties via Secrets Gradle plugin), and calling getMapAsync(this) to receive the GoogleMap object in onMapReady().",
+    "note": "If a Google Map lab shows a blank beige grid with only the Google logo, your API key is missing, restricted incorrectly (wrong SHA-1 fingerprint/package name), or lacks billing/Maps SDK enabled in Goo."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W13",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 13] Networking Lab: Retrofit, Gson & Coroutines",
+    "back": "Networking labs use Retrofit to turn REST APIs into Kotlin interfaces annotated with @GET, @POST, @Path, and @Query, converting JSON responses automatically via GsonConverterFactory. Remember to add <uses-permission android:name=\"android.permission.INTERNET\" /> in the manifest and execute calls asynchronously inside lifecycleScope or viewModelScope.",
+    "note": "Forgetting the INTERNET permission in AndroidManifest.xml causes every network request to fail immediately with SecurityException or UnknownHostException."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W14",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 14] Firebase Integration: Authentication & Cloud Firestore",
+    "back": "Connecting an Android project to Firebase requires registering the package name + SHA-1 fingerprint in the Firebase Console, placing google-services.json inside the app/ module folder, and applying the Google Services Gradle plugin.",
+    "note": "Always check google-services.json sits inside app/ (the module root), NOT the outer project root—otherwise Gradle fails with File google-services.json is missing."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W15",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 15] Notifications, Notification Channels & WorkManager",
+    "back": "On Android 8.0+ (API 26+), every notification must belong to a registered NotificationChannel created via NotificationManager.createNotificationChannel(). On Android 13+ (API 33+), apps must also request the POST_NOTIFICATIONS runtime permission. Use a PendingIntent (with FLAG_IMMUTABLE) so tapping the notification opens a target Activity safely.",
+    "note": "Android 12+ throws an IllegalArgumentException if you create a PendingIntent without explicitly specifying either PendingIntent.FLAG_IMMUTABLE or FLAG_MUTABLE."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W16",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 16] Testing & Debugging in Android Studio (JUnit, Espresso, Profiler)",
+    "back": "Lab debugging combines Logcat filtering, conditional breakpoints, Evaluate Expression, and the Android Studio Profiler (CPU, Memory heap dumps, Network Inspector). Automated tests split between fast local JUnit tests in app/src/test/ and device-run Espresso UI tests in app/src/androidTest/.",
+    "note": "When an app crashes immediately on launch, switch Logcat filter to Error / Fatal Exception and read the first Caused by: line in your own package name—that pinpoints the exact file and line number."
+  },
+  {
+    "id": "CDE-315-LAB-FC-W17",
+    "subjectCode": "CDE-315-LAB",
+    "front": "[Lab Week 17] Release Build, ProGuard/R8, Keystore Signing & APK/AAB Export",
+    "back": "Publishing or submitting a final lab app requires generating a release artifact via Build → Generate Signed Bundle / APK. Create or select a private Java Keystore (.jks) with alias and passwords. Enable isMinifyEnabled = true to run R8/ProGuard (shrinking and obfuscating bytecode), and export either a signed .apk (direct sideload/testing) or .",
+    "note": "Never distribute a debug APK for production—debug builds are signed with a shared public debug keystore and disable R8 optimization."
   }
 ]

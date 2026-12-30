@@ -39,6 +39,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.NavigateBefore
 import androidx.compose.material.icons.automirrored.filled.NavigateNext
 import androidx.compose.material.icons.filled.ZoomOutMap
@@ -87,14 +88,14 @@ private data class PdfBookmark(val label: String, val pageIndex: Int)
 
 private val OutlinesBookmarks = listOf(
     PdfBookmark("Cover", 0),
-    PdfBookmark("TOC", 4),
-    PdfBookmark("GEN-121", 13),
-    PdfBookmark("GEN-128", 19),
-    PdfBookmark("CCC-352", 25),
-    PdfBookmark("CDC-353", 31),
-    PdfBookmark("CDC-333", 38),
-    PdfBookmark("CDE-371", 42),
-    PdfBookmark("CDE-315", 49)
+    PdfBookmark("Table of Contents", 4),
+    PdfBookmark("GEN-121 • Introduction to Management", 13),
+    PdfBookmark("GEN-128 • Teaching of Quran-II", 19),
+    PdfBookmark("CCC-352 • Operating Systems", 25),
+    PdfBookmark("CDC-353 • HCI & Computer Graphics", 31),
+    PdfBookmark("CDC-333 • Computer Architecture", 38),
+    PdfBookmark("CDE-371 • Web Technologies", 42),
+    PdfBookmark("CDE-315 • Mobile Application Development", 49)
 )
 
 fun outlinePdfPageForCourse(code: String): Int = when (code.trim().uppercase()) {
@@ -109,13 +110,18 @@ fun outlinePdfPageForCourse(code: String): Int = when (code.trim().uppercase()) 
 }
 
 private fun ensurePdfCached(context: Context, assetName: String): File {
-    // Keyed by install time so an app update never shows the old PDF.
-    val stamp = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+    val stamp = runCatching {
+        context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+    }.getOrDefault(1L)
     val outFile = File(context.cacheDir, "${stamp}_$assetName")
-    if (!outFile.exists()) {
-        val tmp = File(context.cacheDir, "$assetName.tmp")
-        context.assets.open(assetName).use { input -> FileOutputStream(tmp).use { input.copyTo(it) } }
-        tmp.renameTo(outFile)
+    if (!outFile.exists() || outFile.length() == 0L) {
+        outFile.parentFile?.mkdirs()
+        // Copy to a temp file first so an interrupted copy is never reused
+        val tmp = File(context.cacheDir, "${outFile.name}.tmp")
+        context.assets.open(assetName).use { input ->
+            FileOutputStream(tmp).use { output -> input.copyTo(output) }
+        }
+        check(tmp.renameTo(outFile)) { "Could not save $assetName" }
     }
     return outFile
 }
@@ -148,10 +154,18 @@ private class PdfDoc(file: File) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun OutlinesPdfScreen(initialPage: Int = 0) {
+fun OutlinesPdfScreen(initialPage: Int = 0, onBack: () -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val doc = remember { runCatching { PdfDoc(ensurePdfCached(context, "outlines.pdf")) }.getOrNull() }
+    var doc by remember { mutableStateOf<PdfDoc?>(null) }
+    var loadError by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(Unit) {
+        val res = withContext(Dispatchers.IO) {
+            runCatching { PdfDoc(ensurePdfCached(context, "outlines.pdf")) }
+        }
+        doc = res.getOrNull()
+        loadError = res.exceptionOrNull()?.localizedMessage
+    }
     DisposableEffect(doc) { onDispose { doc?.close() } }
     val list = rememberLazyListState(initialFirstVisibleItemIndex = initialPage)
     var zoom by rememberSaveable { mutableFloatStateOf(1f) }
@@ -171,7 +185,12 @@ fun OutlinesPdfScreen(initialPage: Int = 0) {
                 title = {
                     Column {
                         Text("Course outlines", fontWeight = FontWeight.Bold)
-                        if (doc != null) Text("Page ${current + 1} of ${doc.pageCount}", style = MaterialTheme.typography.labelSmall)
+                        doc?.let { Text("Page ${current + 1} of ${it.pageCount}", style = MaterialTheme.typography.labelSmall) }
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                     }
                 },
                 actions = {
@@ -194,8 +213,30 @@ fun OutlinesPdfScreen(initialPage: Int = 0) {
             )
         }
     ) { padding ->
-        if (doc == null) {
-            Text("Couldn’t open the outlines PDF. Reinstall the app to restore it.", Modifier.padding(padding).padding(24.dp))
+        val activeDoc = doc
+        if (activeDoc == null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .padding(24.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                if (loadError == null) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        CircularProgressIndicator()
+                        Text("Loading course outlines PDF…", style = MaterialTheme.typography.bodyMedium)
+                    }
+                } else {
+                    Text(
+                        "Couldn’t open the outlines PDF ($loadError). Reinstall the app to restore it.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
             return@Scaffold
         }
         BoxWithConstraints(
@@ -224,9 +265,9 @@ fun OutlinesPdfScreen(initialPage: Int = 0) {
                     modifier = Modifier.width(pageWidth).fillMaxHeight(),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    items(doc.pageCount) { i ->
+                    items(activeDoc.pageCount) { i ->
                         val bitmap by produceState<Bitmap?>(null, i) {
-                            value = withContext(Dispatchers.IO) { runCatching { doc.render(i, renderWidth) }.getOrNull() }
+                            value = withContext(Dispatchers.IO) { runCatching { activeDoc.render(i, renderWidth) }.getOrNull() }
                         }
                         Box(
                             Modifier.fillMaxWidth().aspectRatio(595f / 842f).background(Color.White),
