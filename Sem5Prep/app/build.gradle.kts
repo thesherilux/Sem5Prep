@@ -4,6 +4,9 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+// Set by CI. Local builds without it use the default debug key.
+val signingKeystore: String? = System.getenv("SIGNING_KEYSTORE_FILE")
+
 android {
     namespace = "com.nu.sem5prep"
     compileSdk = 34
@@ -12,8 +15,25 @@ android {
         applicationId = "com.nu.sem5prep"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionName = "1.0"
+    }
+
+    signingConfigs {
+        if (signingKeystore != null) {
+            create("ci") {
+                storeFile = file(signingKeystore)
+                storePassword = System.getenv("SIGNING_PASSWORD")
+                keyAlias = "sem5prep"
+                keyPassword = System.getenv("SIGNING_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            signingConfigs.findByName("ci")?.let { signingConfig = it }
+        }
     }
 
     buildFeatures {

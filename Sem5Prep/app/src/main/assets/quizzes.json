@@ -1133,7 +1133,7 @@
       "Calling wait() inside an if block violates mutual exclusion guarantees"
     ],
     "correctIndex": 1,
-    "explanation": "Under Signal-and-Continue, an intervening thread can change the state before the woken thread runs, requiring a while re-check (not compiler rules, A)."
+    "explanation": "Under Signal-and-Continue, an intervening thread can change the state before the woken thread runs, requiring a while re-check (not compiler rules, Option A)."
   },
   {
     "id": "CCC-352-Q22",
@@ -1405,7 +1405,7 @@
       "Hard links are restricted exclusively to empty directory entries in UNIX"
     ],
     "correctIndex": 0,
-    "explanation": "Soft links store a pathname string resolved across mount points, whereas hard links reference partition- specific inode numbers (not data copies, B)."
+    "explanation": "Soft links store a pathname string resolved across mount points, whereas hard links reference partition- specific inode numbers (not data copies, Option B)."
   },
   {
     "id": "CCC-352-Q39",
@@ -1581,7 +1581,7 @@
       "A process shares its call stack and PC with every copy of the program"
     ],
     "correctIndex": 2,
-    "explanation": "A program is passive code on disk, and multiple active processes can execute it concurrently with independent PCs and stacks (A reverses the terms)."
+    "explanation": "A program is passive code on disk, and multiple active processes can execute it concurrently with independent PCs and stacks (Option A reverses the terms)."
   },
   {
     "id": "CCC-352-Q50",
@@ -2845,7 +2845,7 @@
       "10 index bits addressing 1024 cache sets"
     ],
     "correctIndex": 2,
-    "explanation": "64 KB / 64 B = 1024 blocks; 1024 / 4-way = 256 sets = 28, so 8 bits form the Index field (not 7 bits, B)."
+    "explanation": "64 KB / 64 B = 1024 blocks; 1024 / 4-way = 256 sets = 28, so 8 bits form the Index field (not 7 bits, Option B)."
   },
   {
     "id": "CDC-333-Q29",
@@ -3501,7 +3501,7 @@
       "C, A, D, B resolving Promises before synchronous logs"
     ],
     "correctIndex": 2,
-    "explanation": "Synchronous logs (A, D) run first, then the microtask queue (Promise C), and finally the macrotask queue (setTimeout B)."
+    "explanation": "Synchronous logs A and D run first, then the microtask queue prints C (Promise), and finally the macrotask queue prints B (setTimeout)."
   },
   {
     "id": "CDE-371-Q20",
@@ -3885,7 +3885,7 @@
       "Serve stale cached responses offline without checking the network"
     ],
     "correctIndex": 0,
-    "explanation": "no-cache permits storing the response but requires validating freshness with the origin server before reuse (no-store forbids saving, B)."
+    "explanation": "no-cache permits storing the response but requires validating freshness with the origin server before reuse (no-store forbids saving, Option B)."
   },
   {
     "id": "CDE-371-Q44",
@@ -4349,7 +4349,7 @@
       "Roughly 60 seconds (one full minute)"
     ],
     "correctIndex": 2,
-    "explanation": "Android triggers an ANR dialog if the UI thread stays blocked from handling input events for roughly 5 seconds (16.6 ms is one frame, A)."
+    "explanation": "Android triggers an ANR dialog if the UI thread stays blocked from handling input events for roughly 5 seconds (16.6 ms is one frame, Option A)."
   },
   {
     "id": "CDE-315-Q23",
@@ -4589,7 +4589,7 @@
       "Approximately 100.0 milliseconds per frame"
     ],
     "correctIndex": 1,
-    "explanation": "60 fps yields 1000 ms / 60 ≈ 16.6 ms per frame (8.3 ms, A, is for 120 fps displays)."
+    "explanation": "60 fps yields 1000 ms / 60 ≈ 16.6 ms per frame (8.3 ms, Option A, is for 120 fps displays)."
   },
   {
     "id": "CDE-315-Q38",
@@ -4957,7 +4957,7 @@
       "741"
     ],
     "correctIndex": 0,
-    "explanation": "rwx=7, r-x=5, and ---=0 combine into octal 750 (not 755, B)."
+    "explanation": "rwx=7, r-x=5, and ---=0 combine into octal 750 (not 755, Option B)."
   },
   {
     "id": "CCC-352-LAB-Q11",
@@ -5741,7 +5741,7 @@
       "color: @accent;"
     ],
     "correctIndex": 0,
-    "explanation": "Standard CSS custom properties are consumed using var(--name), unlike Sass variables ($name, B)."
+    "explanation": "Standard CSS custom properties are consumed using var(--name), unlike Sass variables ($name, Option B)."
   },
   {
     "id": "CDE-371-LAB-Q10",
@@ -6381,7 +6381,7 @@
       "setItems(prev => prev.push(targetId))"
     ],
     "correctIndex": 0,
-    "explanation": "filter() returns a brand-new array omitting the matched ID without mutating existing state (splice, B)."
+    "explanation": "filter() returns a brand-new array omitting the matched ID without mutating existing state (splice, Option B)."
   },
   {
     "id": "CDE-371-LAB-Q50",
